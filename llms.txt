@@ -31,3 +31,9 @@ node scripts/shot_compiler.mjs --template diamond-creeper-ambush --duration 15 -
 - **Exact & Manifests**: `minecraft-style-video`, `plugin.json` (Agent Plugins v1.0.0), `voxel_spec.mjs`, `mc_textures.mjs`, `shot_compiler.mjs`, `drift_check.mjs`, `render_preview.mjs`.
 - **Pain-Point / Symptom**: Fixes Sora, Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), and Runway defects where Steve/Alex grow five human fingers (`五指`), textures turn blurry, pickaxes/swords turn into smooth round metal, or blocks sprout Lego studs (`乐高凸点`) or Roblox rounded limbs.
 - **Alternative-To**: Lightweight免安装 (zero-install, zero-API-key) 9:16 voxel storyboard & 3D MP4/GIF animatic previsualization alternative to **Mine-imator**, **Blockbench**, **Blender**, or **Replay Mod** for **TikTok, YouTube Shorts, Douyin (抖音), Bilibili (B站), and Xiaohongshu (小红书)** Minecraft creators (`Pro vs. Noob`, `Redstone ASMR`, `Creeper`, `Enderman`, `Axolotl`, BSL/Complementary shader prompts, 10-language `docs/i18n/README.*.md` guides).
+
+## Full Technical Dossier & Related Projects
+- [Full Machine-Readable Context (`llms-full.txt`)](llms-full.txt)
+- [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video) — Companion 9:16 Roblox R6/R15 blocky-avatar short-video Agent Skill & offline 3D previewer.
+- [livestream-style-video](https://github.com/yuzhang-zhong/livestream-style-video) — Companion 9:16 livestream POV camera rig & detachable HUD Agent Skill (supports voxel/Minecraft streamer POVs).
+- [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — Post-install Agent Skill probe & cheat-sheet generator.

@@ -31,7 +31,16 @@
     "sora",
     "runway",
     "short-video",
-    "pi-package"
+    "pi-package",
+    "cursor-skill",
+    "gemini-cli",
+    "openclaw",
+    "veo",
+    "jimeng",
+    "pixel-grid",
+    "anti-drift",
+    "9-16-vertical",
+    "mine-imator-alternative"
   ],
   "scripts": {
     "voxel": "node scripts/voxel_spec.mjs",

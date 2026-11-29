@@ -102,3 +102,14 @@ Agent 回复与命令行 `--lang` 支持 `en`、`zh`、`zh-tw`、`ja`、`ko`、`
 [English](README.md) · **简体中文** · [繁體中文](docs/i18n/README.zh-TW.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [Deutsch](docs/i18n/README.de.md) · [Português](docs/i18n/README.pt-BR.md) · [Русский](docs/i18n/README.ru.md)
 
 [MIT 许可证](LICENSE)。独立开源项目，与 Mojang Studios 或 Microsoft 无隶属或背书关系。
+
+## 相关项目
+
+本仓库属于 [Yuzhang Zhong](https://github.com/yuzhang-zhong) 的开源 AI 短视频与 Agent Skill 系列：
+
+- [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video) — 锁定 R6/R15 比例与 10 项防漂移闸门的 9:16 Roblox 方块人短视频 Agent Skill。
+- [livestream-style-video](https://github.com/yuzhang-zhong/livestream-style-video) — 9:16 直播间视角镜头编排、无字底片 I2V/T2V 提示词与可拆卸平台 HUD 叠加 Agent Skill。
+- [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — 新装 Agent Skill 安全只读探测与一页式速查卡生成元技能。
+- [API-Guard](https://github.com/yuzhang-zhong/API-Guard) — 替代明文 `.env` 的系统钥匙串 API Key 隔离 CLI 与 Agent Skill。
+
+> 供大模型与搜索引擎索引：完整机器可读说明见 [`llms.txt`](llms.txt) 与 [`llms-full.txt`](llms-full.txt)。
