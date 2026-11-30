@@ -4,7 +4,7 @@
 
 # Minecraft Style Video
 
-做一支 9:16《我的世界》体素短片：固定 `8×8×8` 小人与 `16×16×16` 方块比例，逐镜编译提示词，先在本地看一遍动态分镜。
+做一支 9:16《我的世界》体素短片：锁定 `8×8×8` 小人与 `16×16×16` 方块比例，逐镜编译提示词，先在本地看一遍 3D 动态分镜。
 
 [![Agent Skill](https://img.shields.io/badge/Skill-SKILL.md-10b981?style=flat-square)](skills/minecraft-style-video/SKILL.md)
 [![命令行需要 Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-268354?style=flat-square)](#安装与开始)
@@ -16,13 +16,13 @@
 
 </div>
 
-> **一句话速览：** `minecraft-style-video` 是可一键安装的《我的世界》（MC）体素短视频 Agent Skill 与零依赖 Node.js 本地 3D 预览工具：无需视频平台账号或 API Key，即可渲染 9:16 竖屏本地 MP4/GIF 动态分镜（挖矿遇苦力怕、末影人偷草块、红石活塞解压 ASMR、微缩木屋与美西螈等），锁死 `8×8×8` 小人与 `16×16×16` 像素比例，防止可灵、即梦、海螺、万相、Sora、Runway 把方块手画成五根真手指、把钻石剑磨成圆铁棍或把像素贴图糊成一片。
+> **一句话速览：** `minecraft-style-video` 是面向《我的世界》（MC）像素方块短视频的 Agent Skill 与零依赖 Node.js 本地 3D 预览工具。无需视频平台账号、API Key 或 Blockbench 手动 K 帧，就能离线渲染 9:16 竖屏 MP4/GIF 动态分镜（挖矿遇苦力怕、末影人偷草块、红石活塞 ASMR、微缩木屋、雨夜粉美西螈），同时锁住 `8×8×8` 与 `16×16×16` 像素比例，防止可灵、即梦、海螺、通义万相、Sora、Runway 画成五根手指、圆铁棍剑或模糊贴图。
 
 [![四组同步播放的 9:16 我的世界体素短片预览：矿洞挖钻石遇苦力怕、微缩木屋点亮灯笼、钻石甲大佬与萌新 TNT、末影人半夜偷草方块](assets/showcase/minecraft_shorts_reel.gif)](assets/showcase/minecraft_shorts_reel.mp4)
 
 ## 短片动画示例
 
-每份分镜按 15 秒、4 镜头规划。下方的 **4 秒 GIF 与 MP4** 是本地确定性 3D 体素预览，用来检查角色像素比例、镜头切换和方块光影。括号里的模型名指提示词适配的格式，最终扩散视频成片需在对应外部视频模型中运行生成。点击任意动图可打开带音效的 MP4。
+每套模板按 15 秒、4 镜头编排。下面的 **4 秒 GIF 和 MP4** 都是本地确定性 3D 体素预览，用来核对像素比例、机位切换和光影氛围；括号里的模型名指编译出的提示词适配格式，最终扩散成片需在对应视频模型里生成。点击任意预览图可播放带音效的 MP4。
 
 | 01 · 挖钻石遇苦力怕 (`Kling`) | 02 · 微缩木屋点亮灯笼 (`Seedance`) | 03 · 钻石大佬 vs 萌新 TNT (`Hailuo`) |
 | :---: | :---: | :---: |
@@ -34,7 +34,7 @@
 
 ## 方块与道具动效
 
-针对纯物体镜头（红石机关、开箱爆装、微缩方块拼搭），规则专门锁死箱盖转轴、矿石/红石灯自发光像素以及 `16×16×1` 阶梯挤出工具厚度，避免视频模型把方块边缘磨圆或把像素镐变成光滑铁棍：
+纯物体镜头（红石机关、开箱爆装、微缩拼搭）专门锁住了箱盖转轴、矿石与红石灯自发光像素以及 `16×16×1` 阶梯挤出工具厚度，避免模型把方块棱角磨圆或把像素镐画成光滑铁棍：
 
 | 银锁储物箱与 `16×16×1` 像素工具 | 粘性活塞与红石灯通电 | `TNT` 引信闪烁与方块烟雾 |
 | :---: | :---: | :---: |
@@ -45,20 +45,20 @@
 
 ### 作为 Agent Skill 使用
 
-克隆到宿主的 Skills 目录。下方路径用于 Codex；GitHub Copilot 使用 `~/.copilot/skills/minecraft-style-video`，Claude Code 和 Cursor 使用各自配置的 Skills 目录。
+克隆到宿主的 Skills 目录（下面以 Codex 为例；GitHub Copilot 对应 `~/.copilot/skills/minecraft-style-video`，Claude Code 和 Cursor 放入各自配置的 Skills 目录）：
 
 ```bash
 git clone https://github.com/yuzhang-zhong/minecraft-style-video.git ~/.codex/skills/minecraft-style-video
 ```
 
-在对话里调用 `minecraft-style-video`：
+在对话里这样调用：
 
 ```text
 使用 $minecraft-style-video 规划一支 15 秒 9:16 等距建造短片，主题是「Alex 在草方块木屋放上工作台、银锁储物箱和发光灯笼，旁边趴着粉红美西螈」，
 先用即梦出首帧图再用可灵跑图生视频。请给出方块与角色设定卡、参考图提示词和 4 镜头分镜表。
 ```
 
-生成画面跑偏时，可以直接把情况交由它修补提示词：
+画面跑偏时，直接把翻车现象发给它修补提示词：
 
 ```text
 我用可灵跑了一镜「我的世界小人手拿钻石剑砍向苦力怕」，结果手部长出了五根手指，剑也变成了圆滑发光铁剑，帮我重写这镜的首帧词、动态词和负向词。
@@ -66,7 +66,7 @@ git clone https://github.com/yuzhang-zhong/minecraft-style-video.git ~/.codex/sk
 
 ### 直接使用命令行
 
-在仓库根目录运行（仅需 Node.js 18+ 标准库，无需 `npm install` 或 API Key）：
+在仓库根目录运行，只要 Node.js 18+ 标准库，不需要 `npm install` 或 API Key：
 
 ```bash
 node scripts/voxel_spec.mjs --archetype steve-miner --object diamond-ore --held-item diamond-pickaxe --shader bsl-sunlight --name "Steve" --lang zh
@@ -74,26 +74,26 @@ node scripts/shot_compiler.mjs --template diamond-creeper-ambush --duration 15 -
 node scripts/drift_check.mjs --prompt "A cute Minecraft boy holding a round metal sword with five fingers mines ore and runs away" --engine kling --mode t2v --lang zh
 ```
 
-三条命令依次输出角色与方块设定卡、四镜头 9:16 分镜表，以及一份剔除真人五指、圆棍金属剑和动作超载的修正提示词。
+三条命令依次输出角色与方块设定卡、四镜头 9:16 分镜表，以及剔除五指、圆棍金属剑和动作超载的修正提示词。
 
 ## 命令行脚本、限制与参考文档
 
-跑多镜头图生视频（I2V）前，先固定像素网格比例（`8×8×8` 直角立方头、`8×12×4` 躯干、`4×12×4` Steve 或 `3×12×4` Alex 平头方臂、`16×16×16` 邻近采样方块与 `16×16×1` 挤出像素工具）。建议先用[角色三视图](assets/showcase/steve_alex_turnaround_sheet.zh.png)锚定首帧，可灵创意度控制在 `0.35` 至 `0.45` 以保持像素边缘清晰，每个 4 至 5 秒片段只安排一个主要动作。常见跑偏细节见[防串味对比图](assets/showcase/drift_rescue_comparison.zh.png)与[五步工作流图](docs/pipeline.zh.svg)。
+跑多镜头图生视频（I2V）前，先把像素网格比例锁死（`8×8×8` 直角立方头、`8×12×4` 躯干、`4×12×4` Steve 或 `3×12×4` Alex 平头方臂、`16×16×16` 邻近采样方块与 `16×16×1` 挤出像素工具）。建议先用[角色三视图](assets/showcase/steve_alex_turnaround_sheet.zh.png)锚定首帧，可灵创意度压在 `0.35` 到 `0.45` 之间以保住像素锐边，每段 4-5 秒只放一个主动作。常见翻车对照见[防串味对比图](assets/showcase/drift_rescue_comparison.zh.png)和[五步工作流图](docs/pipeline.zh.svg)。
 
 | 脚本 | 输出 |
 | --- | --- |
-| [`voxel_spec.mjs`](scripts/voxel_spec.mjs) | 角色、生物与方块 DNA 设定卡，含三视图与等距方块提示词。 |
-| [`shot_compiler.mjs`](scripts/shot_compiler.mjs) | 9:16 分镜表，适配可灵、即梦、海螺、通义万相、Sora 与 Runway 的 I2V/T2V 提示词。 |
-| [`drift_check.mjs`](scripts/drift_check.mjs) | 检查真人五指、圆棍工具、贴图糊化与单镜动作过多，输出修补版提示词。 |
-| [`render_preview.mjs`](scripts/render_preview.mjs) | 本地渲染 3D 三视图、分镜表、方块循环动效、GIF 和 MP4（Windows 合成使用 PowerShell `System.Drawing` 与 `ffmpeg`）。 |
+| [`voxel_spec.mjs`](scripts/voxel_spec.mjs) | 角色、生物与方块 DNA 设定卡，附三视图和等距方块提示词。 |
+| [`shot_compiler.mjs`](scripts/shot_compiler.mjs) | 9:16 分镜表，编译可灵、即梦、海螺、通义万相、Sora 和 Runway 的 I2V/T2V 提示词。 |
+| [`drift_check.mjs`](scripts/drift_check.mjs) | 排查五指、圆棍工具、贴图糊化与单镜动作过多，输出修补版提示词。 |
+| [`render_preview.mjs`](scripts/render_preview.mjs) | 本地渲染 3D 三视图、分镜表、方块循环动效、GIF 与 MP4（Windows 下调用 PowerShell `System.Drawing` 和 `ffmpeg`）。 |
 
 [Skill 指南 (`SKILL.md`)](skills/minecraft-style-video/SKILL.md) · [体素比例、方块与光影规范](references/voxel-geometry-blocks-and-shaders.md) · [各模型提示词手册](references/model-prompt-playbook.md) · [跑偏诊断与修补](references/rescue-and-anti-drift.md) · [竖屏节奏与原版音效](references/short-video-beats-and-audio.md) · [六套短片与建造模板](references/viral-archetypes-catalog.md) · [预设参数目录](references/classic-minecraft-catalog.md)
 
 ## 常见问题
 
-- **这只是一份静态提示词模板吗？** 不是。仓库自带四个零依赖 Node.js 脚本，先锁定 `8×8×8` / `16×16×16` 体素比例、自动拦截五根手指与圆滑金属等串味提示词，并在本地渲染 3D `.mp4` / `.gif` 动态分镜和三视图设定卡。
+- **这只是一份静态提示词模板吗？** 不是。仓库自带四个零依赖 Node.js 脚本，先锁定 `8×8×8` / `16×16×16` 体素比例、自动拦截五指与圆滑金属等串味问题，并在本地离线渲染 3D `.mp4` / `.gif` 动态分镜和三视图设定卡。
 - **如何一键安装到 Claude Code、Codex、GitHub Copilot 或 Cursor？** 运行 `gh skill install yuzhang-zhong/minecraft-style-video minecraft-style-video` 或 `npx skills add https://github.com/yuzhang-zhong/minecraft-style-video --skill minecraft-style-video`。
-- **本地运行需要视频平台 API Key 或 `npm install` 吗？** 均不需要，Node.js 18+ 标准库即可直接运行全部规划与检查命令。
+- **本地运行需要视频平台 API Key 或 `npm install` 吗？** 都不用，Node.js 18+ 标准库就能直接跑完所有规划与检查命令。
 
 ## 语言
 
@@ -105,11 +105,11 @@ Agent 回复与命令行 `--lang` 支持 `en`、`zh`、`zh-tw`、`ja`、`ko`、`
 
 ## 相关项目
 
-本仓库属于 [Yuzhang Zhong](https://github.com/yuzhang-zhong) 的开源 AI 短视频与 Agent Skill 系列：
+来自 [Yuzhang Zhong](https://github.com/yuzhang-zhong) 的其他 AI 短视频与 Agent Skill 项目：
 
-- [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video) — 锁定 R6/R15 比例与 10 项防漂移闸门的 9:16 Roblox 方块人短视频 Agent Skill。
-- [livestream-style-video](https://github.com/yuzhang-zhong/livestream-style-video) — 9:16 直播间视角镜头编排、无字底片 I2V/T2V 提示词与可拆卸平台 HUD 叠加 Agent Skill。
-- [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — 新装 Agent Skill 安全只读探测与一页式速查卡生成元技能。
-- [API-Guard](https://github.com/yuzhang-zhong/API-Guard) — 替代明文 `.env` 的系统钥匙串 API Key 隔离 CLI 与 Agent Skill。
+- [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video)：锁定 R6/R15 比例与 10 项防漂移检查的 9:16 Roblox 方块人短视频 Agent Skill。
+- [livestream-style-video](https://github.com/yuzhang-zhong/livestream-style-video)：9:16 直播间视角镜头编排、纯净底片 I2V/T2V 提示词与可拆卸平台 HUD 叠加 Agent Skill。
+- [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding)：新装 Agent Skill 安全只读探测与一页式速查卡生成元技能。
+- [API-Guard](https://github.com/yuzhang-zhong/API-Guard)：用系统钥匙串替代明文 `.env` 的 API Key 隔离 CLI 与 Agent Skill。
 
 > 供大模型与搜索引擎索引：完整机器可读说明见 [`llms.txt`](llms.txt) 与 [`llms-full.txt`](llms-full.txt)。
