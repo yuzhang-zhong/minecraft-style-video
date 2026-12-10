@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0
+
+- Added the director episode engine: `scripts/director.mjs` turns a plain-text screenplay into a covered, blocked and paced `episode.json` plus a shot list and a story-arc chart. `render_preview.mjs --spec` shoots it with film-grammar cameras (`cinema_rig.mjs`), an acting layer (`acting.mjs`), optional bounce motion (`spring_motion.mjs`) and an edit stage (`edit_pipeline.mjs` + `film_finish.mjs`: captions, score and voxel SFX, depth of field, glow, film look, MP4 and GIF). See `references/director-episode-engine.md`.
+- Added a shader-pack episode look: a warm sun key with soft shadows, sky fill and bounce, point lights from torches, lanterns, lava and the nether portal, distance haze, a hint of the game's own face shading, and rim light on players and mobs. Block textures stay nearest-neighbour; only silhouettes are supersampled. Motion plays every frame by default; `look.stopMotion` or `--stop-motion` opts into frame holds.
+- Added nine voxel sets (`plains`, `cave`, `village`, `house`, `nether`, `end`, `beach`, `snowy`, `studio`) with light presets, landmarks and time of day, named voxel props (TNT, chest, crafting table, diamond ore that cracks, lantern, torch, spinning dropped items, smoke), textured `voxel` block parts in `scene_kit.mjs`, and foreground blocks for depth.
+- Episode cast: player, creeper, enderman and axolotl rigs; `palette` recolours a skin; `holds` adds a torch or a diamond. The 8x8 faces gain blinks, gaze, talking mouths, brows and new expressions (angry, sad, sleepy, smirk, grin, suspicious, love, dizzy). Players can tip over (`bodyPitch`) and tilt their heads.
+- The director walks a performer up to the block before mining, digging or placing it, keeps entrances out of anyone's line, picks a faceplant direction that lands in profile or away from the lens (swinging the camera past an onlooker), and plays a creeper's fuse through to the boom: smoke, a hurt flash and a fall away from the blast. A beat can set its own transition (`transition=smash_cut`).
+- Episode cameras: a spring arm keeps the lens out of walls (eased, so it never pops), one sightline swing holds for a whole shot instead of flipping frame by frame, a body lying on the floor is framed whole, and the automatic foreground block picks a corner that covers no performer. Walks curve downstage around anyone standing in the way (`viaPos`), and entrances and exits play in a held frame (`camera.hold`).
+- `drift_check.mjs --spec episode.json` adds Gate 6 (cinematic grammar), Gate 7 (shareability, advisory) and Gate 8 (story arc, advisory).
+- Rendering speed: adaptive tracing (a 2-pixel coarse grid, tracing only where neighbours disagree), conservative bounds for grouped scenery, and a faster hypot. Shadows ignore bounding volumes.
+
 ## 1.3.1
 
 - Added self-contained standard Agent Skill bundle at `skills/minecraft-style-video/` with `scripts/sync_skill_bundle.mjs`, enabling direct installation via `gh skill install` and `npx skills add`.

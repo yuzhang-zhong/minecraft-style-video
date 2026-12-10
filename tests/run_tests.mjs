@@ -1,6 +1,8 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -79,5 +81,258 @@ test("validate_skill CLI verifies repository files, versions, relative links, an
     cwd: ROOT,
     encoding: "utf8"
   });
-  assert.match(out, /minecraft-style-video v1\.3\.1 package is valid/);
+  assert.match(out, /minecraft-style-video v1\.4\.0 package is valid/);
+});
+
+const SCRIPT_FIXTURE = `TITLE: 最后一颗钻石 / The Last Diamond
+TONE: comedy            TARGET: 30        HOOK: cold_open
+CAST: steve=steve:Steve:smirk, alex=alex:Alex:deadpan
+## SCENE cave | 第 3 天 / Day 3 | steve:left alex:right
+[establish]
+steve: 钻石就在这儿！ / Diamonds, right here! (excited)
+[reaction alex deadpan]
+[action steve mine -> ore sfx=dig]
+alex: 那是红石。 / That's redstone. (deadpan)
+[gag steve faceplant]
+[button alex smirk]
+`;
+
+test("director turns a voxel screenplay into a blocked episode: slate, end title, walk-up before mining, no forced stop motion", async () => {
+  const { parseScreenplay, directStory } = await import("../scripts/director.mjs");
+  const { spec, notes } = directStory(parseScreenplay(SCRIPT_FIXTURE));
+  assert.equal(spec.rig, "player");
+  assert.equal(spec.look.stopMotion, undefined);
+  assert.deepEqual(spec.endTitle, { zh: "最后一颗钻石", en: "The Last Diamond" });
+  assert.equal(spec.shots.filter((s) => s.slate).length, 1);
+  const establish = spec.shots.find((s) => /Establish/.test(s.role || ""));
+  assert.ok(establish && establish.camera.foreground, "establishing shot frames through a foreground block");
+  assert.ok(spec.shots.every((s) => s.backdrop === "cave"));
+  // Mining happens at the ore: a move shot walks Steve over first.
+  const mineIdx = spec.shots.findIndex((s) => s.actors.some((a) => a.castId === "steve" && a.pose === "mine"));
+  assert.ok(mineIdx > 0);
+  const walk = spec.shots[mineIdx - 1].actors.find((a) => a.castId === "steve");
+  assert.equal(walk.pose, "walk");
+  assert.ok(Array.isArray(walk.toPos) && walk.toPos[0] > 0.5, "walks toward the ore on the right");
+  assert.match(notes, /Story|故事/);
+});
+
+test("drift_check reports cinematic grammar, shareability and story arc gates (6-8) for episode specs", async () => {
+  const { parseScreenplay, directStory } = await import("../scripts/director.mjs");
+  const { inspectEpisodeFile, formatEpisodeReportMarkdown } = await import("../scripts/drift_check.mjs");
+  const { spec } = directStory(parseScreenplay(SCRIPT_FIXTURE));
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mc-gates-"));
+  const file = path.join(tmp, "episode.json");
+  fs.writeFileSync(file, JSON.stringify(spec));
+  const report = inspectEpisodeFile(file);
+  assert.notEqual(report.cinematicStatus, "N/A");
+  assert.notEqual(report.publishStatus, "N/A");
+  assert.ok(Array.isArray(report.storyChecks));
+  assert.match(formatEpisodeReportMarkdown(report, "zh"), /Gate 6/);
+  fs.rmSync(tmp, { recursive: true, force: true });
+});
+
+test("episode engine: forward-limb convention, every-frame motion by default, cinematic depth of field, set light and adaptive tracing", async () => {
+  const rp = await import("../scripts/render_preview.mjs");
+  const ff = await import("../scripts/film_finish.mjs");
+  // Positive arm pitch swings forward in the shared convention; the voxel arms are inverted, legs are not.
+  const pose = rp.toMcPose({ armRPitch: 0.8, legLPitch: -0.3, waistPitch: 0.1 });
+  assert.equal(pose.armRPitch, -0.8);
+  assert.equal(pose.legLPitch, -0.3);
+  assert.equal(pose.waistPitch, 0.1);
+  assert.equal(ff.resolveStopMotion({}), 0);
+  assert.equal(ff.resolveStopMotion({ stopMotion: "twos" }), 12);
+  assert.equal(ff.resolveStopMotion({}, "8"), 8);
+  const fin = ff.resolveFinish({}, "cinematic");
+  assert.ok(fin.dof > 1 && fin.dofAll && fin.grain > 0 && fin.stopMotion === 0);
+  assert.equal(ff.resolveFinish({}, "in_game").dof, 0);
+  const spec = {
+    cast: [{ id: "steve", archetype: "steve", holds: "pickaxe" }, { id: "boom", rig: "creeper" }],
+    shots: [{ backdrop: "cave", camera: { preset: "wide_two_shot" }, actors: [{ castId: "steve", pos: [-0.4, 0, 0] }, { castId: "boom", pos: [0.6, 0, -0.3], pose: "fuse" }] }]
+  };
+  const sc = rp.buildDeclarativeEpisodeBuilder(spec).buildShotScene(0, 0.5, 1.0);
+  assert.equal(sc.cam.lightPreset, "cave");
+  assert.ok(sc.cam.pointLights.length >= 2, "cave torches light the set");
+  assert.deepEqual(sc.actorWorld.map((a) => a.rig), ["player", "creeper"]);
+  const opts = { ...sc.cam, vignette: false, aaMode: "off" };
+  const full = rp.renderEpisodeViewport(48, 84, sc.sceneFn, opts);
+  const fast = rp.renderEpisodeViewport(48, 84, sc.sceneFn, { ...opts, adaptive: true });
+  let diff = 0;
+  for (let i = 0; i < full.length; i += 4) diff += Math.abs(full[i] - fast[i]) + Math.abs(full[i + 1] - fast[i + 1]) + Math.abs(full[i + 2] - fast[i + 2]);
+  assert.ok(diff / ((full.length / 4) * 3) < 6, `adaptive trace drifts ${diff}`);
+});
+
+test("built-in voxel sets are conservative: no ray ends inside a block", { timeout: 120_000 }, async () => {
+  const rp = await import("../scripts/render_preview.mjs");
+  const v = (x, y, z) => ({ x, y, z });
+  const sub = (a, b) => v(a.x - b.x, a.y - b.y, a.z - b.z);
+  const add = (a, b) => v(a.x + b.x, a.y + b.y, a.z + b.z);
+  const mul = (a, k) => v(a.x * k, a.y * k, a.z * k);
+  const norm = (a) => mul(a, 1 / Math.hypot(a.x, a.y, a.z));
+  const cross = (a, b) => v(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+  for (const backdrop of rp.MC_BACKDROPS) {
+    for (const preset of ["wide_two_shot", "hero_low"]) {
+      const spec = { cast: [{ id: "steve", archetype: "steve" }], shots: [{ backdrop, camera: { preset, foreground: true }, actors: [{ castId: "steve", pos: [0, 0, 0] }], props: [{ type: "chest", pos: [1.1, 0, 0.2] }] }] };
+      const { cam, sceneFn } = rp.buildDeclarativeEpisodeBuilder(spec).buildShotScene(0, 0.5);
+      const fw = norm(sub(cam.ta, cam.ro));
+      const rt = norm(cross(fw, v(0, 1, 0)));
+      const up = cross(rt, fw);
+      for (let py = 0; py < 640; py += 20) {
+        for (let px = 0; px < 360; px += 20) {
+          const rd = norm(add(add(mul(rt, ((2 * px) / 360 - 1) * 0.5625), mul(up, 1 - (2 * py) / 640)), mul(fw, cam.fov)));
+          let t = 0.12;
+          for (let k = 0; k < 90 && t < 26; k++) {
+            const res = sceneFn(add(cam.ro, mul(rd, t)));
+            if (res.d < 0.0026 * (1 + t * 0.12)) {
+              assert.ok(res.d > -0.012, `${backdrop}/${preset}: ray at (${px}, ${py}) ends ${res.d.toFixed(3)} inside`);
+              break;
+            }
+            t += res.d;
+          }
+        }
+      }
+    }
+  }
+});
+
+test("scene_kit builds textured voxel block parts on the 0.88 block grid", async () => {
+  const kit = await import("../scripts/scene_kit.mjs");
+  const plank = kit.compileAsset({ shape: "voxel", blocks: [2, 1, 1], texture: "oak_planks" });
+  assert.equal(plank.parts.length, 1);
+  assert.equal(plank.parts[0].texture, "oak_planks");
+  assert.ok(Math.abs(plank.height - 0.88) < 1e-6);
+  assert.ok(Math.abs(kit.compileAsset({ shape: "slab", texture: "stone" }).height - 0.44) < 1e-6);
+  assert.equal(kit.floorStyleName("草地"), "grass_blocks");
+  assert.equal(kit.floorStyleName("木地板"), "oak_floor");
+  assert.equal(kit.FLOOR_TEXTURES.grass_blocks, "grass");
+});
+
+const CREEPER_FIXTURE = `TITLE: 最后一颗钻石 / The Last Diamond
+TONE: comedy  TARGET: 36  HOOK: cold_open
+CAST: steve=steve:Steve:smirk, alex=alex:Alex:deadpan, boom=creeper:Creeper:deadpan
+## SCENE cave | 第 3 天 / Day 3 | steve:right alex:left
+[establish]
+steve: 钻石！ / Diamonds! (excited)
+[action steve mine -> ore sfx=dig]
+[enter boom offscreen_right->back_right]
+[action boom fuse sfx=fuse]
+steve: 别别别—— / No no no— (panic)
+[gag steve faceplant transition=smash_cut sfx=boom]
+[button alex smirk]
+`;
+
+test("director stages a creeper twist: the entrance stays in view, the fuse holds until the boom, the faceplant lands clear", async () => {
+  const { parseScreenplay, directStory } = await import("../scripts/director.mjs");
+  const { spec } = directStory(parseScreenplay(CREEPER_FIXTURE));
+  const at = (a) => a.toPos || a.pos;
+  const fuseIdx = spec.shots.findIndex((s) => s.actors.some((a) => a.castId === "boom" && a.pose === "fuse"));
+  const gagIdx = spec.shots.map((s, i) => (s.actors.some((a) => a.pose === "faceplant") ? i : -1)).filter((i) => i >= 0).pop();
+  assert.ok(fuseIdx > 0 && gagIdx > fuseIdx, "fuse comes before the gag");
+  for (const s of spec.shots) {
+    const boom = s.actors.find((a) => a.castId === "boom");
+    if (!boom) continue;
+    // Never parked straight behind (or in front of) another performer.
+    for (const o of s.actors) if (o !== boom) assert.ok(Math.abs(at(boom)[0] - at(o)[0]) >= 0.55 || Math.abs(at(boom)[2] - at(o)[2]) >= 1.4, `${s.id}: creeper hidden behind ${o.castId}`);
+  }
+  const entrance = spec.shots.find((s) => s.actors.some((a) => a.castId === "boom" && a.fromPos));
+  assert.equal(entrance.camera.hold, "end", "the creeper walks into a waiting frame");
+  assert.ok(Math.abs(entrance.actors.find((a) => a.castId === "boom").fromPos[0]) <= 2.05, "the entrance starts inside the cave, not in its wall");
+  for (let i = fuseIdx; i < gagIdx; i++) assert.equal(spec.shots[i].actors.find((a) => a.castId === "boom").pose, "fuse", `${spec.shots[i].id}: still hissing`);
+  const gag = spec.shots[gagIdx];
+  assert.equal(gag.transitionIn, "smash_cut");
+  assert.equal(gag.sfx[0].cue, "boom");
+  assert.ok(gag.props.some((p) => p.type === "smoke"), "the blast leaves smoke");
+  for (const s of spec.shots.slice(gagIdx)) assert.ok(!s.actors.some((a) => a.castId === "boom"), `${s.id}: the creeper is gone after the boom`);
+  const steve = gag.actors.find((a) => a.castId === "steve");
+  const alex = gag.actors.find((a) => a.castId === "alex");
+  assert.equal(steve.hurt, true);
+  const head = [steve.pos[0] + Math.sin(steve.yaw) * 1.6, steve.pos[2] + Math.cos(steve.yaw) * 1.6];
+  assert.ok(Math.abs(head[0]) <= 1.9 && head[1] >= -1.45 && head[1] <= 1.3, `head lands on the set: ${head}`);
+  const abx = head[0] - steve.pos[0];
+  const abz = head[1] - steve.pos[2];
+  const t = Math.max(0, Math.min(1, ((alex.pos[0] - steve.pos[0]) * abx + (alex.pos[2] - steve.pos[2]) * abz) / (abx * abx + abz * abz)));
+  assert.ok(Math.hypot(steve.pos[0] + abx * t - alex.pos[0], steve.pos[2] + abz * t - alex.pos[2]) > 0.5, "the fall clears Alex");
+});
+
+test("episode camera: the lens stays out of the set, a body on the floor fits the frame, the foreground block covers nobody", async () => {
+  const rp = await import("../scripts/render_preview.mjs");
+  const v = (x, y, z) => ({ x, y, z });
+  const sub = (a, b) => v(a.x - b.x, a.y - b.y, a.z - b.z);
+  const add = (a, b) => v(a.x + b.x, a.y + b.y, a.z + b.z);
+  const mul = (a, k) => v(a.x * k, a.y * k, a.z * k);
+  const dot = (a, b) => a.x * b.x + a.y * b.y + a.z * b.z;
+  const norm = (a) => mul(a, 1 / Math.hypot(a.x, a.y, a.z));
+  const cross = (a, b) => v(a.y * b.z - a.z * b.y, a.z * b.x - a.x * b.z, a.x * b.y - a.y * b.x);
+  const cast = [{ id: "steve", archetype: "steve" }, { id: "alex", archetype: "alex" }];
+  // 1) A truck along the cave toward its side wall: the spring arm keeps the lens in open air.
+  const walk = rp.buildDeclarativeEpisodeBuilder({ cast, shots: [{ backdrop: "cave", camera: { size: "fs", subject: "steve", move: "truck_right", lens: 28 }, actors: [{ castId: "steve", pose: "walk", fromPos: [-0.62, 0, 0.08], toPos: [1.43, 0, -0.22] }] }] });
+  for (const ph of [0.2, 0.5, 0.84, 0.97]) {
+    const { cam, sceneFn } = walk.buildShotScene(0, ph);
+    assert.ok(sceneFn(cam.ro).d > 0.02, `lens inside the set at phase ${ph}`);
+  }
+  // 2) A faceplant in profile: feet and head both land inside the 9:16 frame.
+  const yaw = 1.35;
+  const fall = rp.buildDeclarativeEpisodeBuilder({ cast, shots: [{ backdrop: "studio", camera: { size: "fs", subject: "steve", move: "static", lens: 28 }, actors: [{ castId: "steve", pose: "faceplant", pos: [0.3, 0, 0], yaw }] }] });
+  const { cam } = fall.buildShotScene(0, 0.95);
+  const fw = norm(sub(cam.ta, cam.ro));
+  const rt = norm(cross(fw, v(0, 1, 0)));
+  const up = cross(rt, fw);
+  for (const reach of [0.05, 1.6]) {
+    const rel = sub(v(0.3 + Math.sin(yaw) * reach, -0.7, Math.cos(yaw) * reach), cam.ro);
+    const z = dot(rel, fw);
+    assert.ok(Math.abs((dot(rel, rt) / z) * cam.fov) <= 0.5625 && Math.abs((dot(rel, up) / z) * cam.fov) <= 1, `body end at ${reach} out of frame`);
+  }
+  // 3) A wide two-shot with an automatic foreground block: every performer is the first thing
+  // a ray toward them meets (the block, id 96, never sits in front of anyone).
+  for (const xs of [[-0.62, 0.62], [-0.3, 1.1], [-1.2, 0.2]]) {
+    const two = rp.buildDeclarativeEpisodeBuilder({ cast, shots: [{ backdrop: "cave", camera: { size: "ws", subject: ["steve", "alex"], move: "static", foreground: "auto" }, actors: [{ castId: "steve", pos: [xs[0], 0, 0] }, { castId: "alex", pos: [xs[1], 0, 0.05] }] }] });
+    const sc = two.buildShotScene(0, 0.5);
+    for (const x of xs) {
+      for (const y of [-0.75, -0.3, 0.2, 0.7]) {
+        const rd = norm(sub(v(x, y, 0), sc.cam.ro));
+        let t = 0.05;
+        for (let k = 0; k < 200 && t < 30; k++) {
+          const res = sc.sceneFn(add(sc.cam.ro, mul(rd, t)));
+          if (res.d < 0.002) {
+            assert.notEqual(res.id, 96, `foreground block covers the performer at x=${x} (${xs})`);
+            break;
+          }
+          t += res.d;
+        }
+      }
+    }
+  }
+});
+
+test("blocking: a walk past someone curves downstage of them, and the camera holds one side of the line for the whole shot", async () => {
+  const { parseScreenplay, directStory } = await import("../scripts/director.mjs");
+  const { spec } = directStory(parseScreenplay(SCRIPT_FIXTURE));
+  const walkIdx = spec.shots.findIndex((s) => s.actors.some((a) => a.castId === "steve" && a.fromPos));
+  assert.ok(walkIdx > 0, "Steve walks up to the ore");
+  const walker = spec.shots[walkIdx].actors.find((a) => a.castId === "steve");
+  const alex = spec.shots[walkIdx].actors.find((a) => a.castId === "alex");
+  assert.ok(Array.isArray(walker.viaPos), "the walk is routed around Alex");
+  assert.ok(walker.viaPos[2] > alex.pos[2] + 0.4, "downstage of her, toward the lens");
+  const rp = await import("../scripts/render_preview.mjs");
+  const b = rp.buildDeclarativeEpisodeBuilder(spec);
+  let worst = 0;
+  let prev = null;
+  for (let i = 0; i <= 40; i++) {
+    const { cam } = b.buildShotScene(walkIdx, i / 40);
+    if (prev) worst = Math.max(worst, Math.hypot(cam.ro.x - prev.x, cam.ro.y - prev.y, cam.ro.z - prev.z));
+    prev = cam.ro;
+  }
+  assert.ok(worst < 0.35, `the camera pops ${worst.toFixed(2)} between neighbouring frames`);
+  // Even a straight walk right behind someone keeps one steady swing (no side-to-side pops).
+  const straight = rp.buildDeclarativeEpisodeBuilder({
+    cast: [{ id: "steve", archetype: "steve" }, { id: "alex", archetype: "alex" }],
+    shots: [{ backdrop: "plains", camera: { size: "fs", subject: "steve", move: "truck_right", lens: 28 }, actors: [{ castId: "steve", pose: "walk", fromPos: [-0.9, 0, -0.1], toPos: [1.3, 0, -0.2] }, { castId: "alex", pos: [0.3, 0, 0.1] }] }]
+  });
+  worst = 0;
+  prev = null;
+  for (let i = 0; i <= 40; i++) {
+    const { cam } = straight.buildShotScene(0, i / 40);
+    if (prev) worst = Math.max(worst, Math.hypot(cam.ro.x - prev.x, cam.ro.y - prev.y, cam.ro.z - prev.z));
+    prev = cam.ro;
+  }
+  assert.ok(worst < 0.35, `occlusion swing pops ${worst.toFixed(2)}`);
 });

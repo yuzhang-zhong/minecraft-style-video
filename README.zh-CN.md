@@ -71,6 +71,18 @@ npx skills add https://github.com/yuzhang-zhong/minecraft-style-video --skill mi
 我用可灵跑了一镜「我的世界小人手拿钻石剑砍向苦力怕」，结果手部长出了五根手指，剑也变成了圆滑发光铁剑，帮我重写这镜的首帧词、动态词和负向词。
 ```
 
+### 在本地导演一整集
+
+从 1.4.0 起，CLI 可以把一份纯文本剧本拍成完整的机械电影（machinima）。`director.mjs` 负责分镜与节奏（建立镜头、双人镜头、单人镜头、反应、特写插入），`render_preview.mjs --spec` 用电影语法机位、表演层和光影包质感（火把、灯笼、岩浆、雾气）渲染，再剪辑、上字幕、配乐成 MP4。
+
+```bash
+node scripts/director.mjs --script ./my-episode/script.txt --out ./my-episode/episode.json
+node scripts/drift_check.mjs --spec ./my-episode/episode.json --lang zh
+node scripts/render_preview.mjs --spec ./my-episode/episode.json --out-dir ./my-episode/out --quality draft
+```
+
+剧本格式、场景、角色骨架和道具见[导演说明](references/director-episode-engine.md)。
+
 ## 怎么让体素短片不跑偏
 
 多镜头图生视频最稳的做法，是先用[角色三视图](assets/showcase/steve_alex_turnaround_sheet.zh.png)锚定首帧，每段 4-5 秒镜头只放一个主动作，同时把可灵这类模型的创意度控制在 `0.35` 到 `0.45` 之间来保住像素锐边。常见串味问题与工作流程可参考[防串味对比图](assets/showcase/drift_rescue_comparison.zh.png)和[五步工作流图](docs/pipeline.zh.svg)。

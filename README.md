@@ -73,6 +73,18 @@ My Kling clip of a Minecraft character holding a diamond sword grew five human f
 Rewrite the first-frame prompt, motion prompt, and negative prompt for that shot.
 ```
 
+### Direct a whole episode locally
+
+Since 1.4.0 the CLI can shoot a full machinima from a plain-text screenplay. `director.mjs` covers and paces the scenes (establishing wide, two-shot, singles, reactions, inserts). `render_preview.mjs --spec` renders it with film-grammar cameras, an acting layer and shader-pack light (torches, lanterns, lava, haze), then cuts, captions and scores it into an MP4.
+
+```bash
+node scripts/director.mjs --script ./my-episode/script.txt --out ./my-episode/episode.json
+node scripts/drift_check.mjs --spec ./my-episode/episode.json --lang en
+node scripts/render_preview.mjs --spec ./my-episode/episode.json --out-dir ./my-episode/out --quality draft
+```
+
+The screenplay format, sets, cast rigs and props are in [the director guide](references/director-episode-engine.md).
+
 ## How a voxel short stays consistent
 
 Video models keep blocky proportions best when you anchor the cast with a [three-view turnaround](assets/showcase/steve_alex_turnaround_sheet.en.png) before animating, stick to one main action per 4-5 second beat, and keep model creativity moderate (`0.35` to `0.45` in Kling) so pixel edges stay sharp. See the [anti-drift comparison](assets/showcase/drift_rescue_comparison.en.png) and the [workflow diagram](docs/pipeline.svg) for common failure patterns and fixes.

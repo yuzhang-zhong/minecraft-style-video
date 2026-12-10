@@ -6,7 +6,7 @@ description: |
   中文触发词：我的世界（MC）像素方块小人竖屏短视频、本地3D动画预览与分镜脚本、可灵/即梦防崩坏提示词、防止AI视频把方块手画成五根手指或圆滑金属。
 license: MIT
 metadata:
-  version: "1.3.1"
+  version: "1.4.0"
 ---
 
 # Minecraft Style Video (`minecraft-style-video`)
@@ -43,7 +43,7 @@ General video diffusion models default to human anatomy, blurry anti-aliased tex
 8. **First-Frame I2V Anchor**:
    - Generate or render a static 3-view character turnaround sheet, voxel object card, and shot keyframes before running video diffusion so `8×8` pixel faces and `16×16` block grids do not smudge across cuts.
 
-## Six Production Modes / 六种工作模式
+## Seven Production Modes / 七种工作模式
 
 Select the mode that matches the user's current stage, or chain them end-to-end for a full episode:
 
@@ -53,6 +53,7 @@ Select the mode that matches the user's current stage, or chain them end-to-end 
 4. **Rescue · 翻车救场**: lint a failing prompt or diagnose rendered video defects such as human fingers, blurry textures, Roblox cylinder heads, Lego studs/C-claws, smooth round tools, or rubbery limbs (`scripts/drift_check.mjs` and `references/rescue-and-anti-drift.md`).
 5. **Remix · 爆款拆解与二创**: adapt one of six viral Minecraft short-video templates covering mining ambushes, cozy isometric builds, redstone ASMR, and duo pranks (`references/viral-archetypes-catalog.md`).
 6. **Render & Package · 3D预览渲染与归档**: render 3D Minecraft character turnarounds, voxel block/item/mob showcases, 4-way anti-drift comparisons, 9:16 storyboard contact sheets, and animated `.gif` / `.mp4` previews (`scripts/render_preview.mjs`), and write a reproducible episode folder (`examples/`).
+7. **Direct · 导演成片 (1.4.0)**: write a plain-text screenplay and let `scripts/director.mjs` cover, block and pace it into an `episode.json`, a shot list and a story-arc chart. The renderer then shoots it with film-grammar cameras, an acting layer and a shader-pack cinematic finish (`references/director-episode-engine.md`).
 
 ## Intake Checklist / 需求确认清单
 
@@ -82,6 +83,51 @@ Default assumptions when unspecified:
 - Engine output: bilingual prompts suitable for Kling / Seedance / Wan and English prompts for Sora / Runway / Hailuo.
 
 ## End-to-End Workflow / 标准工作流
+
+### Step 0 (recommended): Direct a Screenplay (`director.mjs`)
+
+```bash
+node scripts/director.mjs --script ./my-episode/script.txt --out ./my-episode/episode.json
+node scripts/drift_check.mjs --spec ./my-episode/episode.json --lang zh --out ./my-episode/drift_report.md
+node scripts/render_preview.mjs --spec ./my-episode/episode.json --out-dir ./my-episode/out --quality draft
+```
+
+- **Screenplay** fields:
+  - Headers: `TITLE`, `TONE`, `TARGET`, `HOOK`, `HOOKTEXT`.
+  - Cast: `CAST: steve=steve:Steve:smirk, alex=alex:Alex:deadpan`.
+  - Scene heading: `## SCENE cave | 第 3 天 / Day 3 | steve:left alex:right`.
+  - Dialogue lines: `steve: 中文 / English (emotion)`.
+  - Beats:
+    - `[establish]`, `[insert ore]`, `[reaction alex deadpan]`;
+    - `[action steve mine -> ore sfx=dig]`, `[gag steve faceplant]`;
+    - `[reveal alex smirk]`, `[time_skip 三小时后 / 3 hours later]`;
+    - `[button alex smirk]`, `[cta …]`.
+- **What it decides**:
+  - Each set opens on an establishing wide, framed through a soft foreground block.
+  - Coverage goes from a two-shot to singles under the 180° rule, with reaction cutaways and inserts.
+  - Performers walk up to the ore, table or chest before working on it.
+  - No jump cuts; dialogue shots are timed for reading.
+  - It adds a cold open, a time / place slate chip from the scene heading, and the film's title over the last picture (`endTitle`).
+- **Cameras** (`shot.camera`):
+  - `size`: `ews` … `ecu`, or `insert`.
+  - `subject`: a cast id, a landmark, or a hand such as `steve:hand_r`.
+  - `angle`: `eye`, `low`, `high`, `overhead` or `dutch`.
+  - `lens`, in mm.
+  - `move`: `push_in`, `pull_out`, `truck_right`, `crane_down`, `handheld`, `zoom_punch` …
+  - `foreground`: `true`, `left`, `right` or `{ texture }`.
+  - Rack focus with `focus` / `focusTo`.
+- **World**:
+  - Sets: `plains`, `cave`, `village`, `house`, `nether`, `end`, `beach`, `snowy`, `studio`, with `time: sunset | night | noon`.
+  - Rigs: `player` (skins `steve`, `alex`, `knight`, `hoodie`, recoloured with `palette`), `creeper`, `enderman`, `axolotl`.
+  - Props: `tnt`, `chest`, `crafting_table`, `diamond_ore`, `lantern`, `torch`, dropped items, `smoke`, and textured `voxel` block parts.
+- **Finish**:
+  - `--style cinematic` (the default): shader-pack light, depth of field on every shot, film look, glow and light grain.
+  - `--style in_game`: keeps the picture clean.
+  - Other flags: `--stop-motion off|twos|<n>` (default off), `--motion smooth|bounce`, `--quality draft|standard|high`.
+- **Audits**: `drift_check.mjs --spec` adds:
+  - Gate 6: cinematic grammar.
+  - Gate 7: shareability (advisory).
+  - Gate 8: story rise and fall (advisory).
 
 ### Step 1: Lock Character, Mob & Voxel Object DNA
 
@@ -152,6 +198,7 @@ node scripts/render_preview.mjs
 
 ## Reference Navigation / 参考文档索引
 
+- [`references/director-episode-engine.md`](references/director-episode-engine.md): the 1.4.0 director, film-grammar cameras, acting layer, voxel sets and props, shader-pack light and cinematic finish, and Gates 6–8.
 - [`references/voxel-geometry-blocks-and-shaders.md`](references/voxel-geometry-blocks-and-shaders.md): Canonical `8×8×8` / `8×12×4` / `4×12×4` character pixel anatomy, `+0.5px` 3D skin layers, `16×16×16` blocks, `16×16×1` extruded tools, Creeper/Enderman mobs, and BSL/Bare-Bones shaders.
 - [`references/model-prompt-playbook.md`](references/model-prompt-playbook.md): prompt structures, camera syntax, and motion settings for Kling, Seedance/Jimeng, Hailuo, Wan, Sora, and Runway.
 - [`references/rescue-and-anti-drift.md`](references/rescue-and-anti-drift.md): diagnostic matrix and prompt patches for the 8 most common Minecraft AI video generation failures.

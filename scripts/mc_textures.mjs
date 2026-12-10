@@ -465,3 +465,195 @@ export function texCreeperSkin(gx, gy, gz) {
   if (r > 0.80) return [58, 128, 52];   // deep moss pixel
   return [88, 168, 76];                 // mid Creeper green
 }
+
+// ---------- 4. Named block textures (episode sets, scene_kit voxel parts, floors) ----------
+// blockTexel(name, face, ux, uy, salt, tint) -> [r, g, b]; face "top" | "bottom" | "side",
+// ux / uy in 0..15 (uy from the bottom on sides). salt varies the noise from block to block so
+// a floor of the same block does not repeat exactly. Hand-made palettes in the spirit of the
+// default resource pack (not copies of it).
+
+const noisy = (base, ux, uy, salt, amp) => rgbAdd(base, (h2(ux + salt * 17, uy + salt * 31, 131) - 0.5) * amp);
+
+function texSand16(ux, uy, salt) {
+  const r = h2(ux + salt * 7, uy, 137);
+  if (r < 0.12) return [196, 182, 134];
+  if (r > 0.9) return [236, 226, 186];
+  return rgbAdd([220, 207, 160], (r - 0.5) * 10);
+}
+function texSnow16(ux, uy, salt) {
+  const r = h2(ux + salt * 5, uy, 139);
+  return r < 0.1 ? [220, 232, 240] : rgbAdd([242, 248, 252], (r - 0.5) * 6);
+}
+function texOakLogSide16(ux, uy, salt) {
+  const stripe = h2(ux, 0, 149 + (salt & 3));
+  const dark = ux % 4 === 0 || stripe < 0.25;
+  const n = (h2(ux, uy + salt, 151) - 0.5) * 10;
+  return rgbAdd(dark ? [84, 64, 38] : [108, 84, 50], n);
+}
+function texOakLogTop16(ux, uy) {
+  const dx = ux - 7.5;
+  const dy = uy - 7.5;
+  const ring = Math.floor(Math.sqrt(dx * dx + dy * dy));
+  if (Math.max(Math.abs(dx), Math.abs(dy)) > 6.6) return [104, 80, 48];
+  return ring % 2 ? [176, 140, 86] : [156, 122, 72];
+}
+function texLeaves16(ux, uy, salt) {
+  const r = h2(ux + salt * 3, uy + salt, 157);
+  if (r < 0.16) return [36, 82, 28];
+  if (r > 0.82) return [92, 156, 60];
+  return rgbAdd([60, 120, 42], (r - 0.5) * 18);
+}
+function texGlass16(ux, uy) {
+  if (ux === 0 || ux === 15 || uy === 0 || uy === 15) return [210, 232, 238];
+  if ((ux === 3 && uy >= 10 && uy <= 12) || (ux === 4 && uy === 11) || (ux === 12 && uy >= 3 && uy <= 4)) return [250, 254, 255];
+  return [174, 214, 228];
+}
+function texGlowstone16(ux, uy, salt) {
+  const r = h2((ux >> 1) + salt, uy >> 1, 163);
+  if (r < 0.2) return [146, 98, 42];
+  if (r > 0.7) return [255, 236, 168];
+  return [238, 190, 94];
+}
+function texWool16(ux, uy, salt, tint = [234, 236, 236]) {
+  const r = h2(ux + salt * 13, uy + ((ux & 1) ? 3 : 0), 167);
+  return rgbAdd(tint, (r - 0.5) * 16 - ((ux + uy) % 4 === 0 ? 6 : 0));
+}
+function texBricks16(ux, uy) {
+  const row = 15 - uy;
+  const course = row >> 2;
+  const off = course & 1 ? 4 : 0;
+  if (row % 4 === 3 || (ux + off) % 8 === 7) return [156, 150, 142];
+  const n = (h2(ux, row, 173) - 0.5) * 16;
+  return rgbAdd(course % 2 ? [150, 76, 58] : [140, 68, 52], n);
+}
+function texBookshelfSide16(ux, uy, salt) {
+  const row = 15 - uy;
+  if (row === 0 || row === 15 || row === 7 || row === 8) return texOakPlanks16(ux, uy);
+  const shelf = row < 7 ? 0 : 1;
+  const book = Math.floor((ux + shelf * 2) / 2);
+  const cols = [[148, 48, 42], [60, 86, 150], [70, 120, 60], [176, 140, 70], [110, 60, 120], [44, 44, 52]];
+  const c = cols[Math.floor(h2(book, shelf, 179 + salt) * cols.length) % cols.length];
+  const top = h2(book, shelf, 181) * 2;
+  if (row === 1 + shelf * 8 && top > 1.2) return [60, 40, 24];
+  return rgbAdd(c, (ux % 2 ? -10 : 6));
+}
+function texNetherrack16(ux, uy, salt) {
+  const r = h2(ux + salt * 3, uy, 187);
+  if (r < 0.18) return [88, 30, 30];
+  if (r > 0.8) return [150, 64, 60];
+  return rgbAdd([112, 42, 40], (r - 0.5) * 16);
+}
+function texEndStone16(ux, uy, salt) {
+  const r = h2(ux + salt, uy, 191);
+  if (r < 0.14) return [196, 196, 140];
+  return rgbAdd([222, 224, 166], (r - 0.5) * 10);
+}
+function texObsidian16(ux, uy, salt) {
+  const r = h2(ux + salt * 7, uy, 193);
+  if (r > 0.86) return [70, 50, 104];
+  return rgbAdd([24, 18, 36], (r - 0.5) * 14);
+}
+function texWater16(ux, uy, salt) {
+  const r = h2(ux + salt, (uy >> 1) + (ux >> 2), 197);
+  return rgbAdd([56, 96, 196], (r - 0.5) * 22);
+}
+function texLava16(ux, uy, salt) {
+  const r = h2((ux >> 1) + salt, (uy >> 1), 199);
+  if (r > 0.72) return [255, 214, 92];
+  if (r < 0.2) return [196, 64, 14];
+  return [236, 118, 28];
+}
+function texMetal16(ux, uy, base) {
+  if (ux === 0 || ux === 15 || uy === 0 || uy === 15) return rgbAdd(base, -40);
+  if (ux === 1 || uy === 14) return rgbAdd(base, 28);
+  return rgbAdd(base, ((ux + uy) % 5 === 0 ? 14 : 0) - (h2(ux, uy, 211) < 0.12 ? 12 : 0));
+}
+
+/** Block textures blockTexel knows; GLOWING_BLOCKS light themselves. */
+export const BLOCK_TEXTURES = [
+  "grass", "dirt", "stone", "cobblestone", "stone_bricks", "oak_planks", "oak_log", "oak_leaves", "sand", "snow",
+  "glass", "glowstone", "wool", "bricks", "bookshelf", "crafting_table", "tnt", "diamond_ore", "diamond_block",
+  "redstone_lamp", "netherrack", "end_stone", "obsidian", "water", "lava", "gold_block", "iron_block"
+];
+export const GLOWING_BLOCKS = new Set(["glowstone", "lava", "redstone_lamp"]);
+const BLOCK_ALIASES = {
+  grass_block: "grass", cobble: "cobblestone", planks: "oak_planks", oak: "oak_planks", wood: "oak_planks", log: "oak_log",
+  leaves: "oak_leaves", stonebrick: "stone_bricks", brick: "bricks", books: "bookshelf", lamp: "redstone_lamp", gold: "gold_block",
+  iron: "iron_block", diamond: "diamond_block", workbench: "crafting_table", 草方块: "grass", 泥土: "dirt", 石头: "stone",
+  圆石: "cobblestone", 石砖: "stone_bricks", 木板: "oak_planks", 橡木: "oak_planks", 原木: "oak_log", 树叶: "oak_leaves",
+  沙子: "sand", 雪: "snow", 玻璃: "glass", 萤石: "glowstone", 羊毛: "wool", 红砖: "bricks", 书架: "bookshelf",
+  工作台: "crafting_table", 钻石矿: "diamond_ore", 钻石块: "diamond_block", 红石灯: "redstone_lamp", 下界岩: "netherrack",
+  末地石: "end_stone", 黑曜石: "obsidian", 水: "water", 岩浆: "lava", 金块: "gold_block", 铁块: "iron_block"
+};
+
+/** Canonical block texture name for a name or alias ("planks" -> "oak_planks"), or null. */
+export function blockTextureName(name) {
+  if (name === undefined || name === null) return null;
+  const k = String(name).trim();
+  const low = k.toLowerCase().replace(/^minecraft:/, "");
+  if (BLOCK_TEXTURES.includes(low)) return low;
+  return BLOCK_ALIASES[low] || BLOCK_ALIASES[k] || null;
+}
+
+export function blockTexel(name, face = "side", ux = 0, uy = 0, salt = 0, tint = null) {
+  const u = ux & 15;
+  const v = uy & 15;
+  switch (blockTextureName(name) || "stone") {
+    case "grass":
+      return face === "top" ? texGrassTop16((u + salt * 5) & 15, (v + salt * 7) & 15) : face === "bottom" ? texDirt16(u, v) : texGrassSide16(u, v);
+    case "dirt":
+      return texDirt16((u + salt * 3) & 15, v);
+    case "stone":
+      return texStone16((u + salt * 5) & 15, (v + salt * 7) & 15);
+    case "cobblestone":
+      return texCobble16(u, v);
+    case "stone_bricks":
+      return texStoneBricks16(u, v);
+    case "oak_planks":
+      return texOakPlanks16(u, v);
+    case "oak_log":
+      return face === "side" ? texOakLogSide16(u, v, salt) : texOakLogTop16(u, v);
+    case "oak_leaves":
+      return texLeaves16(u, v, salt);
+    case "sand":
+      return texSand16(u, v, salt);
+    case "snow":
+      return texSnow16(u, v, salt);
+    case "glass":
+      return texGlass16(u, v);
+    case "glowstone":
+      return texGlowstone16(u, v, salt);
+    case "wool":
+      return texWool16(u, v, salt, tint || [234, 236, 236]);
+    case "bricks":
+      return texBricks16(u, v);
+    case "bookshelf":
+      return face === "side" ? texBookshelfSide16(u, v, salt) : texOakPlanks16(u, v);
+    case "crafting_table":
+      return face === "top" ? texCraftingTop16(u, v) : face === "bottom" ? texOakPlanks16(u, v) : texCraftingSide16(u, v);
+    case "tnt":
+      return face === "side" ? texTntSide16(u, v) : texTntTop16(u, v);
+    case "diamond_ore":
+      return texDiamondOre16(u, v).col;
+    case "diamond_block":
+      return texDiamondBlock16(u, v);
+    case "redstone_lamp":
+      return texRedstoneLamp16(u, v, true).col;
+    case "netherrack":
+      return texNetherrack16(u, v, salt);
+    case "end_stone":
+      return texEndStone16(u, v, salt);
+    case "obsidian":
+      return texObsidian16(u, v, salt);
+    case "water":
+      return texWater16(u, v, salt);
+    case "lava":
+      return texLava16(u, v, salt);
+    case "gold_block":
+      return texMetal16(u, v, [236, 196, 60]);
+    case "iron_block":
+      return texMetal16(u, v, [214, 214, 214]);
+    default:
+      return noisy([125, 125, 129], u, v, salt, 10);
+  }
+}
