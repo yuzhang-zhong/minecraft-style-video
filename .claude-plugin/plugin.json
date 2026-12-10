@@ -1,6 +1,6 @@
 {
   "name": "minecraft-style-video",
-  "version": "1.4.0",
+  "version": "1.5.0",
   "description": "Generate Minecraft-style voxel character, mob, and block short videos with locked 8x8x8/16x16x16 pixel-grid geometry, 9:16 storyboards, and model-specific prompts.",
   "author": {
     "name": "yuzhang-zhong",

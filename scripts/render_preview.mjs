@@ -79,6 +79,7 @@ import { resolveStopMotion } from "./film_finish.mjs";
 import { perform, speakingWindows } from "./acting.mjs";
 import { BOUNCE_CHANNELS, buildBounceTrack } from "./spring_motion.mjs";
 import { FLOOR_TEXTURES, customBackdropEnv, customBackdropPlacements, evalInstance, isAssetPlacement, parseColor, placeInstance, resolveCustomBackdrop } from "./scene_kit.mjs";
+import { colorway, describeLook, episodeLookSeed, isAutoTheme, resolveCastLooks, splitVariant } from "./look_kit.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -423,6 +424,267 @@ const HOODIE_TORSO_FRONT = [
   "JJJJJJJJ",
   "jJJJJJJj"
 ];
+
+// ---------- Free looks (look_kit) as procedural skins ----------
+// A look becomes a skin the same shape as the canonical ones: a px letter palette plus the 8x8
+// head faces, the 8x12 torso front / back, sleeve length, slim arms and leg coverage. The
+// player evaluator reads it from cfg.skin in place of the Steve / Alex / hoodie maps.
+const MC_PRESET_LOOKS = {
+  steve: { top: STEVE_PX.T, topStyle: "tee", pants: STEVE_PX.J, pantsStyle: "jeans", shoes: STEVE_PX.G, hair: STEVE_PX.H, hairStyle: "short", skin: STEVE_PX.S, eyes: STEVE_PX.P, features: ["beard"] },
+  alex: { top: ALEX_PX.T, topStyle: "tunic", pants: ALEX_PX.J, pantsStyle: "pants", shoes: ALEX_PX.G, hair: ALEX_PX.H, hairStyle: "ponytail", skin: ALEX_PX.S, eyes: ALEX_PX.P, features: [] },
+  hoodie: { top: HOODIE_PX.T, topStyle: "hoodie", accent: HOODIE_PX.D, pants: HOODIE_PX.J, pantsStyle: "jeans", shoes: HOODIE_PX.G, hair: HOODIE_PX.H, hairStyle: "bob", skin: HOODIE_PX.S, eyes: HOODIE_PX.P, features: ["blush"], hat: "headphones" }
+};
+MC_PRESET_LOOKS.knight = MC_PRESET_LOOKS.steve;
+const LONG_HAIR = ["long", "bob", "ponytail", "pigtails", "bun"];
+const SLEEVE_START = { tee: 8, shirt: 8, jersey: 8, dress: 9, tank: 12, tunic: 9, hoodie: 2, jacket: 2, sweater: 2, suit: 2, coat: 2 };
+const TEXTURE_HATS = ["cap", "beanie", "hardhat"];
+
+function setCh(row, i, ch) {
+  return row.slice(0, i) + ch + row.slice(i + 1);
+}
+
+export function buildLookSkin(L = {}) {
+  const sh = (c, k) => c.map((x) => clamp(Math.round(x * k), 0, 255));
+  const mix = (a, b, t) => a.map((x, i) => Math.round(x + (b[i] - x) * t));
+  const skin = L.skin || STEVE_PX.S;
+  const hair = L.hair || STEVE_PX.H;
+  const top = L.top || STEVE_PX.T;
+  const acc = L.accent || [244, 244, 240];
+  const pants = L.pants || STEVE_PX.J;
+  const shoes = L.shoes || STEVE_PX.G;
+  const HAT_DEFAULT = { hardhat: [250, 204, 21], chef: [248, 248, 246], crown: [250, 204, 21], tophat: [34, 34, 40], beanie: [40, 44, 56], headphones: [248, 250, 252], bow: [236, 72, 153] };
+  const hatCol = L.hatColor || HAT_DEFAULT[L.hat] || [196, 40, 50];
+  // Facial hair: a bald head still gets a brown mustache; very dark hair is lifted a step so the
+  // mouth texel reads on it.
+  const furBase = L.hairStyle === "bald" ? [92, 64, 44] : hair;
+  const fur = furBase[0] + furBase[1] + furBase[2] < 150 ? mix(furBase, [96, 74, 60], 0.35) : sh(furBase, 0.9);
+  const px = {
+    H: hair, h: sh(hair, 1.15), k: sh(hair, 0.8),
+    S: skin, s: sh(skin, 0.92), l: sh(skin, 1.06), d: sh(skin, 0.82), N: sh(skin, 0.74),
+    W: [255, 255, 255], P: L.eyes || [76, 61, 139], M: mix(skin, [140, 50, 50], 0.45),
+    B: fur, b: sh(fur, 0.82),
+    T: top, t: sh(top, 0.86), C: sh(top, 1.1), c: sh(top, 0.7), Q: mix(top, acc, 0.5),
+    A: acc, a: sh(acc, 0.82), D: acc,
+    J: pants, j: sh(pants, 0.84), K: sh(pants, 1.12), U: [222, 186, 70],
+    G: shoes, g: sh(shoes, 0.78),
+    R: [244, 140, 150], F: sh(skin, 0.72), E: [28, 30, 36], L: [34, 38, 50],
+    X: hatCol, x: sh(hatCol, 0.75)
+  };
+  const hs = L.hairStyle || "short";
+  const bald = hs === "bald";
+  const longish = LONG_HAIR.includes(hs);
+  const feats = L.features || [];
+  const texHat = TEXTURE_HATS.includes(L.hat);
+
+  // Head front (row 0 = top).
+  const f = [];
+  f[0] = bald ? "lSSlSSlS" : "HhHkHhHk";
+  f[1] = bald ? "SSlSSlSS" : hs === "buzz" ? "hSlSSlSh" : hs === "spiky" ? "HkHhHkHh" : "hHkHhkhH";
+  f[2] = bald || hs === "buzz" ? "sSlSSlSs" : hs === "side_part" ? "HHHHSlsH" : hs === "messy" || hs === "curly" ? "HhSHkShH" : longish ? "HhSSSShH" : "HslSSlsH";
+  f[3] = "sSlSSlSs";
+  f[4] = "sWPSSPWs";
+  f[5] = "sSsNNsSs";
+  f[6] = "ssSMMSss";
+  f[7] = "ssSSSSss";
+  if (longish) {
+    const to = hs === "long" ? 7 : hs === "bob" ? 5 : 3;
+    for (let r = 3; r <= to; r++) f[r] = "H" + f[r].slice(1, 7) + "H";
+  }
+  if (feats.includes("beard")) {
+    f[6] = setCh(setCh(f[6], 2, "B"), 5, "B");
+    f[7] = "dsbBBbsd";
+  }
+  if (feats.includes("mustache")) f[6] = "ssBBBBss";
+  if (feats.includes("blush")) f[5] = "R" + f[5].slice(1, 7) + "R";
+  if (feats.includes("freckles")) f[5] = setCh(setCh(f[5], 1, "F"), 6, "F");
+  if (feats.includes("glasses") || feats.includes("sunglasses")) {
+    f[3] = "sEESSEEs";
+    f[4] = feats.includes("sunglasses") ? "ELLEELLE" : "EWPEEPWE";
+  }
+  if (texHat) {
+    f[0] = L.hat === "beanie" ? "XxXxXxXx" : "XXXXXXXX";
+    f[1] = L.hat === "cap" ? "xxxxxxxx" : "XXXXXXXX";
+  }
+  if (L.hat === "bow") f[1] = setCh(setCh(f[1], 5, "X"), 6, "X");
+
+  // Head sides (col 0 = front) and back.
+  const sideHair = (r, c) => {
+    if (bald) return false;
+    if (hs === "buzz") return r === 0;
+    if (r <= 1) return true;
+    if (hs === "long") return r === 2 ? c >= 1 : c >= 3;
+    if (hs === "bob") return r <= 5 ? c >= (r === 2 ? 1 : 2) : false;
+    if (r === 2) return c >= 2;
+    if (r === 3) return c >= 4;
+    if (r <= 5) return c >= 5;
+    return false;
+  };
+  const hairCh = (r, c) => "HhHkHhHk"[(r * 3 + c) % 8];
+  const skinCh = (r, c) => "SsSlSsSd"[(r * 5 + c * 3) % 8];
+  const side = [];
+  const back = [];
+  for (let r = 0; r < 8; r++) {
+    let sr = "";
+    let br = "";
+    for (let c = 0; c < 8; c++) {
+      let ch = sideHair(r, c) ? hairCh(r, c) : r === 3 && (c === 3 || c === 4) ? "d" : skinCh(r, c);
+      if (texHat && r <= 1) ch = L.hat === "cap" && r === 1 ? "x" : "X";
+      sr += ch;
+      const backHair = !bald && (hs === "buzz" ? r <= 3 : longish ? r <= (hs === "long" ? 7 : 6) : r <= 5);
+      let bh = backHair ? hairCh(r, c + 1) : r === 7 ? "d" : skinCh(r, c);
+      if (texHat && r <= 1) bh = "X";
+      br += bh;
+    }
+    side.push(sr);
+    back.push(br);
+  }
+
+  // Torso front / back (row 0 = top).
+  const ts = L.topStyle || "tee";
+  const front = [];
+  const behind = [];
+  for (let r = 0; r < 12; r++) {
+    const row = r === 5 ? "tTTttTTt" : r === 9 && ts !== "dress" ? "tTTTTTTt" : "tTTTTTTt";
+    front.push(row);
+    behind.push(row);
+  }
+  const neck = {
+    tee: ["tTcSScTt", "TTcsscTT", "tTTccTTt"],
+    jersey: ["tTcSScTt", "TTcsscTT", "tTTccTTt"],
+    dress: ["tTTSSTTt", "tTTccTTt"],
+    shirt: ["tCCSSCCt", "tTCssCTt"],
+    sweater: ["tTccccTt"],
+    tank: ["TTSSSSTT", "tTTSSTTt"],
+    coat: ["tCcSScCt", "tTcssCTt"],
+    tunic: ["tTcSScTt", "TTcsscTT"]
+  }[ts];
+  if (neck) neck.forEach((row, i) => (front[i] = row));
+  const apply = (rows, fn) => {
+    for (let r = 0; r < 12; r++) {
+      let row = "";
+      for (let c = 0; c < 8; c++) row += fn(r, c, rows[r][c]);
+      rows[r] = row;
+    }
+  };
+  const body = (ch) => ch === "T" || ch === "t";
+  // Patterns go all the way round.
+  const pat = L.pattern;
+  if (pat === "stripes" || pat === "plaid") {
+    for (const rows of [front, behind]) {
+      apply(rows, (r, c, ch) => {
+        if (!body(ch)) return ch;
+        if (pat === "stripes") return (r >> 1) % 2 ? (ch === "t" ? "a" : "A") : ch;
+        if (r % 3 === 0 && c % 3 === 0) return "c";
+        return r % 3 === 0 || c % 3 === 0 ? "Q" : ch;
+      });
+    }
+  }
+  if (ts === "hoodie") {
+    const h = ["tTccccTt", "TTDttDTT", "tTDttDTt", "TTDttDTT", "tTDttDTt", "TTtTTtTT", "tTccccTt", "TcTTTTcT", "TcTTTTcT", "cccccccc", "tTTTTTTt", "tTTttTTt"];
+    h.forEach((row, i) => (front[i] = row));
+    behind[0] = "tTTTTTTt";
+    behind[9] = "cccccccc";
+  }
+  if (ts === "jacket" || ts === "coat") {
+    apply(front, (r, c, ch) => (c === 3 || c === 4 ? (ts === "coat" ? (r % 3 === 1 && c === 3 ? "c" : ch === "S" || ch === "s" ? ch : "T") : r === 0 ? "S" : "A") : c === 2 || c === 5 ? "c" : ch));
+  }
+  if (ts === "suit") {
+    const v = ["tTWAAWTt", "tTWAAWTt", "tTcAAcTt", "tTTcATTt", "tTTTTTTt", "tTTTcTTt", "tTTTTTTt", "tTTTcTTt"];
+    v.forEach((row, i) => (front[i] = row));
+  }
+  if (ts === "shirt") for (const r of [3, 5, 7, 9]) front[r] = setCh(front[r], 3, "c");
+  if (ts === "sweater") front[11] = behind[11] = "cccccccc";
+  if (ts === "tunic" || ts === "coat") {
+    front[8] = behind[8] = "cccUUccc";
+    behind[8] = "cccccccc";
+  }
+  if (ts === "dress") front[7] = behind[7] = "cccccccc";
+  if (ts === "jersey") front[4] = behind[4] = "AAAAAAAA";
+  if (pat === "star" || pat === "heart") {
+    const pts = pat === "star" ? [[4, 3], [4, 4], [5, 2], [5, 3], [5, 4], [5, 5], [6, 3], [6, 4], [3, 3], [3, 4]] : [[4, 2], [4, 5], [5, 2], [5, 3], [5, 4], [5, 5], [6, 3], [6, 4]];
+    for (const [r, c] of pts) front[r] = setCh(front[r], c, "A");
+  }
+  const pantsStyle = ts === "dress" ? "dress" : L.pantsStyle || "pants";
+  if (pantsStyle === "overalls") {
+    for (const rows of [front, behind]) {
+      apply(rows, (r, c, ch) => {
+        if (r >= 6 && c >= 1 && c <= 6) return r === 6 ? "j" : "J";
+        if ((c === 1 || c === 6) && r < 6 && !(rows === front && (ch === "S" || ch === "s"))) return r === 5 && rows === front ? "U" : "J";
+        return ch;
+      });
+    }
+  } else if (ts !== "dress" && ts !== "hoodie" && ts !== "coat" && ts !== "suit") {
+    // Tucked in: a belt line of trousers shows at the hem.
+    front[11] = behind[11] = "JJJjjJJJ";
+  }
+
+  const sleeveStart = SLEEVE_START[ts] ?? 8;
+  const slim = longish || ts === "dress" || L.build === "slim";
+  const legSkinBelow = pantsStyle === "shorts" || pantsStyle === "skirt" ? 7 : pantsStyle === "dress" ? 6 : 0;
+  return {
+    px,
+    headFront: f,
+    headSide: side,
+    headBack: back,
+    top: texHat ? "X" : bald ? "S" : "H",
+    torso: front,
+    torsoBack: behind,
+    sleeveStart,
+    sleeveCh: ts === "tank" ? "S" : "T",
+    slim,
+    legSkinBelow,
+    legCh: pantsStyle === "dress" ? "T" : "J",
+    hairStyle: hs,
+    hat: L.hat || null
+  };
+}
+
+/** 3D pieces a texture can't carry: tails, buns, spikes, brims, tall hats, headphones. */
+function addLookSkinExtras(pHead, sk, addPart) {
+  const px = sk.px;
+  const covered = sk.hat && !["headphones", "bow", "crown"].includes(sk.hat);
+  const hs = sk.hairStyle;
+  if (hs === "ponytail") addPart(sdBox(sub3(pHead, v3(0, -0.05, -0.205)), v3(0.045, 0.12, 0.03)), px.h, 0.45);
+  if (hs === "pigtails") {
+    addPart(sdBox(sub3(pHead, v3(-0.21, -0.07, -0.06)), v3(0.03, 0.1, 0.045)), px.h, 0.45);
+    addPart(sdBox(sub3(pHead, v3(0.21, -0.07, -0.06)), v3(0.03, 0.1, 0.045)), px.h, 0.45);
+  }
+  if (hs === "bun" && !covered) addPart(sdBox(sub3(pHead, v3(0, 0.22, -0.09)), v3(0.07, 0.045, 0.07)), px.h, 0.45);
+  if (hs === "spiky" && !covered) {
+    for (const [x, z] of [[-0.11, 0.06], [0.0, -0.03], [0.11, 0.06], [-0.06, -0.12], [0.08, -0.11]]) addPart(sdBox(sub3(pHead, v3(x, 0.215, z)), v3(0.035, 0.035, 0.035)), px.k, 0.45);
+  }
+  if (hs === "curly" && !covered) {
+    const q = sub3(pHead, v3(0, 0.12, -0.012));
+    const d = sdBox(q, v3(0.198, 0.075, 0.198));
+    if (d < 0.05) {
+      const cx = Math.floor((q.x + 0.2) / 0.05);
+      const cz = Math.floor((q.z + 0.2) / 0.05);
+      addPart(d, (cx + cz) % 2 ? px.H : px.h, 0.5);
+    }
+  }
+  const X = px.X;
+  if (sk.hat === "cap" || sk.hat === "hardhat") addPart(sdBox(sub3(pHead, v3(0, 0.12, 0.225)), v3(0.18, 0.012, 0.06)), px.x, 0.4);
+  if (sk.hat === "hardhat") addPart(sdBox(sub3(pHead, v3(0, 0.19, 0)), v3(0.195, 0.02, 0.195)), X, 0.3);
+  if (sk.hat === "tophat") {
+    addPart(sdBox(sub3(pHead, v3(0, 0.192, 0)), v3(0.235, 0.012, 0.235)), X, 0.35);
+    addPart(sdBox(sub3(pHead, v3(0, 0.3, 0)), v3(0.15, 0.11, 0.15)), X, 0.35);
+    addPart(sdBox(sub3(pHead, v3(0, 0.225, 0)), v3(0.153, 0.022, 0.153)), [176, 36, 48], 0.35);
+  }
+  if (sk.hat === "chef") addPart(sdBox(sub3(pHead, v3(0, 0.27, 0)), v3(0.17, 0.1, 0.17)), X, 0.5);
+  if (sk.hat === "crown") {
+    const band = Math.max(sdBox(sub3(pHead, v3(0, 0.215, 0)), v3(0.16, 0.04, 0.16)), -sdBox(sub3(pHead, v3(0, 0.22, 0)), v3(0.125, 0.1, 0.125)));
+    let d = band;
+    for (const [x, z] of [[-0.135, -0.135], [0.135, -0.135], [-0.135, 0.135], [0.135, 0.135], [0, 0.145], [0, -0.145], [0.145, 0], [-0.145, 0]]) d = Math.min(d, sdBox(sub3(pHead, v3(x, 0.27, z)), v3(0.022, 0.03, 0.022)));
+    addPart(d, X, 0.2, 0.06);
+  }
+  if (sk.hat === "headphones") {
+    const dCupL = sdBox(sub3(pHead, v3(-0.198, -0.01, 0.0)), v3(0.024, 0.068, 0.062));
+    const dCupR = sdBox(sub3(pHead, v3(0.198, -0.01, 0.0)), v3(0.024, 0.068, 0.062));
+    const dBand = sdBox(sub3(pHead, v3(0, 0.194, 0.0)), v3(0.198, 0.016, 0.036));
+    addPart(Math.min(dCupL, dCupR, dBand), sk.hatColorSet ? X : [248, 250, 252], 0.2);
+  }
+  if (sk.hat === "bow") addPart(sdBox(sub3(pHead, v3(0.1, 0.2, 0.07)), v3(0.07, 0.03, 0.025)), X, 0.3);
+}
 
 function evalDynamicExpressionOverlay(ix, iy, expression, baseTheme) {
   if (expression === "smile") return null;
@@ -874,12 +1136,14 @@ export function evalMinecraftAvatarSDF(pWorld, cfg = {}) {
   } = cfg;
 
   // "knight" wears 3D Diamond Armor OVER canonical Steve!
-  const baseChar = theme === "alex" ? "alex" : theme === "hoodie" ? "hoodie" : "steve";
-  const basePx = baseChar === "alex" ? ALEX_PX : baseChar === "hoodie" ? HOODIE_PX : STEVE_PX;
+  // A look skin (cfg.skin, see buildLookSkin) replaces the canonical maps; its face layout is Steve's.
+  const sk = cfg.skin || null;
+  const baseChar = sk ? "steve" : theme === "alex" ? "alex" : theme === "hoodie" ? "hoodie" : "steve";
+  const basePx = sk ? sk.px : baseChar === "alex" ? ALEX_PX : baseChar === "hoodie" ? HOODIE_PX : STEVE_PX;
   // A palette override (episode cast colours) is merged once per config, not per sample.
   const pxMap = palette ? cfg.__px || (cfg.__px = { ...basePx, ...palette }) : basePx;
   const face = cfg.blink || cfg.mouth || cfg.gazeX || cfg.brows || FACE_EXPRESSIONS.includes(expression) ? cfg : null;
-  const isSlim = baseChar === "alex" || baseChar === "hoodie";
+  const isSlim = sk ? sk.slim : baseChar === "alex" || baseChar === "hoodie";
 
   let p = sub3(pWorld, pos);
   if (roll !== 0) {
@@ -926,10 +1190,11 @@ export function evalMinecraftAvatarSDF(pWorld, cfg = {}) {
       const tx = clamp(Math.floor(((pTorso.x + 0.18) / 0.36) * 8), 0, 7);
       const ty = clamp(Math.floor(((pTorso.y + 0.27) / 0.54) * 12), 0, 11);
       const rowIdx = 11 - ty;
-      const torsoFront =
-        baseChar === "alex" ? ALEX_TORSO_FRONT : baseChar === "hoodie" ? HOODIE_TORSO_FRONT : STEVE_TORSO_FRONT;
+      const torsoFront = sk
+        ? pTorso.z <= 0.078 ? sk.torsoBack : sk.torso
+        : baseChar === "alex" ? ALEX_TORSO_FRONT : baseChar === "hoodie" ? HOODIE_TORSO_FRONT : STEVE_TORSO_FRONT;
       let ch = torsoFront[rowIdx][tx];
-      if (pTorso.z <= 0.078) {
+      if (!sk && pTorso.z <= 0.078) {
         // Back / sides of shirt (no front V-neck skin cutout)
         if (ch === "S" || ch === "s" || ch === "D" || ch === "U") ch = "T";
       }
@@ -991,14 +1256,15 @@ export function evalMinecraftAvatarSDF(pWorld, cfg = {}) {
         const ch = STEVE_HEAD_BACK[iz][ix];
         // The back-of-head rows near the nape carry skin; the crown is all hair (two skin
         // pixels there read as a pair of eyes on top of the head).
-        hCol = pxMap[ch === "d" || ch === "s" || ch === "S" ? "H" : ch] || pxMap.H;
+        hCol = sk && sk.top !== "H" ? pxMap[sk.top] : pxMap[ch === "d" || ch === "s" || ch === "S" ? "H" : ch] || pxMap.H;
       } else if (pHead.y < -0.172) {
         // Underside of chin (-Y)
         hCol = pxMap.d || pxMap.s;
       } else if (pHead.z > 0.172) {
         // Front face (+Z)
-        const frontMat =
-          baseChar === "alex" ? ALEX_HEAD_FRONT : baseChar === "hoodie" ? HOODIE_HEAD_FRONT : STEVE_HEAD_FRONT;
+        const frontMat = sk
+          ? sk.headFront
+          : baseChar === "alex" ? ALEX_HEAD_FRONT : baseChar === "hoodie" ? HOODIE_HEAD_FRONT : STEVE_HEAD_FRONT;
         const dyn = (face && episodeFaceOverlay(ix, iy, face, baseChar, pxMap)) || evalDynamicExpressionOverlay(ix, iy, expression, baseChar);
         if (dyn) {
           hCol = dyn;
@@ -1008,11 +1274,11 @@ export function evalMinecraftAvatarSDF(pWorld, cfg = {}) {
         }
       } else if (pHead.z < -0.172) {
         // Back face (-Z)
-        const ch = STEVE_HEAD_BACK[rowIdx][ix];
+        const ch = (sk ? sk.headBack : STEVE_HEAD_BACK)[rowIdx][ix];
         hCol = pxMap[ch] || pxMap.H;
       } else {
         // Left & Right Side faces (±X): iconic stepped Minecraft sideburns + ear + jawline!
-        const ch = STEVE_HEAD_SIDE[rowIdx][iz];
+        const ch = (sk ? sk.headSide : STEVE_HEAD_SIDE)[rowIdx][iz];
         hCol = pxMap[ch] || pxMap.S;
       }
       addPart(dHead, hCol, 0.42);
@@ -1043,12 +1309,14 @@ export function evalMinecraftAvatarSDF(pWorld, cfg = {}) {
       const c = isBorder ? [18, 124, 128] : isShine ? [214, 252, 248] : [74, 237, 217];
       addPart(dHelm, c, 0.14, 0.10);
     }
-  } else if (driftMode === "none" && theme === "hoodie") {
+  } else if (driftMode === "none" && theme === "hoodie" && !sk) {
     const dCupL = sdBox(sub3(pHead, v3(-0.198, -0.01, 0.0)), v3(0.024, 0.068, 0.062));
     const dCupR = sdBox(sub3(pHead, v3(0.198, -0.01, 0.0)), v3(0.024, 0.068, 0.062));
     const dBand = sdBox(sub3(pHead, v3(0, 0.194, 0.0)), v3(0.198, 0.016, 0.036));
     addPart(Math.min(dCupL, dCupR, dBand), [248, 250, 252], 0.2);
   }
+
+  if (sk && driftMode === "none") addLookSkinExtras(pHead, sk, addPart);
 
   // 4. Canonical 4x12x4 (Steve, halfW=0.09) or 3x12x4 (Alex, halfW=0.0675) Left & Right Arms
   // Exact Minecraft ModelPlayer pivot: 2px (0.09) below top of torso (y = 0.40 -> pivot y = 0.31), flush at x = ±(0.18 + armHalfW)
@@ -1075,10 +1343,12 @@ export function evalMinecraftAvatarSDF(pWorld, cfg = {}) {
         const nArm = (texHash(ax + side * 7, ay, az) - 0.5) * 12;
         // Official Steve has exact 4px sleeve (ay = 8..11) and 8px bare tan arm (ay = 0..7)!
         // Alex has 3px sleeve (ay = 9..11); Hoodie has long hoodie sleeve (ay = 2..11).
-        const sleeveStart = baseChar === "hoodie" ? 2 : baseChar === "alex" ? 9 : 8;
+        const sleeveStart = sk ? sk.sleeveStart : baseChar === "hoodie" ? 2 : baseChar === "alex" ? 9 : 8;
         let armCol;
         if (ay >= sleeveStart) {
           armCol = shadeTexel(ay === sleeveStart ? pxMap.c : pxMap.T, nArm * 0.7);
+        } else if (sk && sk.sleeveCh === "S" && ay >= 11) {
+          armCol = shadeTexel(pxMap.T, nArm * 0.7);
         } else {
           armCol = shadeTexel(ay === 0 ? (pxMap.s || pxMap.S) : pxMap.S, nArm);
         }
@@ -1163,7 +1433,11 @@ export function evalMinecraftAvatarSDF(pWorld, cfg = {}) {
         let legCol;
         if (ly === 0) legCol = pxMap.g;
         else if (ly === 1) legCol = pxMap.G;
-        else if (baseChar === "steve" && theme !== "knight" && side === 1 && ly === 11 && pLeg.z > 0.07) {
+        else if (sk) {
+          const isInnerSeam = (side === -1 && lx === 3) || (side === 1 && lx === 0);
+          if (ly < sk.legSkinBelow) legCol = shadeTexel(pxMap.S, nLeg);
+          else legCol = shadeTexel(isInnerSeam ? pxMap[sk.legCh === "T" ? "t" : "j"] : pxMap[sk.legCh], nLeg);
+        } else if (baseChar === "steve" && theme !== "knight" && side === 1 && ly === 11 && pLeg.z > 0.07) {
           // Canonical Steve untucked cyan shirt corner hanging 1px onto right pant top!
           legCol = pxMap.c;
         } else {
@@ -4452,17 +4726,85 @@ function resolveSignatureActingPose(ce = {}, idx = 0) {
 }
 
 
+const LOOK_STYLE_KEYS = ["topStyle", "pantsStyle", "hairStyle", "hat", "pattern", "features"];
+
+function mcCastTheme(c = {}) {
+  const vis = c.visualDNA && typeof c.visualDNA === "object" ? c.visualDNA : {};
+  const explicit = splitVariant(vis.theme3d || c.theme3d || c.skin || vis.skin || "").theme;
+  return mapArchetypeToMc(vis.archetype || c.archetype || c.id, explicit, vis.rig || c.rig);
+}
+
+/** Looks of an episode's player cast, exactly as the renderer dresses them (null otherwise). */
+export function resolveEpisodeLooks(specData = {}) {
+  const castList = Array.isArray(specData.cast) ? specData.cast : [];
+  const players = castList.map((c) => (mcCastTheme(c).rig === "player" ? c : null));
+  return resolveCastLooks(players, {
+    platform: "minecraft",
+    seed: episodeLookSeed(specData),
+    topOf: (i) => (players[i] ? (MC_PRESET_LOOKS[mcCastTheme(players[i]).theme] || MC_PRESET_LOOKS.steve).top : null)
+  });
+}
+
+/** One line per dressed cast member, for shot lists and prompts. */
+export function describeEpisodeLooks(specData = {}, lang = "zh") {
+  const castList = Array.isArray(specData.cast) ? specData.cast : [];
+  return resolveEpisodeLooks(specData)
+    .map((e, i) => {
+      if (!e) return null;
+      const c = castList[i] || {};
+      const who = c.name || c.id || `#${i + 1}`;
+      if (e.look) return `${who}: ${describeLook(e.look, lang)}`;
+      return lang === "zh" ? `${who}: 配色变体 ${e.variant}` : `${who}: colourway ${e.variant}`;
+    })
+    .filter(Boolean);
+}
+
+/**
+ * A resolved look for a player: a generated skin (auto looks, or a look that names shapes) or a
+ * recolour of the preset (colours only, or a "steve~2" colourway).
+ */
+function lookSkinFor(entry, theme) {
+  if (!entry) return { skin: null, palette: null };
+  const preset = MC_PRESET_LOOKS[theme] || MC_PRESET_LOOKS.steve;
+  const basePx = theme === "alex" ? ALEX_PX : theme === "hoodie" ? HOODIE_PX : STEVE_PX;
+  if (!entry.look) {
+    const v = entry.variant;
+    return { skin: null, palette: paletteOverrides({ shirt: colorway(basePx.T, v), pants: colorway(basePx.J, v) }) };
+  }
+  const L = entry.look;
+  const given = L.given || [];
+  if (entry.mode !== "auto" && !LOOK_STYLE_KEYS.some((k) => given.includes(k))) {
+    return { skin: null, palette: paletteOverrides({ shirt: L.top, pants: L.pants, skin: L.skin, hair: L.hair, shoes: L.shoes, eyes: L.eyes }) };
+  }
+  let look = L;
+  if (entry.mode !== "auto") {
+    look = { ...preset };
+    for (const k of given) if (L[k] !== undefined) look[k] = L[k];
+    if (given.includes("hairStyle") && !given.includes("hat") && theme === "hoodie") look.hat = null;
+  }
+  // A suit is one colour top to bottom unless the trousers are named.
+  if (look.topStyle === "suit" && !given.includes("pants")) look = { ...look, pants: look.top };
+  const skin = buildLookSkin(look);
+  if (look.hatColor) skin.hatColorSet = true;
+  return { skin, palette: null };
+}
+
 export function buildDeclarativeEpisodeBuilder(specData = {}) {
   const rawCast = Array.isArray(specData.cast) && specData.cast.length > 0 ? specData.cast : [{ id: "steve", name: "Steve", archetype: "steve", rig: "player" }];
+  // Free looks: "auto" themes get a generated skin, look text dresses a preset, "steve~2" recolours it.
+  const castLooks = resolveEpisodeLooks({ ...specData, cast: rawCast });
   const castEntries = rawCast.map((c, idx) => {
     const vis = c.visualDNA && typeof c.visualDNA === "object" ? c.visualDNA : {};
-    const { rig, theme } = mapArchetypeToMc(vis.archetype || c.archetype || c.id, vis.theme3d || c.theme3d || c.skin || vis.skin, vis.rig || c.rig);
+    const { rig, theme } = mcCastTheme(c);
+    const dressed = rig === "player" ? lookSkinFor(castLooks[idx], theme) : { skin: null, palette: null };
+    const explicitPal = paletteOverrides(c.palette || vis.palette || c.colors || vis.colors);
     return {
       id: c.id || `cast_${idx}`,
       name: c.name || `Player ${idx + 1}`,
       rig,
       theme,
-      palette: paletteOverrides(c.palette || vis.palette || c.colors || vis.colors),
+      skin: dressed.skin,
+      palette: dressed.palette || explicitPal ? { ...(dressed.palette || {}), ...(explicitPal || {}) } : null,
       defaultFace: vis.face || c.face || "smile",
       holds: c.holds ?? vis.holds ?? null,
       performanceDNA: c.performanceDNA || {}
@@ -4822,6 +5164,7 @@ export function buildDeclarativeEpisodeBuilder(specData = {}) {
           pos: mp,
           theme: ac.theme ? mapArchetypeToMc(ac.theme, ac.theme).theme : castDef.theme,
           palette: paletteOverrides(ac.palette) || castDef.palette,
+          skin: ac.theme ? null : castDef.skin,
           expression: mot.expressionOverride || ac.expression || shot.expressionPrimary || castDef.defaultFace || "smile",
           heldItem: typeof held === "string" && ["pickaxe", "sword", "lantern", "tnt-mini", "torch", "diamond"].includes(held) ? held : "none",
           hurtTint: Boolean(ac.hurt) && phase < 0.35
@@ -4898,7 +5241,7 @@ function plateName(prefix, s, k) {
 }
 
 // Bump when the renderer output changes so kept plates (--keep-tmp) are re-rendered.
-const PLATE_RENDERER_VERSION = "1.4.0-voxel-director-plates";
+const PLATE_RENDERER_VERSION = "1.5.0-voxel-director-plates";
 
 // Spec keys only the edit stage reads (finish, captions, sound, publishing): re-grading,
 // re-captioning or re-scoring reuses kept plates.
@@ -5016,7 +5359,7 @@ function renderCustomSpecShard(specPath, rawDir, force, shardIdx, shardCount, ou
     if (ce.rig === "creeper") return (p) => new SceneHit().addModel(evalCreeperSDF(q0(p), { pos: v3(0, -0.25, 0), yaw: mot.yaw }), 1);
     if (ce.rig === "enderman") return (p) => new SceneHit().addModel(evalEndermanSDF(q0(p), { pos: v3(0, 0.01, 0), yaw: mot.yaw, carriesGrass: ce.holds === "grass" }), 1);
     if (ce.rig === "axolotl") return (p) => new SceneHit().addModel(evalAxolotlSDF(q0(p), { pos: v3(0, -0.547, 0), yaw: mot.yaw }), 1);
-    const cfg = { ...toMcPose(mot), pos: v3(0, 0, 0), theme: ce.theme, palette: ce.palette, expression: pose.expression || ce.defaultFace || "smile", heldItem: typeof ce.holds === "string" ? ce.holds : "none" };
+    const cfg = { ...toMcPose(mot), pos: v3(0, 0, 0), theme: ce.theme, palette: ce.palette, skin: ce.skin, expression: pose.expression || ce.defaultFace || "smile", heldItem: typeof ce.holds === "string" ? ce.holds : "none" };
     return (p) => new SceneHit().addModel(evalMinecraftAvatarSDF(q0(p), cfg), 1);
   };
 

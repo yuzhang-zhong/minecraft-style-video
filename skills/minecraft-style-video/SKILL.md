@@ -6,7 +6,7 @@ description: |
   中文触发词：我的世界（MC）像素方块小人竖屏短视频、本地3D动画预览与分镜脚本、可灵/即梦防崩坏提示词、防止AI视频把方块手画成五根手指或圆滑金属。
 license: MIT
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Minecraft Style Video (`minecraft-style-video`)
@@ -119,6 +119,7 @@ node scripts/render_preview.mjs --spec ./my-episode/episode.json --out-dir ./my-
 - **World**:
   - Sets: `plains`, `cave`, `village`, `house`, `nether`, `end`, `beach`, `snowy`, `studio`, with `time: sunset | night | noon`.
   - Rigs: `player` (skins `steve`, `alex`, `knight`, `hoodie`, recoloured with `palette`), `creeper`, `enderman`, `axolotl`.
+  - Looks / 角色造型: `CAST: ava=auto:Ava` (or `"theme3d": "auto"`) generates a whole skin that changes per episode; `look=red hoodie+black ponytail` or a line `LOOK alex: 黄色毛线帽、戴眼镜、格子衬衫` describes anyone in words (hair, hats, tops, patterns, bottoms, glasses, beards, freckles); `steve~2` is a recoloured twin; `LOOKSEED:` re-rolls. The shot list's *Cast looks* line says what each player wears. Don't dress a whole cast as Steve and Alex. See [`references/character-looks.md`](references/character-looks.md).
   - Props: `tnt`, `chest`, `crafting_table`, `diamond_ore`, `lantern`, `torch`, dropped items, `smoke`, and textured `voxel` block parts.
 - **Finish**:
   - `--style cinematic` (the default): shader-pack light, depth of field on every shot, film look, glow and light grain.
@@ -205,5 +206,6 @@ node scripts/render_preview.mjs
 - [`references/short-video-beats-and-audio.md`](references/short-video-beats-and-audio.md): 0 to 3.5s hook patterns, voxel particle physics, camera transitions, Minecraft SFX cues, and caption placement for 9:16 vertical shorts.
 - [`references/viral-archetypes-catalog.md`](references/viral-archetypes-catalog.md): 6 reusable short-video templates covering character skits and isometric block builds.
 - [`references/classic-minecraft-catalog.md`](references/classic-minecraft-catalog.md): Pre-rendered library of 6 iconic characters/mobs (`Steve`, `Alex`, `Diamond Knight`, `Cozy Hoodie`, `Creeper`, `Enderman`) and 8 canonical voxel blocks/tools (`Grass Block`, `Diamond Ore`, `TNT`, `Crafting Table`, `Hinged Chest`, `Sticky Piston`, `Diamond Pickaxe`, `Diamond Sword`).
+- [`references/character-looks.md`](references/character-looks.md): generated and described skins (`auto`, `look`, `~N`, `LOOK` / `LOOKSEED`), the words they understand and how they become texels.
 - [`templates/`](templates/): blank markdown templates for character/object cards, storyboards, and shot prompts.
 - [`examples/`](examples/): 6 complete checked-in short-video packages (`diamond-creeper-ambush`, `cozy-lantern-build`, `pro-builder-vs-noob-tnt`, `redstone-chain-asmr`, `enderman-block-heist`, `axolotl-rainy-shelter`) with rendered PNG sheets, GIFs, and MP4 videos.

@@ -83,6 +83,8 @@ node scripts/render_preview.mjs --spec ./my-episode/episode.json --out-dir ./my-
 
 剧本格式、场景、角色骨架和道具见[导演说明](references/director-episode-engine.md)。
 
+**每个玩家都有自己的皮肤。** `"theme3d": "auto"` 为每个角色生成一整套每集不同的皮肤；`"look": "红色卫衣、牛仔裤、黑色马尾、戴眼镜"`（中英文都行）按文字生成皮肤：12 种发型、8 种帽子、11 种上衣（可加条纹、格子）、短裤短裙连衣裙、眼镜、胡子、雀斑，仍是标准 8x8 / 8x12 像素布局。剧本里用 CAST 的 `look=`、`LOOK <id>:` 和 `LOOKSEED:`。详见 [角色造型](references/character-looks.md)。
+
 ## 怎么让体素短片不跑偏
 
 多镜头图生视频最稳的做法，是先用[角色三视图](assets/showcase/steve_alex_turnaround_sheet.zh.png)锚定首帧，每段 4-5 秒镜头只放一个主动作，同时把可灵这类模型的创意度控制在 `0.35` 到 `0.45` 之间来保住像素锐边。常见串味问题与工作流程可参考[防串味对比图](assets/showcase/drift_rescue_comparison.zh.png)和[五步工作流图](docs/pipeline.zh.svg)。

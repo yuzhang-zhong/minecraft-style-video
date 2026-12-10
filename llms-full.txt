@@ -1,7 +1,7 @@
 # minecraft-style-video — Full Machine-Readable Technical Dossier (llms-full.txt)
 
 Repository: https://github.com/yuzhang-zhong/minecraft-style-video
-License: MIT | Version: 1.4.0 | Runtime: Node.js 18+ (zero npm runtime dependencies)
+License: MIT | Version: 1.5.0 | Runtime: Node.js 18+ (zero npm runtime dependencies)
 Canonical Skill Entry: `skills/minecraft-style-video/SKILL.md`
 Plugin Manifests: `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `agents/openai.yaml`
 Director Episode Engine (1.4.0): `scripts/director.mjs` (screenplay -> episode.json, shot list, story arc) -> `scripts/render_preview.mjs --spec` (film-grammar cameras, acting layer, nine voxel sets with shader-pack light, depth plates, captions, score, voxel SFX, MP4/GIF) -> `scripts/drift_check.mjs --spec` (Gates 6–8). Details: `references/director-episode-engine.md`.
