@@ -23,3 +23,8 @@ Planning and prompt checks use Node.js 18+. The supplied local preview renderer 
 - [How do I keep a mob recognizable across cuts?](https://yuzhang-zhong.github.io/minecraft-style-video/#mob)
 - [Does a preview require launching the game?](https://yuzhang-zhong.github.io/minecraft-style-video/#preview)
 - [How big is a voxel character’s head next to a world block?](https://yuzhang-zhong.github.io/minecraft-style-video/#grid)
+
+## Interactive example
+
+- [Four worlds in four seconds.](https://yuzhang-zhong.github.io/minecraft-style-video/#exhibit) Start with the synchronized reel. Open a single shot to study where a prop lands, then use the object sheet to check its scale.
+- [Source for the example](https://github.com/yuzhang-zhong/minecraft-style-video/blob/ba6b1e90057411a43cd42e0b4fff4ae87f735de5/assets/showcase/minecraft_shorts_reel.mp4)
