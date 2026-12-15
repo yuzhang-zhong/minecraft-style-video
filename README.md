@@ -132,10 +132,22 @@ npm run validate && npm run test:discovery && npm test
 <details>
 <summary>中文速览与常见场景 · Chinese overview</summary>
 
-面向《我的世界》（MC）体素竖屏短视频分镜与本地 3D 预演的开源 Agent Skill，适配 Claude Code、Codex、GitHub Copilot 与 Cursor。无需先装 Blockbench 或 Mine-imator，就能锁定 `8x8x8` 方块头、无五指平头方块手与 `16x16x16` 像素方块比例，把剧情拆成 4 镜 `9:16` 竖屏短视频分镜。
+面向《我的世界》（MC）体素竖屏短视频分镜与本地 3D 预演的开源 Agent Skill，适配 Claude Code、Codex、GitHub Copilot 与 Cursor（也可生成 Cursor 我的世界分镜脚本，或用 Codex 拆解体素洞穴探索的运镜节奏）。作为轻量的 Blockbench 替代预览方案，不装 Blockbench 或 Mine-imator 也能锁定 `8x8x8` 方块头、无五指平头方块手与 `16x16x16` 像素方块比例，对比 `8x8x8` 道具和 `16x16x16` 方块在镜头里的大小，支持 `8x8x8` 体素道具本地渲染与预览体素小屋的竖屏短片（注：分镜编译与防跑偏检查仅需 Node.js 18+；`render_preview.mjs` 的本地 3D 画面渲染与 MP4 / GIF 打包当前依赖 Windows PowerShell `System.Drawing` 与 `ffmpeg`，本地渲染方块短片选 MP4 还是 GIF 方便审稿可按是否需要音效决定，MC 挖矿循环导出 GIF 适合快速发群）。
 
-- **常见场景：** 在本地预演 MC 苦力怕挖矿偷袭、红石活塞连动点灯、木屋挂灯笼、末影人搬草方块等竖屏短视频，并生成可灵（Kling）、即梦（Seedance）、海螺、通义万相、Sora 等模型的防崩坏提示词。
-- **完整中文说明：** 详见 [简体中文文档（README.zh-CN.md）](README.zh-CN.md)。
+- **方块材质防平滑、像素剑防跑偏与五指检查：** 内置检查器专门修复像素剑变成光滑金属（如可灵像素剑挥动时保留锯齿边不要镜面反光）、史蒂夫拿火把出现五指检查（解决角色手部抓取道具怎样防止长出手指）、苦力怕脸部贴图模糊修正，以及 Sora 像素草地变圆提示词。同时覆盖自然环境防平滑写法：如可灵我的世界方块云提示词、即梦方块水不要写实波纹、即梦下雪镜头雪花别变成圆点，以及 Runway 像素地牢火把光影不要柔焦的提示词，让竖屏矿洞探索视频背景保留方块边还能看清人。
+- **竖屏机位、红石循环与常见分镜场景：** 除内置 6 套短片外，还可用自定义规格编排红石活塞动画（含红石活塞推箱子动作预演、红石活塞一格一格推方块循环动画怎么排节奏）、末影人瞬移（末影人瞬移前后保持机位、末影人消失前后固定机位留空半拍怎么写）、美西螈游泳循环与美西螈洞穴竖屏镜头构图（美西螈水下转身保持像素尾巴在画面里）、苦力怕从墙角探头镜头先别暴露全身、抖音我的世界矿车短片分镜（矿车急转弯本地看竖屏动态分镜）、小红书方块农场沉浸式收菜短片的循环分镜，以及海螺沙漠方块落沙动画模板。
+- **常见创作问答（本地预览、光影反光与循环衔接）：**
+  - **免建模预览、隧道亮光与末影人空镜：** 如果我这台电脑没装建模软件，能不能先做个矿车冲出隧道的预览，看外面的亮光会不会太刺眼？在配置了 PowerShell 与 `ffmpeg` 的 Windows 环境下可直接渲染动态样片核对明暗过渡（其他系统可先编译分镜脚本与关键帧提示词）；若末影人消失的那一刻我想让镜头完全不动，能先出个预览看看空镜停多久合适吗，固定机位分镜与本地时间轴预演可以直接标出每一拍停顿。
+  - **锯齿像素剑、史蒂夫火把五指与草地泥土像素：** 可灵每次都把我那把有锯齿的像素剑做成发亮的铁剑，提示词里要怎么强调这点？编译出的提示词会显式写明阶梯状像素边缘并禁用金属镜面高光；若生成的史蒂夫拿起火把时突然长出了手指，有没有办法在送进模型前先检查提示词，运行 `drift_check.mjs` 即可在提交前拦截五指词条；若视频里搭的草地看起来像一块块塑料玩具，怎么在提示词里强调它的侧面也要有泥土像素，角色与方块卡会锁定顶面像素草皮与四壁粗糙泥土像素分层。
+  - **玻璃桥倒影、红石与挖矿循环、下雪村庄及美西螈转身：** 想拍苦力怕跟着我走过玻璃桥，能不能用倒影先给观众一点提示，又不直接让它露脸？分镜器支持先排桥面像素倒影特写再切转身反应；若红石活塞推完一个方块之后我想让画面自然接回第一帧，该怎么排每一步的时间，或者我想把洞里挖到矿石的片段剪成循环短片，结尾怎么拍才不会看出跳回了第一帧，四拍循环模板会对齐首尾机位与活塞复位节拍；准备用即梦做一个下雪的方块村庄，可不可以让雪花也是像素状而不是圆圆的光点，以及我想拍美西螈在水洞里转身的镜头，画面怎么留位置才不会把它的尾巴给切掉，竖屏安全区检查与体素粒子词条都会提前固定下来。
+
+完整中文说明详见 [简体中文文档（README.zh-CN.md）](README.zh-CN.md)。
+
+**English scenario guide & creator Q&A:**
+
+- **Stopping chrome blades, smeared mob faces, plastic bricks, and finger drift:** When a pixel sword looks like chrome or turns into shiny steel when it swings, when Steve keeps getting fingers (or gets individual fingers when picking up a torch), when a Creeper face texture keeps smearing between a wide shot and a closeup, or when grass terrain looks like tiny plastic bricks instead of crisp voxel blocks, `drift_check.mjs` acts as a prompt checker that flags realistic hands, soft gradients, and smooth metal before generating clips. You can compile Runway, Sora, Wan, Kling, or Seedance negative prompts to stop a pixel sword becoming smooth metal, match Creeper markings across cuts, keep square clouds, keep a block water surface with square ripples, keep pixel shadows around a voxel torch flicker storyboard with no soft gradients, and write a snowy mining clip where blocks still look crisp while square snow is falling.
+- **9:16 portrait shorts, mob reveals, and loop timing:** Use Claude Code, Codex, or Cursor to plan Minecraft portrait shorts without Blockbench installed: outline a shot list where a Creeper appears in the background without ruining the gag with an early cut, sketch a cave sequence with one torch and a tunnel-end reveal, stage a Minecraft inventory gag shot list, or frame bridge building with clear silhouettes in portrait format. For timing-sensitive beats, block an Enderman doorway camera or Enderman teleport shot that keeps the mob in exactly the same spot with fixed framing and hard cuts, frame an Axolotl swim loop in cave water with bright Axolotls so its tail stays in view in portrait mode, or pace a 9:16 farm harvest loop for TikTok and a Redstone piston loop timing preview showing a piston extending one block on the beat without camera shake before you commit credits.
+- **Offline animatics, minecart camera angles, and voxel scale checks:** Want to preview Minecraft minecart camera movement or a minecart ride without installing Blockbench just to see if corners feel too fast, check an overhead crafting table angle, or test putting little `8x8x8` voxel props next to full `16x16x16` terrain blocks so the scale difference reads? Planning, `director.mjs`, and `drift_check.mjs` run anywhere on Node.js 18+ with zero npm packages, while local 3D MP4 and GIF animatic rendering in `render_preview.mjs` uses Windows PowerShell `System.Drawing` and `ffmpeg`.
 
 </details>
 
