@@ -1,7 +1,16 @@
 # Minecraft Style Video
 
-> Make a Minecraft-style voxel video with consistent characters, mobs and blocks. Render an animatic locally for free or export prompts for an external service.
+> Make a Minecraft-style voxel short from a build idea. Keep mobs and blocks consistent in four shots and render an animatic locally for free or export prompts.
 > 把建造过程或故事做成 Minecraft 风格体素短片。设定角色、生物和方块，生成分镜、本地动画或外部视频模型提示词。
+
+## Getting started
+
+- [Make a voxel short from a build idea](https://yuzhang-zhong.github.io/minecraft-style-video/#start)
+- [Installation and examples](https://github.com/yuzhang-zhong/minecraft-style-video#quick-start)
+
+Install the skill and give your agent a small story. Ask for a character sheet before it starts the shot list.
+
+The local renderer uses Windows PowerShell and ffmpeg. External video services and coding assistants may have separate fees.
 
 ## Guides
 
