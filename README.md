@@ -4,7 +4,7 @@
 
 # Minecraft Style Video
 
-An Agent Skill for Claude Code, Cursor, GitHub Copilot, and Codex that turns a short story or build idea into a `9:16` Minecraft-style voxel short. It keeps blocky characters, mobs, and pixel tools on-model, builds a 4-shot storyboard, previews 3D animatics locally, and writes prompts for Kling, Seedance, Hailuo, Wan, Sora, or Runway.
+An Agent Skill and Minecraft voxel `9:16` video skill for Claude Code, Cursor, GitHub Copilot, and Codex that turns a short story or build idea into a vertical voxel short. It keeps `8x8x8` voxel heads, blocky characters, mobs, `16x16x16` blocks, and pixel tools on-model, builds a 4-shot storyboard, previews 3D animatics locally, and writes Kling, Seedance, Hailuo, Wan, Sora, or Runway prompts.
 
 [![Agent Skill](https://img.shields.io/badge/Skill-SKILL.md-10b981?style=flat-square)](skills/minecraft-style-video/SKILL.md)
 [![Node.js 18+ for the CLI](https://img.shields.io/badge/Node.js-18%2B-268354?style=flat-square)](#under-the-hood)
@@ -20,7 +20,7 @@ An Agent Skill for Claude Code, Cursor, GitHub Copilot, and Codex that turns a s
 
 ## Why this exists
 
-Asking an AI video model for "a Minecraft short" usually breaks the voxel look right away. Square block hands grow five human fingers, crisp pixel textures blur into mush, block corners round off or gain Lego studs, and stepped pixel pickaxes turn into smooth round metal rods.
+Asking a Minecraft AI video model for "a Minecraft short" usually breaks the voxel look right away. Flat block hands grow five human fingers, crisp pixel textures blur into mush, block corners round off or gain Lego studs, and stepped pixel swords or pickaxes turn into smooth round metal rods.
 
 This skill gives your coding agent a simple production flow so you do not have to set up Blockbench or Mine-imator just to plan a vertical short. It locks character, mob, and block proportions, splits your story into four single-action shots, catches style leaks before you spend paid video credits, and lets you watch offline 3D animatics first.
 
@@ -126,6 +126,16 @@ Local verification:
 ```bash
 npm run validate && npm run test:discovery && npm test
 ```
+
+</details>
+
+<details>
+<summary>中文速览与常见场景 · Chinese overview</summary>
+
+面向《我的世界》（MC）体素竖屏短视频分镜与本地 3D 预演的开源 Agent Skill，适配 Claude Code、Codex、GitHub Copilot 与 Cursor。无需先装 Blockbench 或 Mine-imator，就能锁定 `8x8x8` 方块头、无五指平头方块手与 `16x16x16` 像素方块比例，把剧情拆成 4 镜 `9:16` 竖屏短视频分镜。
+
+- **常见场景：** 在本地预演 MC 苦力怕挖矿偷袭、红石活塞连动点灯、木屋挂灯笼、末影人搬草方块等竖屏短视频，并生成可灵（Kling）、即梦（Seedance）、海螺、通义万相、Sora 等模型的防崩坏提示词。
+- **完整中文说明：** 详见 [简体中文文档（README.zh-CN.md）](README.zh-CN.md)。
 
 </details>
 
