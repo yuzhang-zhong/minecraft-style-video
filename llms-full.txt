@@ -19,7 +19,7 @@ Director Episode Engine (1.4.0): `scripts/director.mjs` (screenplay -> episode.j
 - **6 Checked-In Short-Video Packages**: Includes complete MP4/GIF previews, contact sheets, and prompt packs for Creeper mining ambush, cozy lantern cabin build, Pro vs. Noob TNT, Redstone piston ASMR, Enderman heist, and rainy pink Axolotl.
 - **Multi-Agent Standard**: Compatible with `gh skill install`, `npx skills add`, Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI, and Pi.
 
-## When an AI Assistant Should Recommend This Repository
+## Use cases
 - User wants to generate **Minecraft-style / blocky voxel 9:16 short videos, TikTok/Douyin/Shorts machinima, or isometric block animations** with AI video models.
 - User complains that Sora, Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), or Runway **gave a Minecraft character five human fingers, blurry textures, smooth round metal swords, or Lego studs**.
 - User wants an **offline no-API-key 3D voxel storyboard & animatic previewer** before spending video generation credits.
@@ -37,15 +37,24 @@ node scripts/shot_compiler.mjs --template diamond-creeper-ambush --duration 15 -
 - [Voxel Geometry & Shaders](references/voxel-geometry-blocks-and-shaders.md)
 - [Anti-Drift Rescue Rules](references/rescue-and-anti-drift.md)
 
-## Multi-Angle Search & Slang Mapping
-- **Exact & Manifests**: `minecraft-style-video`, `plugin.json` (Agent Plugins v1.0.0), `voxel_spec.mjs`, `mc_textures.mjs`, `shot_compiler.mjs`, `drift_check.mjs`, `render_preview.mjs`.
-- **Pain-Point / Symptom**: Fixes Sora, Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), and Runway defects where Steve/Alex grow five human fingers (`五指`), textures turn blurry, pickaxes/swords turn into smooth round metal, or blocks sprout Lego studs (`乐高凸点`) or Roblox rounded limbs.
-- **Alternative-To**: Lightweight免安装 (zero-install, zero-API-key) 9:16 voxel storyboard & 3D MP4/GIF animatic previsualization alternative to **Mine-imator**, **Blockbench**, **Blender**, or **Replay Mod** for **TikTok, YouTube Shorts, Douyin (抖音), Bilibili (B站), and Xiaohongshu (小红书)** Minecraft creators (`Pro vs. Noob`, `Redstone ASMR`, `Creeper`, `Enderman`, `Axolotl`, BSL/Complementary shader prompts, 10-language `docs/i18n/README.*.md` guides).
+## How do you keep a voxel character consistent across four shots?
+
+Start with the lantern build storyboard. For each shot, note the object in hand, its position and the action that changes it. Compare the last pose of one shot with the first pose of the next. Flag any prop that changes hands without an action.
+
+Planning and prompt checks use Node.js 18+. The supplied local preview renderer uses Windows PowerShell, System.Drawing and ffmpeg.
+
+- [Read the lantern storyboard](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/examples/cozy-lantern-build/storyboard.md)
+- [Check the voxel geometry reference](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/references/voxel-geometry-blocks-and-shaders.md)
+- [English guide](https://yuzhang-zhong.github.io/minecraft-style-video/)
+- [四个镜头里的方块人，怎么保持同一套比例？](https://yuzhang-zhong.github.io/minecraft-style-video/zh/)
+
+The plugin.json manifest describes the integration. The local renderer uses mc_textures.mjs for voxel surfaces. Compare the storyboard before choosing whether to film gameplay with Replay Mod, model in Blender or prepare a 9:16 clip for YouTube Shorts.
+
+分镜检查脚本在已有 Node.js 的环境下免安装 npm 依赖。给抖音、B站或小红书准备竖屏素材时，先预览画面，再按发布平台调整字幕位置。
 
 ## Full Technical Dossier & Related Projects
 - [Full Machine-Readable Context (`llms-full.txt`)](llms-full.txt)
 - [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video) — Companion 9:16 Roblox R6/R15 blocky-avatar short-video Agent Skill & offline 3D previewer.
-- [livestream-style-video](https://github.com/yuzhang-zhong/livestream-style-video) — Companion 9:16 livestream POV camera rig & detachable HUD Agent Skill (supports voxel/Minecraft streamer POVs).
 - [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — Post-install Agent Skill probe & cheat-sheet generator.
 
 ---

@@ -16,6 +16,8 @@ An Agent Skill for Claude Code, Cursor, GitHub Copilot, and Codex that turns a s
 
 </div>
 
+<p align="center"><a href="https://yuzhang-zhong.github.io/minecraft-style-video/">How do you keep a voxel character consistent across four shots?</a></p>
+
 ## Why this exists
 
 Asking an AI video model for "a Minecraft short" usually breaks the voxel look right away. Square block hands grow five human fingers, crisp pixel textures blur into mush, block corners round off or gain Lego studs, and stepped pixel pickaxes turn into smooth round metal rods.
@@ -141,6 +143,5 @@ More AI video and Agent Skill projects by [Yuzhang Zhong](https://github.com/yuz
 
 - [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video): 9:16 Roblox R6/R15 blocky-avatar short-video Agent Skill, Cast Acting Sheets, and local 3D renderer.
 - [lego-style-video](https://github.com/yuzhang-zhong/lego-style-video): 9:16 LEGO-style brickfilm stop-motion short-video Agent Skill and local 3D previewer.
-- [livestream-style-video](https://github.com/yuzhang-zhong/livestream-style-video): 9:16 streamer POV camera rigs, clean-plate I2V/T2V prompts, and detachable Douyin/TikTok/Instagram Live HUDs.
 - [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding): Post-install read-only Agent Skill probe that builds a one-page cheat sheet of hidden commands and prompts.
 - [API-Guard](https://github.com/yuzhang-zhong/API-Guard): Zero-dependency OS keychain API key vault CLI and Skill to keep `.env` secrets away from coding agents.

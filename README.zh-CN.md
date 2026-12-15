@@ -16,6 +16,8 @@
 
 </div>
 
+<p align="center"><a href="https://yuzhang-zhong.github.io/minecraft-style-video/zh/">四个镜头里的方块人，怎么保持同一套比例？</a></p>
+
 ## 这个项目解决什么问题
 
 直接让 AI 视频模型生成「我的世界短片」，像素体素的质感很快就会走样。平头方块手容易长出五根人类手指，清晰的像素贴图被糊成油画，方块棱角磨圆或者长出乐高圆粒，锯齿像素钻石镐也会变成圆滑金属棍。
@@ -139,6 +141,5 @@ Agent 回复与命令行 `--lang` 支持 `en`、`zh`、`zh-tw`、`ja`、`ko`、`
 
 - [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video)：9:16 Roblox R6/R15 方块人短视频 Agent Skill 与本地 3D 预演引擎。
 - [lego-style-video](https://github.com/yuzhang-zhong/lego-style-video)：9:16 乐高风格定格积木短视频 Agent Skill 与本地 3D 预演工具。
-- [livestream-style-video](https://github.com/yuzhang-zhong/livestream-style-video)：9:16 直播间视角镜头编排、纯净底片提示词与可拆卸界面叠加 Skill。
 - [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding)：新装 Agent Skill 安全只读探测与一页式速查卡生成工具。
 - [API-Guard](https://github.com/yuzhang-zhong/API-Guard)：用系统钥匙串替代明文 `.env` 的 API Key 隔离 CLI 与 Agent Skill。
