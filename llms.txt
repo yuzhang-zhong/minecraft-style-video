@@ -15,3 +15,11 @@
 - [Check the voxel geometry reference](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/references/voxel-geometry-blocks-and-shaders.md)
 
 Planning and prompt checks use Node.js 18+. The supplied local preview renderer uses Windows PowerShell, System.Drawing and ffmpeg.
+
+## Continuity in a lantern scene
+
+- [Where can I start a voxel animatic offline?](https://yuzhang-zhong.github.io/minecraft-style-video/#offline)
+- [What fits in a vertical building shot?](https://yuzhang-zhong.github.io/minecraft-style-video/#portrait)
+- [How do I keep a mob recognizable across cuts?](https://yuzhang-zhong.github.io/minecraft-style-video/#mob)
+- [Does a preview require launching the game?](https://yuzhang-zhong.github.io/minecraft-style-video/#preview)
+- [Why does the head look like a building block?](https://yuzhang-zhong.github.io/minecraft-style-video/#grid)
