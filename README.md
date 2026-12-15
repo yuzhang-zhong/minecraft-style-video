@@ -104,7 +104,7 @@ Local MP4 and GIF files are offline 3D animatics for reviewing framing, lighting
 <details>
 <summary>Under the hood: CLI commands, scripts, and references</summary>
 
-Run the CLI tools directly from the repository root on Node.js 18+:
+Run the CLI tools directly from the repository root on Node.js 18+ to lock `8x8x8` heads, flat block hands, and stepped props such as a pixel diamond sword or pickaxe before sending a Minecraft AI video prompt to a diffusion model:
 
 ```bash
 node scripts/voxel_spec.mjs --archetype steve-miner --object diamond-ore --held-item diamond-pickaxe --shader bsl-sunlight --name "Steve" --lang en
@@ -116,7 +116,7 @@ node scripts/drift_check.mjs --prompt "A cute Minecraft boy holding a round meta
 | --- | --- |
 | [`scripts/voxel_spec.mjs`](scripts/voxel_spec.mjs) | Generates character, mob, and block spec cards with turnaround and isometric block prompts. |
 | [`scripts/shot_compiler.mjs`](scripts/shot_compiler.mjs) | Builds 9:16 beat sheets and I2V/T2V prompts for Kling, Seedance, Hailuo, Wan, Sora, and Runway. |
-| [`scripts/drift_check.mjs`](scripts/drift_check.mjs) | Flags human fingers, smooth metal tools, blurry textures, and action overload, then outputs a patched prompt. |
+| [`scripts/drift_check.mjs`](scripts/drift_check.mjs) | Audits Minecraft AI video prompts for human fingers on flat block hands, smooth metal blades instead of a stepped pixel diamond sword, blurry textures, and action overload, then outputs a patched prompt. |
 | [`scripts/render_preview.mjs`](scripts/render_preview.mjs) | Renders local 3D turnarounds, contact sheets, object loops, GIFs, and MP4s (Windows PowerShell + `ffmpeg`). |
 
 Reference guides: [Skill guide (`SKILL.md`)](skills/minecraft-style-video/SKILL.md) · [Voxel geometry, blocks, and shaders](references/voxel-geometry-blocks-and-shaders.md) · [Model prompt playbook](references/model-prompt-playbook.md) · [Drift fixes](references/rescue-and-anti-drift.md) · [Pacing and audio](references/short-video-beats-and-audio.md) · [Story and build templates](references/viral-archetypes-catalog.md) · [Preset catalog](references/classic-minecraft-catalog.md)
