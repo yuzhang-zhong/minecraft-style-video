@@ -4,7 +4,7 @@ All visual references in this catalog are pre-rendered in [`assets/library/`](..
 
 ## 1. Six Iconic Characters & Mobs (`classic_characters_lineup.en.png`)
 
-![Classic Minecraft Characters and Mobs Lineup](../assets/showcase/classic_characters_lineup.en.png)
+<a href="../assets/showcase/classic_characters_lineup.en.png"><img src="../assets/showcase/classic_characters_lineup.en.png" width="610" alt="Classic Minecraft Characters and Mobs Lineup" /></a>
 
 | Preset ID | Name & Rig | Locked Pixel Proportions & Mojang Skin Details | Asset |
 | --- | --- | --- | --- |
@@ -17,7 +17,7 @@ All visual references in this catalog are pre-rendered in [`assets/library/`](..
 
 ## 2. Eight Canonical Voxel Blocks, Props & Extruded Tools (`classic_objects_atlas.en.png`)
 
-![Classic Minecraft Voxel Blocks and Tools Atlas](../assets/showcase/classic_objects_atlas.en.png)
+<a href="../assets/showcase/classic_objects_atlas.en.png"><img src="../assets/showcase/classic_objects_atlas.en.png" width="571" alt="Classic Minecraft Voxel Blocks and Tools Atlas" /></a>
 
 | Object / Item ID | Grid Dimensions | Key Anti-Drift Details | Asset |
 | --- | --- | --- | --- |

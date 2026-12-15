@@ -4,7 +4,7 @@ A 15-second 9:16 vertical mob-slapstick short featuring a **3-block-tall Enderma
 
 | 9:16 Animated Preview (`GIF`) | 4-Shot Contact Sheet (`EN`) |
 | :---: | :---: |
-| <img src="assets/enderman_block_heist.gif" width="220" alt="Enderman Grass Block Heist GIF" /> | <img src="assets/enderman_storyboard_sheet.en.png" width="520" alt="Enderman Block Heist Storyboard" /> |
+| <img src="assets/enderman_block_heist.gif" width="138" alt="Enderman Grass Block Heist GIF" /> | <a href="assets/enderman_storyboard_sheet.en.png"><img src="assets/enderman_storyboard_sheet.en.png" width="450" alt="Enderman Block Heist Storyboard" /></a> |
 
 - [`character_and_object_card.md`](character_and_object_card.md): Enderman (`mob-enderman`) and `16x16x16` Grass Block DNA card.
 - [`storyboard.md`](storyboard.md) & [`prompts.json`](prompts.json): 4-shot beat sheet and Sora prompts.

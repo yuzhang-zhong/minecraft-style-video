@@ -4,7 +4,7 @@ A 15-second 9:16 vertical short-video package focused on **pure voxel block mech
 
 | 9:16 Animated Preview (`GIF`) | 4-Shot Contact Sheet (`EN`) |
 | :---: | :---: |
-| <img src="assets/redstone_chain_asmr.gif" width="220" alt="Redstone Chain ASMR GIF" /> | <img src="assets/redstone_storyboard_sheet.en.png" width="520" alt="Redstone Chain Storyboard" /> |
+| <img src="assets/redstone_chain_asmr.gif" width="138" alt="Redstone Chain ASMR GIF" /> | <a href="assets/redstone_storyboard_sheet.en.png"><img src="assets/redstone_storyboard_sheet.en.png" width="450" alt="Redstone Chain Storyboard" /></a> |
 
 - [`character_and_object_card.md`](character_and_object_card.md): Alex (`alex-slim`), `16x16x16` Sticky Piston, and Voxel Lantern DNA card.
 - [`storyboard.md`](storyboard.md) & [`prompts.json`](prompts.json): 4-shot beat sheet and Wan I2V prompts.

@@ -4,7 +4,7 @@ A 15-second 9:16 two-player comedy contrast package compiled for **Hailuo Direct
 
 | 9:16 Animated Preview (`GIF`) | 4-Shot Contact Sheet (`EN`) |
 | :---: | :---: |
-| <img src="assets/pro_builder_vs_noob_tnt.gif" width="220" alt="Pro Builder vs Noob TNT GIF" /> | <img src="assets/tnt_storyboard_sheet.en.png" width="520" alt="Pro Builder vs Noob TNT Storyboard" /> |
+| <img src="assets/pro_builder_vs_noob_tnt.gif" width="138" alt="Pro Builder vs Noob TNT GIF" /> | <a href="assets/tnt_storyboard_sheet.en.png"><img src="assets/tnt_storyboard_sheet.en.png" width="450" alt="Pro Builder vs Noob TNT Storyboard" /></a> |
 
 - [`character_and_object_card.md`](character_and_object_card.md): 3D Diamond Armor Pro, `16x16x1` Diamond Sword, and `16x16x16` TNT Block DNA card.
 - [`storyboard.md`](storyboard.md) & [`prompts.json`](prompts.json): 4-shot beat sheet with `[Push in]` and `[Shake]` Hailuo camera tags.

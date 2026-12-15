@@ -4,7 +4,7 @@ A 15-second 9:16 vertical cave-mining reversal package compiled for **Kling (`kl
 
 | 9:16 Animated Preview (`GIF`) | 4-Shot Contact Sheet (`EN`) |
 | :---: | :---: |
-| <img src="assets/diamond_creeper_ambush.gif" width="220" alt="Diamond Cave Creeper Ambush GIF" /> | <img src="assets/storyboard_contact_sheet.en.png" width="520" alt="Diamond Cave Creeper Ambush Storyboard" /> |
+| <img src="assets/diamond_creeper_ambush.gif" width="138" alt="Diamond Cave Creeper Ambush GIF" /> | <a href="assets/storyboard_contact_sheet.en.png"><img src="assets/storyboard_contact_sheet.en.png" width="450" alt="Diamond Cave Creeper Ambush Storyboard" /></a> |
 
 - [`character_and_object_card.md`](character_and_object_card.md): Classic Steve (`steve-wide`), `16x16x16` Diamond Ore, and `16x16x1` Diamond Pickaxe DNA card.
 - [`storyboard.md`](storyboard.md), [`prompts.json`](prompts.json), and [`drift_report.md`](drift_report.md): 4-shot beat sheet, structured Kling I2V prompts, and anti-drift rescue report.

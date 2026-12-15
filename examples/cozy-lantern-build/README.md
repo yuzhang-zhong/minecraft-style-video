@@ -4,7 +4,7 @@ A 15-second 9:16 isometric voxel-build package compiled for **Seedance / Jimeng 
 
 | 9:16 Animated Preview (`GIF`) | 4-Shot Contact Sheet (`EN`) |
 | :---: | :---: |
-| <img src="assets/cozy_lantern_build.gif" width="220" alt="Cozy Lantern Cabin Build GIF" /> | <img src="assets/cozy_storyboard_sheet.en.png" width="520" alt="Cozy Lantern Build Storyboard" /> |
+| <img src="assets/cozy_lantern_build.gif" width="138" alt="Cozy Lantern Cabin Build GIF" /> | <a href="assets/cozy_storyboard_sheet.en.png"><img src="assets/cozy_storyboard_sheet.en.png" width="450" alt="Cozy Lantern Build Storyboard" /></a> |
 
 - [`character_and_object_card.md`](character_and_object_card.md): Slim Alex (`alex-slim`), `16x16x16` Crafting Table, and Voxel Lantern DNA card.
 - [`storyboard.md`](storyboard.md) & [`prompts.json`](prompts.json): 4-shot isometric build beat sheet and Seedance prompts.
