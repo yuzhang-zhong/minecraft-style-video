@@ -4,7 +4,7 @@
 
 # Minecraft Style Video
 
-An Agent Skill and Minecraft voxel `9:16` video skill for Claude Code, Cursor, GitHub Copilot, and Codex that turns a short story or build idea into a vertical voxel short. It keeps `8x8x8` voxel heads, blocky characters, mobs, `16x16x16` blocks, and pixel tools on-model, builds a 4-shot storyboard, previews 3D animatics locally, and writes Kling, Seedance, Hailuo, Wan, Sora, or Runway prompts.
+Make a 9:16 Minecraft-style voxel video from a story or a build idea. This Agent Skill for Claude Code, Cursor, GitHub Copilot and Codex plans four shots, renders a local 3D animatic and writes prompts for Kling, Seedance, Hailuo, Wan, Sora or Runway. A shared design sheet keeps the cast, mobs, 8×8×8 heads and 16×16×16 blocks consistent across shots. Local rendering is free. External services may charge separately.
 
 [![Agent Skill](https://img.shields.io/badge/Skill-SKILL.md-10b981?style=flat-square)](skills/minecraft-style-video/SKILL.md)
 [![Node.js 18+ for the CLI](https://img.shields.io/badge/Node.js-18%2B-268354?style=flat-square)](#under-the-hood)
