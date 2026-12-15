@@ -56,4 +56,4 @@ The plugin.json manifest describes the integration. The local renderer uses mc_t
 - [What fits in a vertical building shot?](https://yuzhang-zhong.github.io/minecraft-style-video/#portrait)
 - [How do I keep a mob recognizable across cuts?](https://yuzhang-zhong.github.io/minecraft-style-video/#mob)
 - [Does a preview require launching the game?](https://yuzhang-zhong.github.io/minecraft-style-video/#preview)
-- [Why does the head look like a building block?](https://yuzhang-zhong.github.io/minecraft-style-video/#grid)
+- [How big is a voxel character’s head next to a world block?](https://yuzhang-zhong.github.io/minecraft-style-video/#grid)
