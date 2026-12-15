@@ -1,0 +1,17 @@
+# Minecraft Style Video
+
+> Minecraft Style Video is an Agent Skill for vertical voxel shorts. It uses a shared character and object description to plan the shots, check shape drift and prepare prompts or local 3D previews.
+> Minecraft Style Video 是面向像素方块竖屏短片的 Agent Skill。先把角色和道具写在同一张设定卡上，再做分镜、检查造型偏差，输出视频提示词或本地预演。
+
+## Guides
+
+- [How do you keep a voxel character consistent across four shots?](https://yuzhang-zhong.github.io/minecraft-style-video/)
+- [四个镜头里的方块人，怎么保持同一套比例？](https://yuzhang-zhong.github.io/minecraft-style-video/zh/)
+- [GitHub README](https://github.com/yuzhang-zhong/minecraft-style-video#readme)
+
+## Sources
+
+- [Read the lantern storyboard](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/examples/cozy-lantern-build/storyboard.md)
+- [Check the voxel geometry reference](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/references/voxel-geometry-blocks-and-shaders.md)
+
+Planning and prompt checks use Node.js 18+. The supplied local preview renderer uses Windows PowerShell, System.Drawing and ffmpeg.
