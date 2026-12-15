@@ -18,11 +18,11 @@ Planning and prompt checks use Node.js 18+. The supplied local preview renderer 
 
 ## Continuity in a lantern scene
 
-- [Where can I start a voxel animatic offline?](https://yuzhang-zhong.github.io/minecraft-style-video/#offline)
-- [What fits in a vertical building shot?](https://yuzhang-zhong.github.io/minecraft-style-video/#portrait)
-- [How do I keep a mob recognizable across cuts?](https://yuzhang-zhong.github.io/minecraft-style-video/#mob)
-- [Does a preview require launching the game?](https://yuzhang-zhong.github.io/minecraft-style-video/#preview)
-- [How big is a voxel character’s head next to a world block?](https://yuzhang-zhong.github.io/minecraft-style-video/#grid)
+- [How can I keep a lantern in place between cuts?](https://yuzhang-zhong.github.io/minecraft-style-video/#offline)
+- [How do I keep pixel textures sharp in a close-up?](https://yuzhang-zhong.github.io/minecraft-style-video/#portrait)
+- [Can a CLI check a voxel character before generation?](https://yuzhang-zhong.github.io/minecraft-style-video/#mob)
+- [Can I preview a voxel short without recording gameplay?](https://yuzhang-zhong.github.io/minecraft-style-video/#preview)
+- [How big is a voxel head next to a world block?](https://yuzhang-zhong.github.io/minecraft-style-video/#grid)
 
 ## Interactive example
 
