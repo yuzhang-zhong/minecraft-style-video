@@ -49,3 +49,11 @@ The plugin.json manifest describes the integration. The local renderer uses mc_t
 - [Full Machine-Readable Context (`llms-full.txt`)](llms-full.txt)
 - [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video) — Companion 9:16 Roblox R6/R15 blocky-avatar short-video Agent Skill & offline 3D previewer.
 - [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — Post-install Agent Skill probe & cheat-sheet generator.
+
+## Continuity in a lantern scene
+
+- [Where can I start a voxel animatic offline?](https://yuzhang-zhong.github.io/minecraft-style-video/#offline)
+- [What fits in a vertical building shot?](https://yuzhang-zhong.github.io/minecraft-style-video/#portrait)
+- [How do I keep a mob recognizable across cuts?](https://yuzhang-zhong.github.io/minecraft-style-video/#mob)
+- [Does a preview require launching the game?](https://yuzhang-zhong.github.io/minecraft-style-video/#preview)
+- [Why does the head look like a building block?](https://yuzhang-zhong.github.io/minecraft-style-video/#grid)

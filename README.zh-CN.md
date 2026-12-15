@@ -16,7 +16,7 @@
 
 </div>
 
-<p align="center"><a href="https://yuzhang-zhong.github.io/minecraft-style-video/zh/">四个镜头里的方块人，怎么保持同一套比例？</a></p>
+<p align="center"><a href="https://yuzhang-zhong.github.io/minecraft-style-video/zh/">四个镜头里的方块人，怎么保持同一套比例？</a> · <a href="https://yuzhang-zhong.github.io/minecraft-style-video/zh/#grid">为什么角色脑袋看起来像建筑方块？</a></p>
 
 ## 这个项目解决什么问题
 

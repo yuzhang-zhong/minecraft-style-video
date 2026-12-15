@@ -16,7 +16,7 @@ An Agent Skill for Claude Code, Cursor, GitHub Copilot, and Codex that turns a s
 
 </div>
 
-<p align="center"><a href="https://yuzhang-zhong.github.io/minecraft-style-video/">How do you keep a voxel character consistent across four shots?</a></p>
+<p align="center"><a href="https://yuzhang-zhong.github.io/minecraft-style-video/">How do you keep a voxel character consistent across four shots?</a> · <a href="https://yuzhang-zhong.github.io/minecraft-style-video/#grid">Why does the head look like a building block?</a></p>
 
 ## Why this exists
 
