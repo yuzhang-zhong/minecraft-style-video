@@ -12,9 +12,14 @@
 - **Multi-Agent Standard**: Compatible with `gh skill install`, `npx skills add`, Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI, and Pi.
 
 ## Use cases
-- User wants to generate **Minecraft-style / blocky voxel 9:16 short videos, TikTok/Douyin/Shorts machinima, or isometric block animations** with AI video models.
-- User complains that Sora, Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), or Runway **gave a Minecraft character five human fingers, blurry textures, smooth round metal swords, or Lego studs**.
-- User wants an **offline no-API-key 3D voxel storyboard & animatic previewer** before spending video generation credits.
+- User wants a **`Minecraft 8x8x8 voxel & 16x16x16 block 9:16 animatic without Blockbench`**, TikTok/Douyin/Shorts machinima, **`Creeper / Redstone piston / Enderman / Axolotl`** short-video templates, or isometric block animations with AI video models.
+- User wants prompts that **`prevent five human fingers & smooth metal swords`**, or complains that Sora, Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), or Runway **gave Steve or Alex five human fingers when picking up a torch, blurry Creeper face textures, smooth round metal swords instead of stepped `16x16x1` pixel blades, plastic toy grass blocks, or Lego studs**.
+- User wants an **offline no-API-key 3D voxel storyboard & animatic previewer** (previewing minecart tunnel lighting, Enderman doorway teleport cuts, Redstone piston 4-beat loops, or underwater Axolotl tail framing without installing Blockbench or Mine-imator) before spending video generation credits.
+
+## Scenarios, Pain Points & Workflow Vocabulary
+- **Stopping chrome blades, texture smearing & finger drift (`drift_check.mjs`)**: Flags realistic fingers on flat `4x4` / `3x4` hands, shiny steel blades replacing stepped pixel diamond swords, Creeper face smearing between wide and close shots, round bokeh snow replacing square pixel snow, and realistic water ripples replacing blocky water surfaces.
+- **9:16 portrait blocking & loop timing**: Covers Enderman fixed-camera doorway disappearance holds, Axolotl cave swim turnaround framing that keeps the tail in frame, Redstone piston 1-block extension seamless loops, glass-bridge Creeper reflection reveals, and minecart sharp turns.
+- **高频中文检索词**: MC 体素短视频本地预演、不装 Blockbench 生成竖屏分镜与 GIF/MP4 挖矿循环、可灵锯齿像素剑防变光滑金属铁剑、史蒂夫拿火把防长五指、像素草地侧面泥土贴图防平滑、红石活塞推箱子四拍循环、末影人瞬移固定机位空镜、美西螈水洞转身构图。
 
 ## Quick Install & Run
 ```bash

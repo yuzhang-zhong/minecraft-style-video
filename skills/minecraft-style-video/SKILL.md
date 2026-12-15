@@ -2,8 +2,8 @@
 name: minecraft-style-video
 description: |
   Generate Minecraft-style voxel character, mob, and block short videos with locked 8x8x8/16x16x16 pixel-grid geometry, 9:16 storyboards, and model-specific prompts.
-  Use when the user wants to generate Minecraft-style character or object videos, voxel block/item/mob shorts, Douyin/Xiaohongshu/TikTok Minecraft skits, isometric voxel builds, Steve/Alex/Creeper/Enderman turnaround sheets, or prompts for Kling (可灵), Seedance/Jimeng (即梦), Hailuo MiniMax (海螺), Wan (通义万相), Sora, or Runway, or when fixing AI video defects such as five human fingers on cube hands, blurry textures, Roblox cylindrical heads, Lego studs/C-claws, smooth metal tools, or rubbery limbs.
-  中文触发词：我的世界（MC）像素方块小人竖屏短视频、本地3D动画预览与分镜脚本、可灵/即梦防崩坏提示词、防止AI视频把方块手画成五根手指或圆滑金属。
+  Use when the user wants a Minecraft 8x8x8 voxel & 16x16x16 block 9:16 animatic without Blockbench, Steve/Alex or Creeper / Redstone piston / Enderman / Axolotl shorts, Douyin/Xiaohongshu/TikTok Minecraft skits, isometric voxel builds, turnaround sheets, or prompts to prevent five human fingers & smooth metal swords in Kling (可灵), Seedance/Jimeng (即梦), Hailuo MiniMax (海螺), Wan (通义万相), Sora, or Runway, or when fixing blurry textures, Roblox cylindrical heads, Lego studs/C-claws, smooth round metal tools, or rubbery limbs.
+  中文触发词：我的世界（MC）像素方块小人竖屏短视频、MC 体素短视频本地预演（不装 Blockbench）、红石活塞/末影人瞬移/美西螈游泳/苦力怕模板、可灵/即梦防崩坏提示词、防止AI视频把方块手画成五根手指或锯齿像素剑变圆滑金属。
 license: MIT
 metadata:
   version: "1.5.0"
