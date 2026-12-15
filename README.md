@@ -16,7 +16,7 @@ Make a 9:16 Minecraft-style voxel video from a story or a build idea. This Agent
 
 </div>
 
-<p align="center"><a href="https://yuzhang-zhong.github.io/minecraft-style-video/">How do you keep a voxel character consistent across four shots?</a> · <a href="https://yuzhang-zhong.github.io/minecraft-style-video/#grid">How big is a voxel character’s head next to a world block?</a></p>
+<p align="center"><a href="https://yuzhang-zhong.github.io/minecraft-style-video/#exhibit">Watch the voxel reel</a> · <a href="https://yuzhang-zhong.github.io/minecraft-style-video/#start">Try a short-film prompt</a> · <a href="https://yuzhang-zhong.github.io/minecraft-style-video/#grid">Voxel scale guide</a></p>
 
 ## Why this exists
 
