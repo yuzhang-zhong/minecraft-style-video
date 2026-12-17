@@ -4,7 +4,7 @@
 
 # Minecraft Style Video
 
-Make a 9:16 Minecraft-style voxel video from a story or a build idea. This Agent Skill for Claude Code, Cursor, GitHub Copilot and Codex plans four shots, renders a local 3D animatic and writes prompts for Kling, Seedance, Hailuo, Wan, Sora or Runway. A shared design sheet keeps the cast, mobs, 8×8×8 heads and 16×16×16 blocks consistent across shots. Local rendering is free. External services may charge separately.
+Make a 9:16 Minecraft-style voxel video from a story or a build idea. This Agent Skill for Claude Code, Cursor, GitHub Copilot and Codex plans four shots, renders a local 3D animatic and writes prompts for Kling, Seedance, Hailuo, Wan or Runway. A shared design sheet keeps the cast, mobs, 8×8×8 heads and 16×16×16 blocks consistent across shots. Local rendering is free. External services may charge separately.
 
 [![Agent Skill](https://img.shields.io/badge/Skill-SKILL.md-10b981?style=flat-square)](skills/minecraft-style-video/SKILL.md)
 [![Node.js 18+ for the CLI](https://img.shields.io/badge/Node.js-18%2B-268354?style=flat-square)](#under-the-hood)
@@ -97,7 +97,9 @@ Video models keep blocky proportions best when you anchor the cast with a [three
 
 The planning, prompt compilation, and drift-checking scripts run on Node.js 18+ with zero npm dependencies and zero video-model API keys. Local 3D preview rendering in `render_preview.mjs` currently uses Windows PowerShell `System.Drawing` and `ffmpeg`.
 
-Local MP4 and GIF files are offline 3D animatics for reviewing framing, lighting mood, and pacing. Run the compiled prompts in Kling, Seedance/Jimeng, Hailuo, Wan, Sora, or Runway when you are ready for finished diffusion clips.
+Local MP4 and GIF files are offline 3D animatics for reviewing framing, lighting mood, and pacing. Run the compiled prompts in Kling, Seedance/Jimeng, Hailuo, Wan, or Runway when you are ready for finished diffusion clips. OpenAI discontinued Sora in 2026; the `sora` profile stays only so older prompt packs still compile.
+
+PixVerse V7 (Dec 2026) accepts up to 50 reference images in one generation. Attach the turnaround sheet and every shot's first-frame keyframe together and the same Steve, Alex or mob stays on model across all four beats. The [model prompt playbook](references/model-prompt-playbook.md#pixverse-v7-multi-reference-formula) has a worked example.
 
 <a name="under-the-hood"></a>
 
@@ -115,7 +117,7 @@ node scripts/drift_check.mjs --prompt "A cute Minecraft boy holding a round meta
 | Script | Role |
 | --- | --- |
 | [`scripts/voxel_spec.mjs`](scripts/voxel_spec.mjs) | Generates character, mob, and block spec cards with turnaround and isometric block prompts. |
-| [`scripts/shot_compiler.mjs`](scripts/shot_compiler.mjs) | Builds 9:16 beat sheets and I2V/T2V prompts for Kling, Seedance, Hailuo, Wan, Sora, and Runway. |
+| [`scripts/shot_compiler.mjs`](scripts/shot_compiler.mjs) | Builds 9:16 beat sheets and I2V/T2V prompts for Kling, Seedance, Hailuo, Wan, and Runway (plus a legacy `sora` profile). |
 | [`scripts/drift_check.mjs`](scripts/drift_check.mjs) | Audits Minecraft AI video prompts for human fingers on flat block hands, smooth metal blades instead of a stepped pixel diamond sword, blurry textures, and action overload, then outputs a patched prompt. |
 | [`scripts/render_preview.mjs`](scripts/render_preview.mjs) | Renders local 3D turnarounds, contact sheets, object loops, GIFs, and MP4s (Windows PowerShell + `ffmpeg`). |
 

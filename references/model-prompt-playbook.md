@@ -18,7 +18,8 @@ For multi-shot Minecraft shorts (both character skits and isometric block builds
 | **Seedance / Jimeng (即梦视频)** | I2V / 首尾帧控制 | 4s–5s | Direct Chinese rhythm & camera phrases (`45度等距微缩俯拍`, `镜头特写快速推近`) | Lock first frame (and end frame for block-build loops); emphasize `清晰16x16像素贴图` |
 | **Hailuo MiniMax (海螺 I2V-01-Director)** | I2V-01-Director | 6s | Bracketed English commands: `[Push in]`, `[Pull out]`, `[Pan left]`, `[Tilt up]`, `[Shake]`, `[Static shot]` | Place `[Camera Command]` at the opening of the prompt; specify `stepped voxel edges` |
 | **Wan 2.1 / Wan 2.6 (通义万相)** | I2V / T2V (14B) | 5s | Explicit lens + shader + voxel sentence (`9:16 vertical, Minecraft BSL shader, crisp 16x16 pixel blocks`) | CFG `5.5–6.5`, strong negative prompt required to block human hands and Roblox cylinders |
-| **Sora** | I2V / Storyboard | 5s–10s | Physical voxel description (`Macro 50mm isometric lens, rigid cubic voxel physics`) | Explicitly state `unfiltered nearest-neighbor 16x16 pixel textures` and `cubic particle burst` |
+| **Sora** (discontinued 2026; legacy packs only) | I2V / Storyboard | 5s–10s | Physical voxel description (`Macro 50mm isometric lens, rigid cubic voxel physics`) | Explicitly state `unfiltered nearest-neighbor 16x16 pixel textures` and `cubic particle burst` |
+| **PixVerse V7** (Dec 2026) | I2V / multi-shot with references | up to 60s (beta), 2K | Inline timestamps `[0.0s]`, `[4.0s]` in 0.1s steps; up to 40 shots per generation | Up to 50 reference images, 5 video and 5 audio references; native audio in the same pass |
 | **Runway Gen-3 / Gen-4** | I2V | 5s | `Camera: ... Subject: ... Action: ...` structured prompt | Keep camera speed moderate so `16×16` pixel grids do not smear into motion blur |
 
 ## 3. Prompt Assembly Formula by Engine / 各模型提示词拼装公式
@@ -49,8 +50,23 @@ For multi-shot Minecraft shorts (both character skits and isometric block builds
 - **Negative Example**:
   `人类手指，五指手掌，真实人类皮肤，3D高鼻梁，Roblox圆柱桶状头，乐高头顶圆颗粒，乐高C型夹爪手，圆滑金属镐子，贴图模糊涂抹，面条状弯曲四肢，画面糊化`
 
-### Sora & Runway Formula
+### Runway Formula (also used by legacy Sora packs)
 
 - **Structure**: `[Camera & Lens] + [Voxel Grid & Texel Lock] + [Primary Block/Character Physics] + [Constraint Tail]`
 - **Example (English)**:
   `Camera: Medium close-up, 45-degree isometric macro lens, slow dolly push-in. Subject: A canonical Minecraft voxel character (8x8x8 cubic head with +0.5px 3D outer hair shell, 8x12x4 torso, 4x12x4 rectangular prism limbs with flat 4x4 square hand ends) standing beside a 14x14x14 hinged oak chest with a silver 2x4 pixel front latch. Action: The hinged top lid of the voxel chest pivots open 75 degrees, emitting warm golden square pixel particles onto the character's 8x8 pixel face. All surfaces retain crisp nearest-neighbor 16x16 pixel-art textures without bilinear blurring or soft-body limb bending.`
+
+### PixVerse V7 Multi-Reference Formula
+
+PixVerse V7 (released Dec 15, 2026) accepts up to 50 reference images in one generation. For a voxel short, that means the whole cast and the hero props can ride along as references instead of being re-described in every shot. `shot_compiler.mjs` has no dedicated `pixverse` profile yet, so assemble the request by hand:
+
+1. Run `scripts/voxel_spec.mjs` for each character and mob, then render the 3-view turnaround sheets (front, 45-degree, side). Use one sheet per character.
+2. Add the isometric sheet for any hero block or tool that must keep its pixel grid (the stepped pickaxe, a redstone piston).
+3. Add each shot's first-frame keyframe. Name the references in the prompt in the same order you upload them, so V7 can tie "Steve" to the right sheet.
+4. Write one geometry lock at the top, then one beat per inline timestamp. V7 reads `[0.0s]` markers in 0.1s steps.
+
+- **Reference list (upload order)**: `ref1 steve_turnaround.png`, `ref2 alex_turnaround.png`, `ref3 creeper_turnaround.png`, `ref4 diamond_pickaxe_iso.png`, `ref5–ref8 shot1–shot4_first_frame.png`
+- **Example (English)**:
+  `Authentic Minecraft voxel style, 9:16, unfiltered nearest-neighbor 16x16 textures, rigid cubic limbs, 8x8x8 heads. Steve matches ref1, Alex matches ref2, the Creeper matches ref3, the pickaxe matches ref4 with stepped pixel edges. [0.0s] Start from ref5: Steve mines a stone block, cubic particles burst, stone crack sound. [4.0s] Start from ref6: Alex turns her 8x8x8 head toward a hiss behind them. [8.0s] Start from ref7: the Creeper flashes white and swells, fuse hiss. [12.0s] Start from ref8: both characters freeze mid-jump as the screen cuts to black, muffled boom.`
+
+Keep the negative tail from `references/rescue-and-anti-drift.md` on the same request, and run `scripts/drift_check.mjs` on the frames you get back. More references help identity, not texture sharpness, so the nearest-neighbor lock still has to be in the prompt.

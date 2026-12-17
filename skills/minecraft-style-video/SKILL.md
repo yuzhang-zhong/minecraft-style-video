@@ -71,7 +71,7 @@ Key inputs:
   - `enderman-mob`: tall jet-black cubic figure with glowing purple `3×1` pixel eyes carrying a `16×16×16` Grass Block.
   - `axolotl-pet`: blocky pink voxel amphibian with 3D external pixel gill fronds.
 - **Featured Voxel Object / 核心方块或道具**: `diamond-ore`, `grass-block`, `tnt-block`, `crafting-table`, `chest-hinged`, `lantern-torch`, `diamond-pickaxe`, `diamond-sword`, `redstone-piston`.
-- **Target video model / 目标生成工具**: Kling (可灵), Seedance/Jimeng (即梦), Hailuo MiniMax (海螺), Wan (通义万相), Sora, or Runway.
+- **Target video model / 目标生成工具**: Kling (可灵), Seedance/Jimeng (即梦), Hailuo MiniMax (海螺), Wan (通义万相), or Runway. Sora was discontinued in 2026, so use the `sora` profile only to recompile old prompt packs. For PixVerse V7, follow the multi-reference section of the model prompt playbook.
 - **Workflow mode / 生成路径**: First-Frame Image-to-Video (`I2V`, default for multi-shot pixel consistency) or direct Text-to-Video (`T2V`).
 - **Duration and aspect ratio / 时长与画幅**: default `15s` (4 shots) or `30s` (8 shots) in `9:16` vertical format (`1080x1920`).
 
