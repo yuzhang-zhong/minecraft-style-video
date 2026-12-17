@@ -49,7 +49,7 @@ Select the mode that matches the user's current stage, or chain them end-to-end 
 
 1. **Voxel-Spec · 角色与方块设定**: build a Minecraft Character, Mob, or Block/Item DNA card (`8×8×8` / `16×16×16` pixel lock, `+0.5px` 3D skin layer, extruded `16×16×1` held item) and a 3-view or isometric reference prompt (`scripts/voxel_spec.mjs`).
 2. **Storyboard · 黄金分镜**: break a 15s or 30s vertical 9:16 idea into a 0 to 3.5s hook, escalation shots, voxel block/item interactions, and a payoff or loop (`references/short-video-beats-and-audio.md`).
-3. **Prompt-Compile · 提示词编译**: compile each shot into first-frame image prompts, I2V/T2V motion prompts, and negative anti-drift tokens for Kling, Seedance/Jimeng, Hailuo, Wan, Sora, or Runway (`scripts/shot_compiler.mjs`).
+3. **Prompt-Compile · 提示词编译**: compile each shot into first-frame image prompts, I2V/T2V motion prompts, and negative anti-drift tokens for Kling, Seedance/Jimeng, Hailuo, Wan, or Runway (`scripts/shot_compiler.mjs`; the `sora` profile is only for recompiling old packs).
 4. **Rescue · 翻车救场**: lint a failing prompt or diagnose rendered video defects such as human fingers, blurry textures, Roblox cylinder heads, Lego studs/C-claws, smooth round tools, or rubbery limbs (`scripts/drift_check.mjs` and `references/rescue-and-anti-drift.md`).
 5. **Remix · 爆款拆解与二创**: adapt one of six viral Minecraft short-video templates covering mining ambushes, cozy isometric builds, redstone ASMR, and duo pranks (`references/viral-archetypes-catalog.md`).
 6. **Render & Package · 3D预览渲染与归档**: render 3D Minecraft character turnarounds, voxel block/item/mob showcases, 4-way anti-drift comparisons, 9:16 storyboard contact sheets, and animated `.gif` / `.mp4` previews (`scripts/render_preview.mjs`), and write a reproducible episode folder (`examples/`).
@@ -80,7 +80,7 @@ Default assumptions when unspecified:
 - Character & Object: `steve-miner` with `diamond-pickaxe` and `diamond-ore` (or `alex-builder` with `grass-block` and `lantern-torch` for building themes), using `bsl-sunlight` shader.
 - Workflow: `I2V` (generate pixel-locked image keyframes first, then animate).
 - Aspect ratio: `9:16` vertical, `15s` total duration (4 shots of 3.5 to 4.0 seconds each).
-- Engine output: bilingual prompts suitable for Kling / Seedance / Wan and English prompts for Sora / Runway / Hailuo.
+- Engine output: bilingual prompts suitable for Kling / Seedance / Wan and English prompts for Runway / Hailuo (and the legacy `sora` profile).
 
 ## End-to-End Workflow / 标准工作流
 
@@ -193,7 +193,7 @@ node scripts/render_preview.mjs
 
 ## Quality and Honesty Boundaries / 质量与边界说明
 
-- **Prompts, storyboards, and local 3D voxel preview renderer.** This skill and its four CLI scripts (`voxel_spec.mjs`, `shot_compiler.mjs`, `drift_check.mjs`, `render_preview.mjs`) generate structured character/object cards, storyboards, anti-drift diagnostics, and local 3D Minecraft voxel preview renders. Generating diffusion videos requires an external model (Kling, Seedance/Jimeng, Hailuo, Wan, Sora, Runway).
+- **Prompts, storyboards, and local 3D voxel preview renderer.** This skill and its four CLI scripts (`voxel_spec.mjs`, `shot_compiler.mjs`, `drift_check.mjs`, `render_preview.mjs`) generate structured character/object cards, storyboards, anti-drift diagnostics, and local 3D Minecraft voxel preview renders. Generating diffusion videos requires an external model (Kling, Seedance/Jimeng, Hailuo, Wan, Runway).
 - **Zero external runtime dependencies.** All scripts in `scripts/` use the Node.js standard library only and run offline without API keys.
 - **Trademark clarity.** "Minecraft-style" describes a cubic voxel and `16×16` / `8×8` pixel-grid character and block aesthetic for creative prompt engineering. This project is an independent open-source skill and is not affiliated with or endorsed by Mojang Studios or Microsoft.
 
@@ -201,7 +201,7 @@ node scripts/render_preview.mjs
 
 - [`references/director-episode-engine.md`](references/director-episode-engine.md): the 1.4.0 director, film-grammar cameras, acting layer, voxel sets and props, shader-pack light and cinematic finish, and Gates 6–8.
 - [`references/voxel-geometry-blocks-and-shaders.md`](references/voxel-geometry-blocks-and-shaders.md): Canonical `8×8×8` / `8×12×4` / `4×12×4` character pixel anatomy, `+0.5px` 3D skin layers, `16×16×16` blocks, `16×16×1` extruded tools, Creeper/Enderman mobs, and BSL/Bare-Bones shaders.
-- [`references/model-prompt-playbook.md`](references/model-prompt-playbook.md): prompt structures, camera syntax, and motion settings for Kling, Seedance/Jimeng, Hailuo, Wan, Sora, and Runway.
+- [`references/model-prompt-playbook.md`](references/model-prompt-playbook.md): prompt structures, camera syntax, and motion settings for Kling, Seedance/Jimeng, Hailuo, Wan, and Runway, plus PixVerse V7 and the legacy Sora profile.
 - [`references/rescue-and-anti-drift.md`](references/rescue-and-anti-drift.md): diagnostic matrix and prompt patches for the 8 most common Minecraft AI video generation failures.
 - [`references/short-video-beats-and-audio.md`](references/short-video-beats-and-audio.md): 0 to 3.5s hook patterns, voxel particle physics, camera transitions, Minecraft SFX cues, and caption placement for 9:16 vertical shorts.
 - [`references/viral-archetypes-catalog.md`](references/viral-archetypes-catalog.md): 6 reusable short-video templates covering character skits and isometric block builds.

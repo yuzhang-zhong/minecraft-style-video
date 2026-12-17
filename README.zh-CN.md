@@ -4,7 +4,7 @@
 
 # Minecraft Style Video
 
-面向 Claude Code、Cursor、GitHub Copilot 与 Codex 的 Agent Skill，把一句剧情或建造点子变成 `9:16` 竖屏《我的世界》风格体素短片。它会稳住像素小人、生物和工具的比例，拆出四镜头分镜，支持离线 3D 动态预览，并能按需编译可灵、即梦、海螺、通义万相、Sora 或 Runway 提示词。
+面向 Claude Code、Cursor、GitHub Copilot 与 Codex 的 Agent Skill，把一句剧情或建造点子变成 `9:16` 竖屏《我的世界》风格体素短片。它会稳住像素小人、生物和工具的比例，拆出四镜头分镜，支持离线 3D 动态预览，并能按需编译可灵、即梦、海螺、通义万相或 Runway 提示词（Sora 已停止服务，只保留旧版配置）。
 
 [![Agent Skill](https://img.shields.io/badge/Skill-SKILL.md-10b981?style=flat-square)](skills/minecraft-style-video/SKILL.md)
 [![命令行需要 Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-268354?style=flat-square)](#深入使用与脚本工具)
