@@ -6,6 +6,7 @@
  */
 
 import { fileURLToPath } from "node:url";
+import { DEFAULT_ENGINE, engineHelpList, resolveEngine } from "./engines.mjs";
 
 const TEMPLATES = {
   "diamond-creeper-ambush": {
@@ -462,7 +463,7 @@ Options:
                      pro-builder-vs-noob-tnt | redstone-chain-asmr |
                      enderman-block-heist | axolotl-rainy-shelter (default: diamond-creeper-ambush)
   --duration <sec>   15 (4 shots) or 30 (8 shots) (default: 15)
-  --engine <id>      Target model: kling | seedance | hailuo | wan | sora | runway (default: kling)
+  --engine <id>      Target model: ${engineHelpList()} (default: ${DEFAULT_ENGINE})
   --rig <id>         Rig override: steve-wide | alex-slim | mob-quadruped | mob-enderman
   --shader <id>      Shader override: bsl-sunlight | bare-bones-trailer | vanilla-crisp | rtx-emissive
   --lang <code>      Output language: en | zh | zh-tw | ja | ko | es | fr | de | pt | ru | zh-en (default: en)
@@ -497,7 +498,7 @@ export function parseArgs(argv) {
   const opts = {
     template: "diamond-creeper-ambush",
     duration: 15,
-    engine: "kling",
+    engine: DEFAULT_ENGINE,
     rig: "",
     shader: "",
     lang: "en",
@@ -554,7 +555,7 @@ export function compileStoryboard(rawOpts = {}) {
   const tplKey = TEMPLATES[rawOpts.template] ? rawOpts.template : "diamond-creeper-ambush";
   const tpl = TEMPLATES[tplKey];
   const duration = rawOpts.duration === 30 ? 30 : 15;
-  const engine = rawOpts.engine || "kling";
+  const { id: engine } = resolveEngine(rawOpts.engine);
   const rig = rawOpts.rig || tpl.defaultRig;
   const shader = rawOpts.shader || tpl.defaultShader;
 
@@ -649,7 +650,15 @@ if (isMain) {
     printHelp();
     process.exit(0);
   }
-  const plan = compileStoryboard(opts);
+  let plan;
+  try {
+    const { warning } = resolveEngine(opts.engine);
+    if (warning) console.error(warning);
+    plan = compileStoryboard(opts);
+  } catch (err) {
+    console.error(err.message);
+    process.exit(1);
+  }
   if (opts.json) {
     console.log(JSON.stringify(plan, null, 2));
   } else {

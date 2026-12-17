@@ -12,6 +12,8 @@ For multi-shot Minecraft shorts (both character skits and isometric block builds
 
 ## 2. Engine-Specific Syntax & Settings / 六大主流模型参数与语法
 
+Which models are supported, and which are retired, is set in one place: [`scripts/engines.mjs`](../scripts/engines.mjs). The `--engine` flag reads it, and `npm run validate` fails on any doc line that names a retired model without saying so.
+
 | Engine | Best Mode | Clip Length | Camera Control Syntax | Recommended Settings |
 | --- | --- | --- | --- | --- |
 | **Kling (可灵 1.6 / 2.0)** | I2V (High Quality / Master) | 5s | Natural language (`Camera slowly pushes in`, `镜头快速推近并轻微震动`) or Camera Sliders | Creativity `0.35–0.45` (keep low to preserve `16×16` pixel grid), Negative prompt enabled |

@@ -2,7 +2,7 @@
 name: minecraft-style-video
 description: |
   Generate Minecraft-style voxel character, mob, and block short videos with locked 8x8x8/16x16x16 pixel-grid geometry, 9:16 storyboards, and model-specific prompts.
-  Use when the user wants a Minecraft 8x8x8 voxel & 16x16x16 block 9:16 animatic without Blockbench, Steve/Alex or Creeper / Redstone piston / Enderman / Axolotl shorts, Douyin/Xiaohongshu/TikTok Minecraft skits, isometric voxel builds, turnaround sheets, or prompts to prevent five human fingers & smooth metal swords in Kling (可灵), Seedance/Jimeng (即梦), Hailuo MiniMax (海螺), Wan (通义万相), Sora, or Runway, or when fixing blurry textures, Roblox cylindrical heads, Lego studs/C-claws, smooth round metal tools, or rubbery limbs.
+  Use when the user wants a Minecraft 8x8x8 voxel & 16x16x16 block 9:16 animatic without Blockbench, Steve/Alex or Creeper / Redstone piston / Enderman / Axolotl shorts, Douyin/Xiaohongshu/TikTok Minecraft skits, isometric voxel builds, turnaround sheets, or prompts to prevent five human fingers & smooth metal swords in Kling (可灵), Seedance/Jimeng (即梦), Hailuo MiniMax (海螺), Wan (通义万相), or Runway, or when fixing blurry textures, Roblox cylindrical heads, Lego studs/C-claws, smooth round metal tools, or rubbery limbs.
   中文触发词：我的世界（MC）像素方块小人竖屏短视频、MC 体素短视频本地预演（不装 Blockbench）、红石活塞/末影人瞬移/美西螈游泳/苦力怕模板、可灵/即梦防崩坏提示词、防止AI视频把方块手画成五根手指或锯齿像素剑变圆滑金属。
 license: MIT
 metadata:
@@ -49,7 +49,7 @@ Select the mode that matches the user's current stage, or chain them end-to-end 
 
 1. **Voxel-Spec · 角色与方块设定**: build a Minecraft Character, Mob, or Block/Item DNA card (`8×8×8` / `16×16×16` pixel lock, `+0.5px` 3D skin layer, extruded `16×16×1` held item) and a 3-view or isometric reference prompt (`scripts/voxel_spec.mjs`).
 2. **Storyboard · 黄金分镜**: break a 15s or 30s vertical 9:16 idea into a 0 to 3.5s hook, escalation shots, voxel block/item interactions, and a payoff or loop (`references/short-video-beats-and-audio.md`).
-3. **Prompt-Compile · 提示词编译**: compile each shot into first-frame image prompts, I2V/T2V motion prompts, and negative anti-drift tokens for Kling, Seedance/Jimeng, Hailuo, Wan, or Runway (`scripts/shot_compiler.mjs`; the `sora` profile is only for recompiling old packs).
+3. **Prompt-Compile · 提示词编译**: compile each shot into first-frame image prompts, I2V/T2V motion prompts, and negative anti-drift tokens for Kling, Seedance/Jimeng, Hailuo, Wan, or Runway (`scripts/shot_compiler.mjs`; the legacy `sora` profile only recompiles old packs).
 4. **Rescue · 翻车救场**: lint a failing prompt or diagnose rendered video defects such as human fingers, blurry textures, Roblox cylinder heads, Lego studs/C-claws, smooth round tools, or rubbery limbs (`scripts/drift_check.mjs` and `references/rescue-and-anti-drift.md`).
 5. **Remix · 爆款拆解与二创**: adapt one of six viral Minecraft short-video templates covering mining ambushes, cozy isometric builds, redstone ASMR, and duo pranks (`references/viral-archetypes-catalog.md`).
 6. **Render & Package · 3D预览渲染与归档**: render 3D Minecraft character turnarounds, voxel block/item/mob showcases, 4-way anti-drift comparisons, 9:16 storyboard contact sheets, and animated `.gif` / `.mp4` previews (`scripts/render_preview.mjs`), and write a reproducible episode folder (`examples/`).
