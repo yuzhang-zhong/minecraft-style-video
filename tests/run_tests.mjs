@@ -9,6 +9,7 @@ import { fileURLToPath } from "node:url";
 import { buildVoxelSpec } from "../scripts/voxel_spec.mjs";
 import { compileStoryboard } from "../scripts/shot_compiler.mjs";
 import { inspectPrompt } from "../scripts/drift_check.mjs";
+import { ENGINES, resolveEngine } from "../scripts/engines.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -335,4 +336,15 @@ test("blocking: a walk past someone curves downstage of them, and the camera hol
     prev = cam.ro;
   }
   assert.ok(worst < 0.35, `occlusion swing pops ${worst.toFixed(2)}`);
+});
+
+test("engines.mjs is the one model list: unknown ids fail, legacy ids warn", () => {
+  assert.throws(() => compileStoryboard({ engine: "veo" }), /Unknown --engine "veo"/);
+  assert.throws(() => inspectPrompt({ prompt: "x", engine: "veo" }), /Unknown --engine "veo"/);
+  assert.equal(resolveEngine("jimeng").engine.id, "seedance");
+  assert.equal(resolveEngine("kling").warning, "");
+  for (const legacy of ENGINES.filter((e) => e.status === "legacy")) {
+    assert.match(resolveEngine(legacy.id).warning, /discontinued/);
+    assert.equal(compileStoryboard({ engine: legacy.id }).engine, legacy.id);
+  }
 });

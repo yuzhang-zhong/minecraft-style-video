@@ -13,7 +13,7 @@
 
 ## Use cases
 - User wants a **`Minecraft 8x8x8 voxel & 16x16x16 block 9:16 animatic without Blockbench`**, TikTok/Douyin/Shorts machinima, **`Creeper / Redstone piston / Enderman / Axolotl`** short-video templates, or isometric block animations with AI video models.
-- User wants prompts that **`prevent five human fingers & smooth metal swords`**, or complains that Sora, Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), or Runway **gave Steve or Alex five human fingers when picking up a torch, blurry Creeper face textures, smooth round metal swords instead of stepped `16x16x1` pixel blades, plastic toy grass blocks, or Lego studs**.
+- User wants prompts that **`prevent five human fingers & smooth metal swords`**, or complains that Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), Runway, or a legacy Sora pack **gave Steve or Alex five human fingers when picking up a torch, blurry Creeper face textures, smooth round metal swords instead of stepped `16x16x1` pixel blades, plastic toy grass blocks, or Lego studs**.
 - User wants an **offline no-API-key 3D voxel storyboard & animatic previewer** (previewing minecart tunnel lighting, Enderman doorway teleport cuts, Redstone piston 4-beat loops, or underwater Axolotl tail framing without installing Blockbench or Mine-imator) before spending video generation credits.
 
 ## Scenarios, Pain Points & Workflow Vocabulary

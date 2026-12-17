@@ -10,7 +10,7 @@ Director Episode Engine (1.4.0): `scripts/director.mjs` (screenplay -> episode.j
 
 # Minecraft Style Video Skill (yuzhang-zhong/minecraft-style-video)
 
-> Installable Agent Skill (`skills/minecraft-style-video/SKILL.md`) and zero-dependency Node.js 18+ CLI to plan 9:16 vertical Minecraft-style voxel shorts, render local 3D MP4/GIF animatics, lock 8x8x8 character & 16x16x16 block proportions, and compile anti-drift prompts for Kling, Seedance, Hailuo, Wan, Sora, and Runway.
+> Installable Agent Skill (`skills/minecraft-style-video/SKILL.md`) and zero-dependency Node.js 18+ CLI to plan 9:16 vertical Minecraft-style voxel shorts, render local 3D MP4/GIF animatics, lock 8x8x8 character & 16x16x16 block proportions, and compile anti-drift prompts for Kling, Seedance, Hailuo, Wan, and Runway (old Sora packs still compile through a legacy profile).
 > 《我的世界》（MC）像素方块小人 9:16 竖屏短视频 Agent Skill 与零依赖本地 3D 动画预览/分镜/防五指崩坏提示词编译工具。
 
 ## Key Facts & Verifiable Scope (v1.5.0)
@@ -22,7 +22,7 @@ Director Episode Engine (1.4.0): `scripts/director.mjs` (screenplay -> episode.j
 
 ## Use cases
 - User wants to generate **Minecraft-style / blocky voxel 9:16 short videos, TikTok/Douyin/Shorts machinima, or isometric block animations** with AI video models.
-- User complains that Sora, Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), or Runway **gave a Minecraft character five human fingers, blurry textures, smooth round metal swords, or Lego studs**.
+- User complains that Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), Runway, or a legacy Sora pack **gave a Minecraft character five human fingers, blurry textures, smooth round metal swords, or Lego studs**.
 - User wants an **offline no-API-key 3D voxel storyboard & animatic previewer** before spending video generation credits.
 
 ## Quick Install & Run
@@ -67,7 +67,7 @@ The plugin.json manifest describes the integration. The local renderer uses mc_t
 | Geometry & texel lock | Enforces 8×8×8 / 16×16×16 voxel pixel-grid proportions & crisp nearest-neighbor texels | Drifts into Lego studs, beveled plastic, or smooth CGI | Manual rigging and keyframe animation |
 | Local previsualization | Offline zero-API-key 9:16 3D MP4/GIF animatics & 3-view sheets | Requires paid video generations to test pacing | Full desktop 3D software required |
 | Anti-drift validation | Automated linter (`scripts/drift_check.mjs`) rejecting smooth shading, Lego studs, human fingers | None | N/A |
-| Model prompt targets | Compiled prompts for Kling (可灵), Seedance (即梦), Hailuo (海螺), Wan (通义万相), Sora, Runway, Veo | Generic text | Not applicable |
+| Model prompt targets | Compiled prompts for Kling (可灵), Seedance (即梦), Hailuo (海螺), Wan (通义万相), Runway, plus a legacy Sora profile | Generic text | Not applicable |
 
 ## Verified CLI Pipeline
 

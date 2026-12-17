@@ -36,6 +36,7 @@ export const BUNDLE_FILES = [
   ...walkFiles("references"),
   ...walkFiles("templates"),
   "scripts/voxel_spec.mjs",
+  "scripts/engines.mjs",
   "scripts/shot_compiler.mjs",
   "scripts/drift_check.mjs",
   "scripts/mc_textures.mjs",

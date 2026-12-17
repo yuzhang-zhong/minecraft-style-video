@@ -14,6 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { DEFAULT_ENGINE, engineHelpList, resolveEngine } from "./engines.mjs";
 import { SHOT_SIZE_ORDER, isCinematicCamera } from "./cinema_rig.mjs";
 import { readingSeconds, resolveQualityProfile, stripEmphasis } from "./edit_pipeline.mjs";
 import { analyzeStoryArc } from "./story_arc.mjs";
@@ -90,7 +91,7 @@ Episode specs:
 
 Options:
   --prompt <text>    Draft prompt to inspect (required unless --issue is given)
-  --engine <id>      Target engine: kling | seedance | hailuo | wan | sora | runway (default: kling)
+  --engine <id>      Target engine: ${engineHelpList()} (default: ${DEFAULT_ENGINE})
   --mode <id>        Workflow mode: i2v | t2v (default: i2v)
   --issue <code>     Optional observed failure code: human-fingers | smooth-tools |
                      blurry-texels | roblox-lego-drift | face-morph | noodle-limbs |
@@ -126,7 +127,7 @@ const DRIFT_HEADERS = {
 export function parseArgs(argv) {
   const opts = {
     prompt: "",
-    engine: "kling",
+    engine: DEFAULT_ENGINE,
     mode: "i2v",
     issue: "",
     lang: "en",
@@ -153,7 +154,7 @@ export function inspectPrompt(rawOpts = {}) {
   const prompt = (rawOpts.prompt || "").trim();
   const lower = prompt.toLowerCase();
   const mode = rawOpts.mode === "t2v" ? "t2v" : "i2v";
-  const engine = rawOpts.engine || "kling";
+  const { id: engine } = resolveEngine(rawOpts.engine);
   const issue = rawOpts.issue && ISSUE_PATCHES[rawOpts.issue] ? rawOpts.issue : "";
 
   const checks = [];
@@ -719,6 +720,15 @@ if (isMain) {
     process.exit(opts.help ? 0 : 1);
   }
   let output;
+  if (!opts.spec) {
+    try {
+      const { warning } = resolveEngine(opts.engine);
+      if (warning) console.error(warning);
+    } catch (err) {
+      console.error(err.message);
+      process.exit(1);
+    }
+  }
   if (opts.spec) {
     const rep = inspectEpisodeFile(opts.spec);
     output = opts.json ? JSON.stringify(rep, null, 2) : formatEpisodeReportMarkdown(rep, opts.lang);
