@@ -95,7 +95,9 @@ node scripts/render_preview.mjs --spec ./my-episode/episode.json --out-dir ./my-
 
 规划、分镜编译和防串味检查脚本只依赖 Node.js 18+ 标准库，不需要 `npm install` 或任何视频模型 API Key；本地 3D 离线渲染脚本 `render_preview.mjs` 目前在 Windows 上调用 PowerShell `System.Drawing` 与 `ffmpeg`。
 
-本地输出的 MP4 和 GIF 是动态分镜预演，方便先看构图、光影氛围和节奏；需要最终扩散视频成片时，把编译好的提示词放进可灵、即梦、海螺、通义万相、Sora 或 Runway 即可。
+本地输出的 MP4 和 GIF 是动态分镜预演，方便先看构图、光影氛围和节奏；需要最终扩散视频成片时，把编译好的提示词放进可灵、即梦、海螺、通义万相或 Runway 即可（Sora 已在 2026 年停止服务，`sora` 配置只为兼容旧提示词包而保留）。
+
+PixVerse V7（2026 年 12 月）一次最多可放 50 张参考图。把三视图和四个镜头的首帧图一起放进去，同一个 Steve、Alex 或生物在四个节拍里都能保持同一个样子。[多模型提示词手册](references/model-prompt-playbook.md#pixverse-v7-multi-reference-formula)里有完整示例。
 
 <a name="深入使用与脚本工具"></a>
 
@@ -113,7 +115,7 @@ node scripts/drift_check.mjs --prompt "A cute Minecraft boy holding a round meta
 | 脚本 | 作用 |
 | --- | --- |
 | [`scripts/voxel_spec.mjs`](scripts/voxel_spec.mjs) | 生成角色、生物与方块设定卡，附三视图和等距方块提示词。 |
-| [`scripts/shot_compiler.mjs`](scripts/shot_compiler.mjs) | 输出 9:16 分镜表，编译可灵、即梦、海螺、通义万相、Sora 和 Runway 的 I2V/T2V 提示词。 |
+| [`scripts/shot_compiler.mjs`](scripts/shot_compiler.mjs) | 输出 9:16 分镜表，编译可灵、即梦、海螺、通义万相和 Runway 的 I2V/T2V 提示词（另保留旧版 `sora` 配置）。 |
 | [`scripts/drift_check.mjs`](scripts/drift_check.mjs) | 排查五指、圆棍工具、贴图糊化与单镜动作过多，并输出修正提示词。 |
 | [`scripts/render_preview.mjs`](scripts/render_preview.mjs) | 离线渲染 3D 三视图、分镜表、方块动效、GIF 与 MP4（Windows 下调用 PowerShell 与 `ffmpeg`）。 |
 
