@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import { buildVoxelSpec } from "../scripts/voxel_spec.mjs";
 import { compileStoryboard } from "../scripts/shot_compiler.mjs";
 import { inspectPrompt } from "../scripts/drift_check.mjs";
-import { ENGINES, resolveEngine } from "../scripts/engines.mjs";
+import { ENGINES, engineTag, legacyKeywords, lookupEngine, resolveEngine, unmarkedLegacyMentions } from "../scripts/engines.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -347,4 +347,26 @@ test("engines.mjs is the one model list: unknown ids fail, legacy ids warn", () 
     assert.match(resolveEngine(legacy.id).warning, /discontinued/);
     assert.equal(compileStoryboard({ engine: legacy.id }).engine, legacy.id);
   }
+});
+
+test("engine names are canonical everywhere and legacy engines are labelled in prompts", () => {
+  assert.equal(resolveEngine(" Jimeng ").id, "seedance");
+  assert.equal(lookupEngine("veo").engine, null);
+  const jimeng = compileStoryboard({ engine: "Jimeng" });
+  assert.equal(jimeng.engine, "seedance");
+  assert.match(jimeng.shots[0].i2vPromptZh, /^【即梦Seedance I2V】/);
+  assert.match(compileStoryboard({ engine: "SORA" }).shots[0].i2vPromptZh, /^【SORA \(legacy\) I2V】/);
+  assert.equal(engineTag("Kling"), "kling");
+  const rescue = inspectPrompt({ prompt: "Steve waves with five fingers", engine: "sora", issue: "human-fingers" });
+  assert.match(JSON.stringify(rescue), /SORA \(legacy\) I2V/);
+});
+
+test("model list check reads every name and ties each legacy marker to one mention", () => {
+  assert.deepEqual(unmarkedLegacyMentions("Try Sora today for crisp physics."), ["Sora"]);
+  assert.deepEqual(unmarkedLegacyMentions("plus a legacy `sora` profile for old packs"), []);
+  assert.deepEqual(unmarkedLegacyMentions("Kling 很稳。Sora 已在 2026 年停止服务。"), []);
+  assert.deepEqual(unmarkedLegacyMentions("Use Sora for physics. Runway is legacy-free."), ["Sora"]);
+  assert.deepEqual(unmarkedLegacyMentions("| Sora | best |"), ["Sora"]);
+  assert.deepEqual(unmarkedLegacyMentions("Sorano café vlog"), []);
+  assert.deepEqual(legacyKeywords(["kling", "Sora", "minecraft"]), ["Sora"]);
 });

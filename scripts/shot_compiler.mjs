@@ -6,7 +6,7 @@
  */
 
 import { fileURLToPath } from "node:url";
-import { DEFAULT_ENGINE, engineHelpList, resolveEngine } from "./engines.mjs";
+import { DEFAULT_ENGINE, engineHelpList, engineTag, resolveEngine } from "./engines.mjs";
 
 const TEMPLATES = {
   "diamond-creeper-ambush": {
@@ -512,7 +512,7 @@ export function parseArgs(argv) {
     else if (arg === "--json") opts.json = true;
     else if (arg === "--template" && argv[i + 1]) opts.template = argv[++i];
     else if (arg === "--duration" && argv[i + 1]) opts.duration = Number(argv[++i]) || 15;
-    else if (arg === "--engine" && argv[i + 1]) opts.engine = argv[++i].toLowerCase();
+    else if (arg === "--engine" && argv[i + 1]) opts.engine = argv[++i];
     else if (arg === "--rig" && argv[i + 1]) opts.rig = argv[++i];
     else if (arg === "--shader" && argv[i + 1]) opts.shader = argv[++i];
     else if (arg === "--lang" && argv[i + 1]) opts.lang = normalizeLang(argv[++i]);
@@ -533,7 +533,7 @@ function buildEnginePrompts(shot, tpl, engine, shaderKey) {
   if (engine === "hailuo") {
     i2vPromptEn = `${shot.hailuoTag} ${tpl.subjectEn} ${shot.actionEn}. Facial detail: ${shot.faceEn}. Rigid mechanical shoulder/hip pivots, ${shEn}, no human fingers, no blurry textures.`;
     i2vPromptZh = `${shot.hailuoTag} 【海螺Director I2V】${tpl.subjectZh}，${shot.actionZh}。面部表现：${shot.faceZh}。刚性转轴摆动，${shZh}，严禁人类手指与贴图糊化。`;
-  } else if (engine === "seedance" || engine === "jimeng") {
+  } else if (engine === "seedance") {
     i2vPromptEn = `[Seedance/Jimeng I2V] ${shot.cameraEn}. ${tpl.subjectEn} ${shot.actionEn}, ${shot.faceEn}. Crisp cubic voxel motion, ${shEn}.`;
     i2vPromptZh = `【即梦Seedance I2V】${shZh}，${shot.cameraZh}。画面中${tpl.subjectZh}，${shot.actionZh}，${shot.faceZh}。动作干脆利落有积木定格感，保持16x16清晰像素网格。`;
   } else if (engine === "wan") {
@@ -541,7 +541,7 @@ function buildEnginePrompts(shot, tpl, engine, shaderKey) {
     i2vPromptZh = `【通义万相Wan I2V】9:16竖屏，${shZh}。${tpl.subjectZh}，${shot.actionZh}，${shot.faceZh}。运镜：${shot.cameraZh}。保持刚性方柱四肢与平头正方形像素手。`;
   } else if (engine === "sora" || engine === "runway") {
     i2vPromptEn = `Camera: ${shot.cameraEn}. Subject: ${tpl.subjectEn}. Action: ${shot.actionEn}; ${shot.faceEn}. Constraint: ${shEn}; limbs remain strictly rectangular prisms with mechanical hinge pivots and zero soft-body bending.`;
-    i2vPromptZh = `【${engine.toUpperCase()} I2V】机位：${shot.cameraZh}。主体：${tpl.subjectZh}。动作：${shot.actionZh}；${shot.faceZh}。约束：${shZh}，四肢严格保持长方体刚性转轴运动。`;
+    i2vPromptZh = `【${engineTag(engine, { upper: true })} I2V】机位：${shot.cameraZh}。主体：${tpl.subjectZh}。动作：${shot.actionZh}；${shot.faceZh}。约束：${shZh}，四肢严格保持长方体刚性转轴运动。`;
   } else {
     // Default: Kling (可灵)
     i2vPromptEn = `[Kling I2V] ${tpl.subjectEn}, ${shot.actionEn}. Face: ${shot.faceEn}. Camera: ${shot.cameraEn}. Rigid blocky joints, ${shEn}, no human fingers, no Lego studs.`;
@@ -609,7 +609,7 @@ function formatStoryboardMarkdown(plan, rawLang) {
   lines.push(`# ${hdr}: ${useZh ? `${plan.titleZh} (${plan.titleEn})` : plan.titleEn}`);
   lines.push("");
   lines.push(
-    `- **Template**: \`${plan.template}\` · **Engine**: \`${plan.engine}\` · **Duration**: \`${plan.duration}s\` (\`${plan.shotCount}\` shots, \`${plan.aspectRatio}\`)`
+    `- **Template**: \`${plan.template}\` · **Engine**: \`${engineTag(plan.engine)}\` · **Duration**: \`${plan.duration}s\` (\`${plan.shotCount}\` shots, \`${plan.aspectRatio}\`)`
   );
   lines.push(`- **Pixel Rig**: \`${plan.rig}\` · **Shader**: \`${plan.shader}\` · **Featured Voxel Objects**: \`${plan.featuredObject}\``);
   lines.push("");
