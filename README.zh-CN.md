@@ -97,7 +97,7 @@ node scripts/render_preview.mjs --spec ./my-episode/episode.json --out-dir ./my-
 
 本地输出的 MP4 和 GIF 是动态分镜预演，方便先看构图、光影氛围和节奏；需要最终扩散视频成片时，把编译好的提示词放进可灵、即梦、海螺、通义万相或 Runway 即可（Sora 已在 2026 年停止服务，`sora` 配置只为兼容旧提示词包而保留）。
 
-PixVerse V7（2026 年 12 月）一次最多可放 50 张参考图。把三视图和四个镜头的首帧图一起放进去，同一个 Steve、Alex 或生物在四个节拍里都能保持同一个样子。[多模型提示词手册](references/model-prompt-playbook.md#pixverse-v7-multi-reference-formula)里有完整示例。
+PixVerse V7（2026 年 12 月）一次最多可放 30 张参考图。把三视图和四个镜头的首帧图一起放进去，同一个 Steve、Alex 或生物在四个节拍里都能保持同一个样子。[多模型提示词手册](references/model-prompt-playbook.md#pixverse-v7-multi-reference-formula)里有完整示例。
 
 <a name="深入使用与脚本工具"></a>
 

@@ -19,7 +19,7 @@ For multi-shot Minecraft shorts (both character skits and isometric block builds
 | **Hailuo MiniMax (海螺 I2V-01-Director)** | I2V-01-Director | 6s | Bracketed English commands: `[Push in]`, `[Pull out]`, `[Pan left]`, `[Tilt up]`, `[Shake]`, `[Static shot]` | Place `[Camera Command]` at the opening of the prompt; specify `stepped voxel edges` |
 | **Wan 2.1 / Wan 2.6 (通义万相)** | I2V / T2V (14B) | 5s | Explicit lens + shader + voxel sentence (`9:16 vertical, Minecraft BSL shader, crisp 16x16 pixel blocks`) | CFG `5.5–6.5`, strong negative prompt required to block human hands and Roblox cylinders |
 | **Sora** (discontinued 2026; legacy packs only) | I2V / Storyboard | 5s–10s | Physical voxel description (`Macro 50mm isometric lens, rigid cubic voxel physics`) | Explicitly state `unfiltered nearest-neighbor 16x16 pixel textures` and `cubic particle burst` |
-| **PixVerse V7** (Dec 2026) | I2V / multi-shot with references | up to 60s (beta), 2K | Inline timestamps `[0.0s]`, `[4.0s]` in 0.1s steps; up to 40 shots per generation | Up to 50 reference images, 5 video and 5 audio references; native audio in the same pass |
+| **PixVerse V7** (Dec 2026) | I2V / multi-shot with references | 3–60s, 2K | Time markers written into the prompt, one per beat (for example `[0.0s]`, `[4.0s]`) | Up to 30 reference images (20 MB each), 5 video and 5 audio clips (30s total each) per the official V7 guide; native audio in the same pass |
 | **Runway Gen-3 / Gen-4** | I2V | 5s | `Camera: ... Subject: ... Action: ...` structured prompt | Keep camera speed moderate so `16×16` pixel grids do not smear into motion blur |
 
 ## 3. Prompt Assembly Formula by Engine / 各模型提示词拼装公式
@@ -58,15 +58,15 @@ For multi-shot Minecraft shorts (both character skits and isometric block builds
 
 ### PixVerse V7 Multi-Reference Formula
 
-PixVerse V7 (released Dec 15, 2026) accepts up to 50 reference images in one generation. For a voxel short, that means the whole cast and the hero props can ride along as references instead of being re-described in every shot. `shot_compiler.mjs` has no dedicated `pixverse` profile yet, so assemble the request by hand:
+PixVerse V7 (released Dec 15, 2026) accepts up to 30 reference images in one generation (the launch post said 50, but the official input guide lists 30 and rejects anything over it). For a voxel short, that means the whole cast and the hero props can ride along as references instead of being re-described in every shot. `shot_compiler.mjs` has no dedicated `pixverse` profile yet, so assemble the request by hand:
 
 1. Run `scripts/voxel_spec.mjs` for each character and mob, then render the 3-view turnaround sheets (front, 45-degree, side). Use one sheet per character.
 2. Add the isometric sheet for any hero block or tool that must keep its pixel grid (the stepped pickaxe, a redstone piston).
 3. Add each shot's first-frame keyframe. Name the references in the prompt in the same order you upload them, so V7 can tie "Steve" to the right sheet.
-4. Write one geometry lock at the top, then one beat per inline timestamp. V7 reads `[0.0s]` markers in 0.1s steps.
+4. Write one geometry lock at the top, then one beat per inline timestamp. The official guide asks for timestamps in the prompt but does not fix one syntax, so keep one format for every beat.
 
 - **Reference list (upload order)**: `ref1 steve_turnaround.png`, `ref2 alex_turnaround.png`, `ref3 creeper_turnaround.png`, `ref4 diamond_pickaxe_iso.png`, `ref5–ref8 shot1–shot4_first_frame.png`
 - **Example (English)**:
   `Authentic Minecraft voxel style, 9:16, unfiltered nearest-neighbor 16x16 textures, rigid cubic limbs, 8x8x8 heads. Steve matches ref1, Alex matches ref2, the Creeper matches ref3, the pickaxe matches ref4 with stepped pixel edges. [0.0s] Start from ref5: Steve mines a stone block, cubic particles burst, stone crack sound. [4.0s] Start from ref6: Alex turns her 8x8x8 head toward a hiss behind them. [8.0s] Start from ref7: the Creeper flashes white and swells, fuse hiss. [12.0s] Start from ref8: both characters freeze mid-jump as the screen cuts to black, muffled boom.`
 
-Keep the negative tail from `references/rescue-and-anti-drift.md` on the same request, and run `scripts/drift_check.mjs` on the frames you get back. More references help identity, not texture sharpness, so the nearest-neighbor lock still has to be in the prompt.
+Keep the negative tail from `references/rescue-and-anti-drift.md` on the same request, and lint the prompt before you generate with `node scripts/drift_check.mjs --prompt "..."`. `drift_check.mjs` reads prompt text, not images, so if a returned frame shows a problem, look at it yourself and rerun with the matching code, for example `--issue human-fingers` or `--issue blurry-texels`. More references help identity, not texture sharpness, so the nearest-neighbor lock still has to be in the prompt.

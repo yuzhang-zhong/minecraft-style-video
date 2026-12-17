@@ -99,7 +99,7 @@ The planning, prompt compilation, and drift-checking scripts run on Node.js 18+ 
 
 Local MP4 and GIF files are offline 3D animatics for reviewing framing, lighting mood, and pacing. Run the compiled prompts in Kling, Seedance/Jimeng, Hailuo, Wan, or Runway when you are ready for finished diffusion clips. OpenAI discontinued Sora in 2026; the `sora` profile stays only so older prompt packs still compile.
 
-PixVerse V7 (Dec 2026) accepts up to 50 reference images in one generation. Attach the turnaround sheet and every shot's first-frame keyframe together and the same Steve, Alex or mob stays on model across all four beats. The [model prompt playbook](references/model-prompt-playbook.md#pixverse-v7-multi-reference-formula) has a worked example.
+PixVerse V7 (Dec 2026) accepts up to 30 reference images in one generation. Attach the turnaround sheet and every shot's first-frame keyframe together and the same Steve, Alex or mob stays on model across all four beats. The [model prompt playbook](references/model-prompt-playbook.md#pixverse-v7-multi-reference-formula) has a worked example.
 
 <a name="under-the-hood"></a>
 
