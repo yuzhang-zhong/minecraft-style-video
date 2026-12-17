@@ -1,6 +1,6 @@
 ﻿# 9:16 Minecraft Storyboard / 竖屏分镜表: 末影人半夜偷草方块 (Enderman Midnight Grass Block Heist)
 
-- **Template**: `enderman-block-heist` · **Engine**: `sora` · **Duration**: `15s` (`4` shots, `9:16`)
+- **Template**: `enderman-block-heist` · **Engine**: `sora (legacy)` · **Duration**: `15s` (`4` shots, `9:16`)
 - **Pixel Rig**: `mob-enderman` · **Shader**: `bsl-sunlight` · **Featured Voxel Objects**: `Enderman Mob + 16x16x16 Grass Block`
 
 | Shot | Time | Role | Single Voxel Action | Audio & Caption |
@@ -19,7 +19,7 @@
 - **首帧画面提示词 (ZH)**:
   `9:16竖屏首帧定格图。3格高纯黑《我的世界》末影人（8x8x8直角立方体头、自发光紫红3x1像素眼、修长2x30x2细方柱四肢），站在月光草坪上的Steve小人身旁。画面定格：Steve刚放好最后一块16x16x16草方块补齐平整草坪，身后紫色正方形粒子一闪，凭空出现一只闪烁紫红3x1像素眼的高大纯黑末影人。面部贴图：Steve满意微笑，身后末影人紫红3x1像素眼一动不动。机位：月光BSL光影下的中景前后反差构图。画风锁定：Minecraft BSL体积光影渲染，温暖方块光源漫反射，清晰无模糊的16x16邻近采样像素贴图，90度锋利直角体素边缘，平头正方形像素手截面（无人类五指、无Roblox圆桶头、无乐高凸粒）。`
 - **图生视频动态词 (ZH)**:
-  `【SORA I2V】机位：月光BSL光影下的中景前后反差构图。主体：3格高纯黑《我的世界》末影人（8x8x8直角立方体头、自发光紫红3x1像素眼、修长2x30x2细方柱四肢），站在月光草坪上的Steve小人身旁。动作：Steve刚放好最后一块16x16x16草方块补齐平整草坪，身后紫色正方形粒子一闪，凭空出现一只闪烁紫红3x1像素眼的高大纯黑末影人；Steve满意微笑，身后末影人紫红3x1像素眼一动不动。约束：Minecraft BSL体积光影渲染，温暖方块光源漫反射，清晰无模糊的16x16邻近采样像素贴图，90度锋利直角体素边缘，四肢严格保持长方体刚性转轴运动。`
+  `【SORA (legacy) I2V】机位：月光BSL光影下的中景前后反差构图。主体：3格高纯黑《我的世界》末影人（8x8x8直角立方体头、自发光紫红3x1像素眼、修长2x30x2细方柱四肢），站在月光草坪上的Steve小人身旁。动作：Steve刚放好最后一块16x16x16草方块补齐平整草坪，身后紫色正方形粒子一闪，凭空出现一只闪烁紫红3x1像素眼的高大纯黑末影人；Steve满意微笑，身后末影人紫红3x1像素眼一动不动。约束：Minecraft BSL体积光影渲染，温暖方块光源漫反射，清晰无模糊的16x16邻近采样像素贴图，90度锋利直角体素边缘，四肢严格保持长方体刚性转轴运动。`
 - **Negative Prompt**: `human fingers, five fingers, realistic human hands, blurry bilinear textures, smudged pixel art, Roblox cylindrical barrel head, Lego top head studs, Lego C-shaped claw hands, smooth cylindrical metal sword/pickaxe, 3D protruding human nose, rubbery noodle limbs, watermark`
 
 ## Shot 02 (3.8s–7.5s) · Escalation 1 / 动作推进
@@ -31,7 +31,7 @@
 - **首帧画面提示词 (ZH)**:
   `9:16竖屏首帧定格图。3格高纯黑《我的世界》末影人（8x8x8直角立方体头、自发光紫红3x1像素眼、修长2x30x2细方柱四肢），站在月光草坪上的Steve小人身旁。画面定格：末影人修长的2x30x2细方柱手臂干脆利落地把草坪正中央的那块16x16x16草方块直接拔起抱在怀里，地面留下一个1x1x1方坑。面部贴图：Steve的8x8像素头猛地转过来，2x2惊愕像素眼死死盯着地面方坑。机位：微俯拍居中展现草坪上的正方形缺口与抱方块的末影人。画风锁定：Minecraft BSL体积光影渲染，温暖方块光源漫反射，清晰无模糊的16x16邻近采样像素贴图，90度锋利直角体素边缘，平头正方形像素手截面（无人类五指、无Roblox圆桶头、无乐高凸粒）。`
 - **图生视频动态词 (ZH)**:
-  `【SORA I2V】机位：微俯拍居中展现草坪上的正方形缺口与抱方块的末影人。主体：3格高纯黑《我的世界》末影人（8x8x8直角立方体头、自发光紫红3x1像素眼、修长2x30x2细方柱四肢），站在月光草坪上的Steve小人身旁。动作：末影人修长的2x30x2细方柱手臂干脆利落地把草坪正中央的那块16x16x16草方块直接拔起抱在怀里，地面留下一个1x1x1方坑；Steve的8x8像素头猛地转过来，2x2惊愕像素眼死死盯着地面方坑。约束：Minecraft BSL体积光影渲染，温暖方块光源漫反射，清晰无模糊的16x16邻近采样像素贴图，90度锋利直角体素边缘，四肢严格保持长方体刚性转轴运动。`
+  `【SORA (legacy) I2V】机位：微俯拍居中展现草坪上的正方形缺口与抱方块的末影人。主体：3格高纯黑《我的世界》末影人（8x8x8直角立方体头、自发光紫红3x1像素眼、修长2x30x2细方柱四肢），站在月光草坪上的Steve小人身旁。动作：末影人修长的2x30x2细方柱手臂干脆利落地把草坪正中央的那块16x16x16草方块直接拔起抱在怀里，地面留下一个1x1x1方坑；Steve的8x8像素头猛地转过来，2x2惊愕像素眼死死盯着地面方坑。约束：Minecraft BSL体积光影渲染，温暖方块光源漫反射，清晰无模糊的16x16邻近采样像素贴图，90度锋利直角体素边缘，四肢严格保持长方体刚性转轴运动。`
 - **Negative Prompt**: `human fingers, five fingers, realistic human hands, blurry bilinear textures, smudged pixel art, Roblox cylindrical barrel head, Lego top head studs, Lego C-shaped claw hands, smooth cylindrical metal sword/pickaxe, 3D protruding human nose, rubbery noodle limbs, watermark`
 
 ## Shot 03 (7.5s–11.3s) · Escalation 2 / 情绪升级
@@ -43,7 +43,7 @@
 - **首帧画面提示词 (ZH)**:
   `9:16竖屏首帧定格图。3格高纯黑《我的世界》末影人（8x8x8直角立方体头、自发光紫红3x1像素眼、修长2x30x2细方柱四肢），站在月光草坪上的Steve小人身旁。画面定格：Steve不小心抬头与末影人对视，末影人怀里还紧紧抱着那块16x16x16草方块，8x8x8纯黑立方体头壳瞬间高频震动并向下张开方形下颚。面部贴图：末影人张开方形下颚震动，Steve额角浮现像素冷汗。机位：戏剧性低角度仰拍快速推向震动的末影人头部。画风锁定：Minecraft BSL体积光影渲染，温暖方块光源漫反射，清晰无模糊的16x16邻近采样像素贴图，90度锋利直角体素边缘，平头正方形像素手截面（无人类五指、无Roblox圆桶头、无乐高凸粒）。`
 - **图生视频动态词 (ZH)**:
-  `【SORA I2V】机位：戏剧性低角度仰拍快速推向震动的末影人头部。主体：3格高纯黑《我的世界》末影人（8x8x8直角立方体头、自发光紫红3x1像素眼、修长2x30x2细方柱四肢），站在月光草坪上的Steve小人身旁。动作：Steve不小心抬头与末影人对视，末影人怀里还紧紧抱着那块16x16x16草方块，8x8x8纯黑立方体头壳瞬间高频震动并向下张开方形下颚；末影人张开方形下颚震动，Steve额角浮现像素冷汗。约束：Minecraft BSL体积光影渲染，温暖方块光源漫反射，清晰无模糊的16x16邻近采样像素贴图，90度锋利直角体素边缘，四肢严格保持长方体刚性转轴运动。`
+  `【SORA (legacy) I2V】机位：戏剧性低角度仰拍快速推向震动的末影人头部。主体：3格高纯黑《我的世界》末影人（8x8x8直角立方体头、自发光紫红3x1像素眼、修长2x30x2细方柱四肢），站在月光草坪上的Steve小人身旁。动作：Steve不小心抬头与末影人对视，末影人怀里还紧紧抱着那块16x16x16草方块，8x8x8纯黑立方体头壳瞬间高频震动并向下张开方形下颚；末影人张开方形下颚震动，Steve额角浮现像素冷汗。约束：Minecraft BSL体积光影渲染，温暖方块光源漫反射，清晰无模糊的16x16邻近采样像素贴图，90度锋利直角体素边缘，四肢严格保持长方体刚性转轴运动。`
 - **Negative Prompt**: `human fingers, five fingers, realistic human hands, blurry bilinear textures, smudged pixel art, Roblox cylindrical barrel head, Lego top head studs, Lego C-shaped claw hands, smooth cylindrical metal sword/pickaxe, 3D protruding human nose, rubbery noodle limbs, watermark`
 
 ## Shot 04 (11.3s–15.0s) · Payoff & Loop / 反转收尾
@@ -55,6 +55,6 @@
 - **首帧画面提示词 (ZH)**:
   `9:16竖屏首帧定格图。3格高纯黑《我的世界》末影人（8x8x8直角立方体头、自发光紫红3x1像素眼、修长2x30x2细方柱四肢），站在月光草坪上的Steve小人身旁。画面定格：紫色正方形粒子炸开，末影人瞬间消失又安静地出现在橡木屋顶最高处，怀里依然端端正正抱着那块偷来的16x16x16草方块。面部贴图：屋顶上末影人恢复平静的紫红3x1像素眼低头俯视。机位：摇镜仰拍屋顶剪影，与首镜月夜色调无缝衔接。画风锁定：Minecraft BSL体积光影渲染，温暖方块光源漫反射，清晰无模糊的16x16邻近采样像素贴图，90度锋利直角体素边缘，平头正方形像素手截面（无人类五指、无Roblox圆桶头、无乐高凸粒）。`
 - **图生视频动态词 (ZH)**:
-  `【SORA I2V】机位：摇镜仰拍屋顶剪影，与首镜月夜色调无缝衔接。主体：3格高纯黑《我的世界》末影人（8x8x8直角立方体头、自发光紫红3x1像素眼、修长2x30x2细方柱四肢），站在月光草坪上的Steve小人身旁。动作：紫色正方形粒子炸开，末影人瞬间消失又安静地出现在橡木屋顶最高处，怀里依然端端正正抱着那块偷来的16x16x16草方块；屋顶上末影人恢复平静的紫红3x1像素眼低头俯视。约束：Minecraft BSL体积光影渲染，温暖方块光源漫反射，清晰无模糊的16x16邻近采样像素贴图，90度锋利直角体素边缘，四肢严格保持长方体刚性转轴运动。`
+  `【SORA (legacy) I2V】机位：摇镜仰拍屋顶剪影，与首镜月夜色调无缝衔接。主体：3格高纯黑《我的世界》末影人（8x8x8直角立方体头、自发光紫红3x1像素眼、修长2x30x2细方柱四肢），站在月光草坪上的Steve小人身旁。动作：紫色正方形粒子炸开，末影人瞬间消失又安静地出现在橡木屋顶最高处，怀里依然端端正正抱着那块偷来的16x16x16草方块；屋顶上末影人恢复平静的紫红3x1像素眼低头俯视。约束：Minecraft BSL体积光影渲染，温暖方块光源漫反射，清晰无模糊的16x16邻近采样像素贴图，90度锋利直角体素边缘，四肢严格保持长方体刚性转轴运动。`
 - **Negative Prompt**: `human fingers, five fingers, realistic human hands, blurry bilinear textures, smudged pixel art, Roblox cylindrical barrel head, Lego top head studs, Lego C-shaped claw hands, smooth cylindrical metal sword/pickaxe, 3D protruding human nose, rubbery noodle limbs, watermark`
 

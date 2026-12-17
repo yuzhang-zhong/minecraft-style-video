@@ -14,7 +14,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { DEFAULT_ENGINE, engineHelpList, resolveEngine } from "./engines.mjs";
+import { DEFAULT_ENGINE, engineHelpList, engineTag, resolveEngine } from "./engines.mjs";
 import { SHOT_SIZE_ORDER, isCinematicCamera } from "./cinema_rig.mjs";
 import { readingSeconds, resolveQualityProfile, stripEmphasis } from "./edit_pipeline.mjs";
 import { analyzeStoryArc } from "./story_arc.mjs";
@@ -140,7 +140,7 @@ export function parseArgs(argv) {
     if (arg === "--help" || arg === "-h") opts.help = true;
     else if (arg === "--json") opts.json = true;
     else if (arg === "--prompt" && argv[i + 1]) opts.prompt = argv[++i];
-    else if (arg === "--engine" && argv[i + 1]) opts.engine = argv[++i].toLowerCase();
+    else if (arg === "--engine" && argv[i + 1]) opts.engine = argv[++i];
     else if (arg === "--mode" && argv[i + 1]) opts.mode = argv[++i].toLowerCase();
     else if (arg === "--issue" && argv[i + 1]) opts.issue = argv[++i].toLowerCase();
     else if (arg === "--lang" && argv[i + 1]) opts.lang = normalizeLang(argv[++i]);
@@ -340,14 +340,14 @@ export function inspectPrompt(rawOpts = {}) {
     .replace(/\b(and then|then)\b.*/i, "");
 
   const rescuedPromptEn = [
-    `[${engine.toUpperCase()} I2V]`,
+    `[${engineTag(engine, { upper: true })} I2V]`,
     "An authentic Minecraft voxel character with a sharp 90-degree 8x8x8 cubic head, +0.5px raised 3D outer hair layer, flat 8x8 nearest-neighbor pixel face (2x1 sliding pixel eyes, zero 3D nose), 8x12x4 rectangular prism torso, and rigid 4x12x4 rectangular prism limbs ending in fingerless and clawless flat 4x4 square pixel-block hands.",
     cleanedEn ? `Core single action: ${cleanedEn.trim()}.` : "Core single action: swings an extruded 16x16x1 stepped pixel-art diamond pickaxe into a 16x16x16 diamond ore block.",
     "Crisp unfiltered 16x16 nearest-neighbor pixel textures, Minecraft BSL shader sunlight and warm block light, cubic pixel particles, no human fingers, no blurry bilinear textures, no Roblox cylinder head, no Lego studs."
   ].join(" ");
 
   const rescuedPromptZh = [
-    `【${engine.toUpperCase()} 首帧I2V救场版】`,
+    `【${engineTag(engine, { upper: true })} 首帧I2V救场版】`,
     "纯正《我的世界》像素方块小人（90度锋利直角8x8x8像素立方体头、+0.5px外层悬浮3D立体刘海层、纯平8x8邻近像素五官贴图、8x12x4长方体躯干、刚性4x12x4长方体四肢配无手指无钩爪的4x4平头正方形像素手截面），握持16x16x1阶梯锯齿立体像素工具。",
     "单镜头仅执行 1 个核心刚性转轴动作并迸发正方形像素粒子；全程保持清晰无模糊的16x16邻近采样像素网格与BSL体积光影，严禁出现人类五指、圆滑金属武器、贴图模糊、Roblox圆桶头或乐高头顶颗粒。"
   ].join("");
@@ -684,7 +684,7 @@ function formatReportMarkdown(rep, rawLang) {
   const lines = [];
   lines.push(`# ${hdr} (${rep.overallStatus})`);
   lines.push("");
-  lines.push(`- **Engine**: \`${rep.engine}\` · **Mode**: \`${rep.mode.toUpperCase()}\``);
+  lines.push(`- **Engine**: \`${engineTag(rep.engine)}\` · **Mode**: \`${rep.mode.toUpperCase()}\``);
   if (rep.originalPrompt) {
     lines.push(`- **Original Prompt**: \`${rep.originalPrompt}\``);
   }
