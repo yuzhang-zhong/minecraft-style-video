@@ -4,7 +4,7 @@
 
 # Minecraft Style Video
 
-面向 Claude Code、Cursor、GitHub Copilot 与 Codex 的 Agent Skill，把一句剧情或建造点子变成 `9:16` 竖屏《我的世界》风格体素短片。它会稳住像素小人、生物和工具的比例，拆出四镜头分镜，支持离线 3D 动态预览，并能按需编译可灵、即梦、海螺、通义万相、Sora 或 Runway 提示词。
+面向 Claude Code、Cursor、GitHub Copilot 与 Codex 的 Agent Skill，把一句剧情或建造点子变成 `9:16` 竖屏《我的世界》风格体素短片。它会稳住像素小人、生物和工具的比例，拆出四镜头分镜，支持离线 3D 动态预览，并能按需编译可灵、即梦、海螺、通义万相或 Runway 提示词（Sora 已停止服务，只保留旧版配置）。
 
 [![Agent Skill](https://img.shields.io/badge/Skill-SKILL.md-10b981?style=flat-square)](skills/minecraft-style-video/SKILL.md)
 [![命令行需要 Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-268354?style=flat-square)](#深入使用与脚本工具)
@@ -97,7 +97,7 @@ node scripts/render_preview.mjs --spec ./my-episode/episode.json --out-dir ./my-
 
 本地输出的 MP4 和 GIF 是动态分镜预演，方便先看构图、光影氛围和节奏；需要最终扩散视频成片时，把编译好的提示词放进可灵、即梦、海螺、通义万相或 Runway 即可（Sora 已在 2026 年停止服务，`sora` 配置只为兼容旧提示词包而保留）。
 
-PixVerse V7（2026 年 12 月）一次最多可放 50 张参考图。把三视图和四个镜头的首帧图一起放进去，同一个 Steve、Alex 或生物在四个节拍里都能保持同一个样子。[多模型提示词手册](references/model-prompt-playbook.md#pixverse-v7-multi-reference-formula)里有完整示例。
+PixVerse V7（2026 年 12 月）一次最多可放 30 张参考图。把三视图和四个镜头的首帧图一起放进去，同一个 Steve、Alex 或生物在四个节拍里都能保持同一个样子。[多模型提示词手册](references/model-prompt-playbook.md#pixverse-v7-multi-reference-formula)里有完整示例。
 
 <a name="深入使用与脚本工具"></a>
 
