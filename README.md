@@ -131,19 +131,22 @@ npm run validate && npm run test:discovery && npm test
 
 </details>
 
-<details>
-<summary>Minecraft voxel 9:16 video: local animatic and common scenes</summary>
+## FAQ
 
-### Minecraft voxel 9:16 video & Minecraft animatic without Blockbench installed
+**Can I preview a voxel short without Blockbench or other modeling software?**
+Yes. `director.mjs` and `render_preview.mjs` render a local voxel animatic on Node.js 18+. Rendering currently uses Windows PowerShell `System.Drawing`, and with `ffmpeg` installed it also exports MP4 and GIF, so you can check framing and timing before you generate anything.
 
-- **Stopping chrome blades, texture smearing, and finger drift with negative prompts:** In a **Minecraft voxel 9:16 video**, when a pixel sword looks like chrome or shiny steel when it swings, when Steve keeps getting fingers (or gets individual fingers picking up a torch), when Creeper face texture smearing hits pixels between a wide shot and closeup, or when grass terrain surface pixels look like tiny plastic bricks without voxel blocks, `drift_check.mjs` is a prompt checker with negative prompts that flags realistic hands, soft gradients, smearing, and smooth metal before generating. Compile Runway, Wan, Kling, or Seedance negative prompts to stop a pixel sword becoming smooth metal, match Creeper markings, keep square clouds, keep a block water surface with square ripples, keep pixel shadows around a voxel torch flicker storyboard without flicker gradients, and write a snowy cave mining clip where terrain blocks still look crisp while square snow is falling through square clouds.
-- **Portrait format storyboards, Enderman doorway teleport timing, and Axolotl swim loops:** Plan a **Minecraft voxel 9:16 video** or **Minecraft animatic without Blockbench installed** in Claude Code, Codex, or Cursor: outline a portrait format shot list where a Creeper appears in the background without ruining the gag, sketch a cave reveal scene with torch flicker, stage an inventory gag list with `8x8x8` inventory props, or frame bridge building storyboard shots with clear silhouettes in portrait format. Block Enderman doorway timing or an Enderman teleport doorway reveal so the Enderman stays in exactly the same spot before the teleport cut with fixed framing and hard cuts, frame a cave water animation and Axolotl swim loop with bright Axolotls and square surface ripples so the swim tail stays in view, or preview TikTok farm harvest loop timing and Redstone piston animation timing extending one `16x16x16` block without shake before you commit.
+**Kling turned the pixel sword into shiny metal, or Steve grew fingers. How do I stop that?**
+Run `drift_check.mjs` on the prompt before you send it to a model. It flags five fingers, smooth metal blades and soft gradients, adds negative prompts, and returns a patched prompt with flat block hands and a stepped pixel blade.
 
-### Minecraft animatic without Blockbench installed: teleport & minecart Q&A
+**Textures come out blurry, or blocks look like plastic bricks. What helps?**
+The spec cards from `voxel_spec.mjs` lock crisp `16x16` nearest-neighbor textures. `drift_check.mjs` also catches blurry textures and Roblox or Lego stud drift in a prompt.
 
-- **How do I preview minecart camera movement locally without Blockbench?** Run `director.mjs` and `render_preview.mjs` to render a **Minecraft animatic without Blockbench installed** locally: preview Minecraft minecart camera movement, teleport doorway cuts, cave swim water ripples, or a minecart ride locally without installing Blockbench, check an overhead crafting camera angle, or test putting little `8x8x8` voxel props next to full `16x16x16` terrain blocks with crisp pixels (`ffmpeg` for MP4/GIF).
+**How do I make a clip loop seamlessly?**
+The templates plan four beats over 15 seconds. The last beat returns to the framing of the first shot, so the end cuts straight back to the start.
 
-</details>
+**How do I keep the same Steve or Alex across every shot?**
+Anchor the cast with a three-view turnaround before animating, keep one main action per 4 to 5 second beat, and keep model creativity moderate (`0.35` to `0.45` in Kling). PixVerse V7 accepts up to 30 reference images, so the turnaround and every first-frame keyframe can go in together.
 
 ## Languages
 
