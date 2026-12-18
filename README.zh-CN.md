@@ -132,7 +132,7 @@ npm run validate && npm run test:discovery && npm test
 ## 常见问题
 
 **没装 Blockbench 或其他建模软件，能先看预演吗？**
-能。`director.mjs` 和 `render_preview.mjs` 在本机渲染体素预演，需要 Node.js 18+。渲染目前在 Windows 上调用 PowerShell `System.Drawing`，装了 `ffmpeg` 还能导出 MP4 或 GIF，生成前就能先看构图和节奏。
+能。`director.mjs` 把剧本或故事 JSON 转成 `episode.json` 分镜规格和镜头表，它本身不渲染；再用 `render_preview.mjs --spec episode.json --out-dir <目录>` 在本机把这份规格渲染成体素预演，需要 Node.js 18+。渲染目前在 Windows 上调用 PowerShell `System.Drawing`，装了 `ffmpeg` 还能导出 MP4 或 GIF，生成前就能先看构图和节奏。
 
 **可灵把像素剑做成发亮的铁剑，或者史蒂夫长出了手指，怎么办？**
 送进模型前先跑 `drift_check.mjs`。它会拦下五指、光滑金属剑刃和柔和渐变这类写法，补上负面词，再给出保留平头方手和阶梯像素剑刃的修正版提示词。
@@ -141,7 +141,7 @@ npm run validate && npm run test:discovery && npm test
 `voxel_spec.mjs` 生成的方块卡会锁定清晰的 `16x16` 最近邻像素贴图。`drift_check.mjs` 也会查出提示词里的贴图模糊，以及串成 Roblox 或乐高圆粒的写法。
 
 **片段怎么剪成无缝循环？**
-模板把 15 秒排成四拍，最后一拍回到第一个镜头的构图，结尾可以直接接回开头。
+模板把 15 秒排成四拍，第四拍是结尾反转。要无缝循环，得选或写一个循环专用的结尾，让最后一个镜头对齐第一个镜头的构图（比如同步 `45°` 转头），结尾才能直接接回开头。爆炸、揭示、传送这类结尾停在别的构图上，本身接不回开头。
 
 **怎么让每个镜头里都是同一个史蒂夫或艾利克斯？**
 动画前先用三视图锁定角色，每 4 到 5 秒一拍只放一个主要动作，模型创意度保持适中（可灵里 `0.35` 到 `0.45`）。PixVerse V7 一次最多可放 30 张参考图，三视图和每个镜头的首帧可以一起放进去。

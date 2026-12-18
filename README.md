@@ -134,7 +134,7 @@ npm run validate && npm run test:discovery && npm test
 ## FAQ
 
 **Can I preview a voxel short without Blockbench or other modeling software?**
-Yes. `director.mjs` and `render_preview.mjs` render a local voxel animatic on Node.js 18+. Rendering currently uses Windows PowerShell `System.Drawing`, and with `ffmpeg` installed it also exports MP4 and GIF, so you can check framing and timing before you generate anything.
+Yes. `director.mjs` turns a script or story JSON into an `episode.json` spec and a shot list; it does not render. `render_preview.mjs --spec episode.json --out-dir <dir>` then renders that spec as a local voxel animatic on Node.js 18+. Rendering currently uses Windows PowerShell `System.Drawing`, and with `ffmpeg` installed it also exports MP4 and GIF, so you can check framing and timing before you generate anything.
 
 **Kling turned the pixel sword into shiny metal, or Steve grew fingers. How do I stop that?**
 Run `drift_check.mjs` on the prompt before you send it to a model. It flags five fingers, smooth metal blades and soft gradients, adds negative prompts, and returns a patched prompt with flat block hands and a stepped pixel blade.
@@ -143,7 +143,7 @@ Run `drift_check.mjs` on the prompt before you send it to a model. It flags five
 The spec cards from `voxel_spec.mjs` lock crisp `16x16` nearest-neighbor textures. `drift_check.mjs` also catches blurry textures and Roblox or Lego stud drift in a prompt.
 
 **How do I make a clip loop seamlessly?**
-The templates plan four beats over 15 seconds. The last beat returns to the framing of the first shot, so the end cuts straight back to the start.
+The templates plan four beats over 15 seconds, and the fourth beat is the payoff. A clip loops only if you pick or write a loop payoff whose last shot matches shot 1's framing, such as a synchronized `45°` head turn, so the end cuts straight back to the start. Payoffs like an explosion, a reveal or a teleport end on a different framing and won't loop by themselves.
 
 **How do I keep the same Steve or Alex across every shot?**
 Anchor the cast with a three-view turnaround before animating, keep one main action per 4 to 5 second beat, and keep model creativity moderate (`0.35` to `0.45` in Kling). PixVerse V7 accepts up to 30 reference images, so the turnaround and every first-frame keyframe can go in together.
