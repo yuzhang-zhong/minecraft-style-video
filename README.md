@@ -58,6 +58,13 @@ gh skill install yuzhang-zhong/minecraft-style-video minecraft-style-video
 npx skills add https://github.com/yuzhang-zhong/minecraft-style-video --skill minecraft-style-video
 ```
 
+In Claude Code you can also add this repository as a plugin marketplace and install the plugin, which tracks the default branch:
+
+```text
+/plugin marketplace add yuzhang-zhong/minecraft-style-video
+/plugin install minecraft-style-video@minecraft-style-video
+```
+
 You can also copy [`skills/minecraft-style-video/`](skills/minecraft-style-video/) straight into your agent host's skills folder (such as `~/.codex/skills/minecraft-style-video`, `~/.copilot/skills/minecraft-style-video`, or `~/.claude/skills/minecraft-style-video`).
 
 Once installed, prompt your agent with a story idea:

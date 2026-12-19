@@ -58,6 +58,13 @@ gh skill install yuzhang-zhong/minecraft-style-video minecraft-style-video
 npx skills add https://github.com/yuzhang-zhong/minecraft-style-video --skill minecraft-style-video
 ```
 
+在 Claude Code 里，也可以把本仓库添加为插件市场，再安装插件（跟随默认分支更新）：
+
+```text
+/plugin marketplace add yuzhang-zhong/minecraft-style-video
+/plugin install minecraft-style-video@minecraft-style-video
+```
+
 也可以直接把 [`skills/minecraft-style-video/`](skills/minecraft-style-video/) 复制到宿主的 Skills 目录（例如 Codex 的 `~/.codex/skills/minecraft-style-video` 或 Copilot 的 `~/.copilot/skills/minecraft-style-video`）。
 
 装好后，可以直接在对话里这样提需求：
