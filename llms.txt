@@ -39,7 +39,7 @@ node scripts/shot_compiler.mjs --template diamond-creeper-ambush --duration 15 -
 
 Start with the lantern build storyboard. For each shot, note the object in hand, its position and the action that changes it. Compare the last pose of one shot with the first pose of the next. Flag any prop that changes hands without an action.
 
-Planning and prompt checks use Node.js 18+. The supplied local preview renderer uses Windows PowerShell, System.Drawing and ffmpeg.
+Planning and prompt checks use Node.js 18+. The local renderer exports episode MP4 and GIF with ffmpeg on Linux, macOS or Windows; only the built-in demo reel uses Windows PowerShell.
 
 - [Read the lantern storyboard](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/examples/cozy-lantern-build/storyboard.md)
 - [Check the voxel geometry reference](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/references/voxel-geometry-blocks-and-shaders.md)

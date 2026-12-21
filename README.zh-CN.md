@@ -100,7 +100,7 @@ node scripts/render_preview.mjs --spec ./my-episode/episode.json --out-dir ./my-
 
 ## 使用前须知
 
-规划、分镜编译和防串味检查脚本只依赖 Node.js 18+ 标准库，不需要 `npm install` 或任何视频模型 API Key；本地 3D 离线渲染脚本 `render_preview.mjs` 目前在 Windows 上调用 PowerShell `System.Drawing` 与 `ffmpeg`。
+规划、分镜编译和防串味检查脚本只依赖 Node.js 18+ 标准库，不需要 `npm install` 或任何视频模型 API Key；装了 `ffmpeg` 后，`render_preview.mjs --spec` 在 Linux、macOS 和 Windows 上都能把一集渲染成 MP4 和 GIF；只有内置演示片（不带 `--spec` 运行）用 Windows PowerShell `System.Drawing` 合成。
 
 本地输出的 MP4 和 GIF 是动态分镜预演，方便先看构图、光影氛围和节奏；需要最终扩散视频成片时，把编译好的提示词放进可灵、即梦、海螺、通义万相或 Runway 即可（Sora 已在 2026 年停止服务，`sora` 配置只为兼容旧提示词包而保留）。
 
@@ -124,7 +124,7 @@ node scripts/drift_check.mjs --prompt "A cute Minecraft boy holding a round meta
 | [`scripts/voxel_spec.mjs`](scripts/voxel_spec.mjs) | 生成角色、生物与方块设定卡，附三视图和等距方块提示词。 |
 | [`scripts/shot_compiler.mjs`](scripts/shot_compiler.mjs) | 输出 9:16 分镜表，编译可灵、即梦、海螺、通义万相和 Runway 的 I2V/T2V 提示词（另保留旧版 `sora` 配置）。 |
 | [`scripts/drift_check.mjs`](scripts/drift_check.mjs) | 排查五指、圆棍工具、贴图糊化与单镜动作过多，并输出修正提示词。 |
-| [`scripts/render_preview.mjs`](scripts/render_preview.mjs) | 离线渲染 3D 三视图、分镜表、方块动效、GIF 与 MP4（Windows 下调用 PowerShell 与 `ffmpeg`）。 |
+| [`scripts/render_preview.mjs`](scripts/render_preview.mjs) | 离线渲染 3D 三视图、分镜表和整集的 GIF 与 MP4，任何系统装了 `ffmpeg` 都能用；内置方块动效演示片用 Windows PowerShell 合成。 |
 
 参考手册：[Skill 指南 (`SKILL.md`)](skills/minecraft-style-video/SKILL.md) · [体素比例、方块与光影规范](references/voxel-geometry-blocks-and-shaders.md) · [各模型提示词手册](references/model-prompt-playbook.md) · [跑偏诊断与修补](references/rescue-and-anti-drift.md) · [竖屏节奏与原版音效](references/short-video-beats-and-audio.md) · [六套短片与建造模板](references/viral-archetypes-catalog.md) · [预设参数目录](references/classic-minecraft-catalog.md)
 
@@ -139,7 +139,7 @@ npm run validate && npm run test:discovery && npm test
 ## 常见问题
 
 **没装 Blockbench 或其他建模软件，能先看预演吗？**
-能。`director.mjs` 把剧本或故事 JSON 转成 `episode.json` 分镜规格和镜头表，它本身不渲染；再用 `render_preview.mjs --spec episode.json --out-dir <目录>` 在本机把这份规格渲染成体素预演，需要 Node.js 18+。渲染目前在 Windows 上调用 PowerShell `System.Drawing`，装了 `ffmpeg` 还能导出 MP4 或 GIF，生成前就能先看构图和节奏。
+能。`director.mjs` 把剧本或故事 JSON 转成 `episode.json` 分镜规格和镜头表，它本身不渲染；再用 `render_preview.mjs --spec episode.json --out-dir <目录>` 在本机把这份规格渲染成体素预演，需要 Node.js 18+。装了 `ffmpeg` 还能在 Linux、macOS 或 Windows 上导出 MP4 或 GIF，生成前就能先看构图和节奏。
 
 **可灵把像素剑做成发亮的铁剑，或者史蒂夫长出了手指，怎么办？**
 送进模型前先跑 `drift_check.mjs`。它会拦下五指、光滑金属剑刃和柔和渐变这类写法，补上负面词，再给出保留平头方手和阶梯像素剑刃的修正版提示词。
