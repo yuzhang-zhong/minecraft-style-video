@@ -102,7 +102,7 @@ Video models keep blocky proportions best when you anchor the cast with a [three
 
 ## Good to know
 
-The planning, prompt compilation, and drift-checking scripts run on Node.js 18+ with zero npm dependencies and zero video-model API keys. Local 3D preview rendering in `render_preview.mjs` currently uses Windows PowerShell `System.Drawing` and `ffmpeg`.
+The planning, prompt compilation, and drift-checking scripts run on Node.js 18+ with zero npm dependencies and zero video-model API keys. With `ffmpeg` installed, `render_preview.mjs --spec` renders an episode to MP4 and GIF on Linux, macOS, and Windows. Only the built-in demo reel (running it without `--spec`) is composed with Windows PowerShell `System.Drawing`.
 
 Local MP4 and GIF files are offline 3D animatics for reviewing framing, lighting mood, and pacing. Run the compiled prompts in Kling, Seedance/Jimeng, Hailuo, Wan, or Runway when you are ready for finished diffusion clips. OpenAI discontinued Sora in 2026; the `sora` profile stays only so older prompt packs still compile.
 
@@ -126,7 +126,7 @@ node scripts/drift_check.mjs --prompt "A cute Minecraft boy holding a round meta
 | [`scripts/voxel_spec.mjs`](scripts/voxel_spec.mjs) | Generates character, mob, and block spec cards with turnaround and isometric block prompts. |
 | [`scripts/shot_compiler.mjs`](scripts/shot_compiler.mjs) | Builds 9:16 beat sheets and I2V/T2V prompts for Kling, Seedance, Hailuo, Wan, and Runway (plus a legacy `sora` profile). |
 | [`scripts/drift_check.mjs`](scripts/drift_check.mjs) | Audits Minecraft AI video prompts for human fingers on flat block hands, smooth metal blades instead of a stepped pixel diamond sword, blurry textures, and action overload, then outputs a patched prompt. |
-| [`scripts/render_preview.mjs`](scripts/render_preview.mjs) | Renders local 3D turnarounds, contact sheets, object loops, GIFs, and MP4s (Windows PowerShell + `ffmpeg`). |
+| [`scripts/render_preview.mjs`](scripts/render_preview.mjs) | Renders local 3D turnarounds, contact sheets, episode GIFs, and MP4s with `ffmpeg` on any OS; the built-in demo reel of object loops uses Windows PowerShell. |
 
 Reference guides: [Skill guide (`SKILL.md`)](skills/minecraft-style-video/SKILL.md) · [Voxel geometry, blocks, and shaders](references/voxel-geometry-blocks-and-shaders.md) · [Model prompt playbook](references/model-prompt-playbook.md) · [Drift fixes](references/rescue-and-anti-drift.md) · [Pacing and audio](references/short-video-beats-and-audio.md) · [Story and build templates](references/viral-archetypes-catalog.md) · [Preset catalog](references/classic-minecraft-catalog.md)
 
@@ -141,7 +141,7 @@ npm run validate && npm run test:discovery && npm test
 ## FAQ
 
 **Can I preview a voxel short without Blockbench or other modeling software?**
-Yes. `director.mjs` turns a script or story JSON into an `episode.json` spec and a shot list; it does not render. `render_preview.mjs --spec episode.json --out-dir <dir>` then renders that spec as a local voxel animatic on Node.js 18+. Rendering currently uses Windows PowerShell `System.Drawing`, and with `ffmpeg` installed it also exports MP4 and GIF, so you can check framing and timing before you generate anything.
+Yes. `director.mjs` turns a script or story JSON into an `episode.json` spec and a shot list; it does not render. `render_preview.mjs --spec episode.json --out-dir <dir>` then renders that spec as a local voxel animatic on Node.js 18+. With `ffmpeg` installed it also exports MP4 and GIF on Linux, macOS, or Windows, so you can check framing and timing before you generate anything.
 
 **Kling turned the pixel sword into shiny metal, or Steve grew fingers. How do I stop that?**
 Run `drift_check.mjs` on the prompt before you send it to a model. It flags five fingers, smooth metal blades and soft gradients, adds negative prompts, and returns a patched prompt with flat block hands and a stepped pixel blade.

@@ -42,7 +42,7 @@ node scripts/shot_compiler.mjs --template diamond-creeper-ambush --duration 15 -
 
 Start with the lantern build storyboard. For each shot, note the object in hand, its position and the action that changes it. Compare the last pose of one shot with the first pose of the next. Flag any prop that changes hands without an action.
 
-Planning and prompt checks use Node.js 18+. The supplied local preview renderer uses Windows PowerShell, System.Drawing and ffmpeg.
+Planning and prompt checks use Node.js 18+. The local renderer exports episode MP4 and GIF with ffmpeg on Linux, macOS or Windows; only the built-in demo reel uses Windows PowerShell.
 
 - [Read the lantern storyboard](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/examples/cozy-lantern-build/storyboard.md)
 - [Check the voxel geometry reference](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/references/voxel-geometry-blocks-and-shaders.md)
@@ -87,5 +87,5 @@ npm run validate && npm run test:discovery && npm test
 - [Where can I start a voxel animatic offline?](https://yuzhang-zhong.github.io/minecraft-style-video/#offline) Open the lantern storyboard and mark the position of the workbench in shots one and two. Reuse its position in the local preview. This gives the camera a fixed reference even when the character turns.
 - [What fits in a vertical building shot?](https://yuzhang-zhong.github.io/minecraft-style-video/#portrait) In the 9:16 frame, leave room above the raised hand for the eaves. At 7.5 seconds the lantern moves up there. Check a phone-sized crop before refining the lighting or adding captions.
 - [How do I keep a mob recognizable across cuts?](https://yuzhang-zhong.github.io/minecraft-style-video/#mob) Reuse a single design description for silhouette, texture and block proportions. Check the episode with scripts/drift_check.mjs. If a mob changes shape, compare its reference with the first frame of the next shot.
-- [Does a preview require launching the game?](https://yuzhang-zhong.github.io/minecraft-style-video/#preview) The supplied renderer builds a local 3D preview without capturing gameplay. Planning uses Node.js 18 or later. The preview path also depends on Windows PowerShell, System.Drawing and ffmpeg.
+- [Does a preview require launching the game?](https://yuzhang-zhong.github.io/minecraft-style-video/#preview) The supplied renderer builds a local 3D preview without capturing gameplay. Planning uses Node.js 18 or later. Exporting the preview as MP4 or GIF adds ffmpeg, on Linux, macOS or Windows.
 - [How big is a voxel character’s head next to a world block?](https://yuzhang-zhong.github.io/minecraft-style-video/#grid) Draw a 16 × 16 grid for one face of a block. Shade an 8 × 8 square in one corner for the head. Its edge is half as long and its face covers one quarter of the block face. Check the two shapes at the same camera distance before adjusting the texture.
