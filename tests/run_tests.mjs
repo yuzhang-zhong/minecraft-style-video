@@ -10,6 +10,7 @@ import { buildVoxelSpec } from "../scripts/voxel_spec.mjs";
 import { compileStoryboard } from "../scripts/shot_compiler.mjs";
 import { inspectPrompt } from "../scripts/drift_check.mjs";
 import { ENGINES, engineTag, legacyKeywords, lookupEngine, resolveEngine, unmarkedLegacyMentions } from "../scripts/engines.mjs";
+import { cjkProse } from "../scripts/readme_language.mjs";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -369,4 +370,47 @@ test("model list check reads every name and ties each legacy marker to one menti
   assert.deepEqual(unmarkedLegacyMentions("| Sora | best |"), ["Sora"]);
   assert.deepEqual(unmarkedLegacyMentions("Sorano café vlog"), []);
   assert.deepEqual(legacyKeywords(["kling", "Sora", "minecraft"]), ["Sora"]);
+});
+
+test("README language check: code, links and tags may hold Chinese, prose may not", () => {
+  const F = "`".repeat(3);
+  const lines = (...page) => cjkProse(page.join("\n")).map((p) => p.line);
+  // Code in any form Markdown allows.
+  assert.deepEqual(lines("Say `你好` or ``他说 `你好` 吧`` now"), []);
+  assert.deepEqual(lines("Use `动态", "提示词` here"), []);
+  assert.deepEqual(lines(`${F}\`md`, F, "中文示例", F, "中文", `${F}\``), []);
+  assert.deepEqual(lines(`- ${F}text`, "  中文示例", `  ${F}`), []);
+  assert.deepEqual(lines("[简体中文](README.zh-CN.md) · <img src=\"a.png\"", "alt=\"中文\">"), []);
+  // Prose is caught on its own line, right after code too.
+  assert.deepEqual(lines("Hello", "", "这是正文"), [3]);
+  assert.deepEqual(lines(F, "~~~", F, "这是正文"), [4]);
+  assert.deepEqual(lines(`${F}js`, "code", F, "``代码`` 这是正文"), [4]);
+  // Indented code is code, and a fence indented like code opens nothing.
+  assert.deepEqual(lines("    中文示例", "\t中文示例"), []);
+  assert.deepEqual(lines("    ~~~", "", "这是正文"), [3]);
+  // A fence ends with the list item or quote that holds it, closed or not.
+  assert.deepEqual(lines("- ~~~", "  中文示例", "- 这是正文"), [3]);
+  assert.deepEqual(lines("- ~~~", "  中文示例", "", "这是正文"), [4]);
+  assert.deepEqual(lines("> ~~~", "> 中文示例", "这是正文"), [3]);
+  // Rules, headings, quoted blank lines and table cells end a code span; a bare "|" does not.
+  for (const end of ["***", "---", "===", "# Title"]) assert.deepEqual(lines("a ` b", end, "这是正文 ` c"), [3], end);
+  assert.deepEqual(lines("> a ` b", ">", "> 这是正文 ` c"), [3]);
+  assert.deepEqual(lines("| a ` | 这是正文 ` |", "| --- | --- |", "| `代码` | 这是正文 |"), [1, 3]);
+  assert.deepEqual(lines("Use `code", "| 提示词` here"), []);
+  // An unmatched or escaped backtick opens nothing, and a span never reaches the next list item or paragraph.
+  assert.deepEqual(lines("a ` 这是正文"), [1]);
+  assert.deepEqual(lines("\\`这是正文\\`"), [1]);
+  assert.deepEqual(lines("- a ` b", "- 这是正文 ` c"), [2]);
+  assert.deepEqual(lines("a ` b", "", "这是正文 ` c"), [3]);
+  assert.deepEqual(lines("if a < b 这是正文 and c > d"), [1]);
+});
+
+test("storyboards for a retired engine mark it legacy in every language", () => {
+  for (const { id } of ENGINES.filter((e) => e.status === "legacy")) {
+    for (const lang of ["en", "zh", "zh-en"]) {
+      const md = execFileSync(process.execPath, [path.join(ROOT, "scripts", "shot_compiler.mjs"), "--engine", id, "--lang", lang], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] });
+      assert.ok(md.includes(engineTag(id)));
+      assert.deepEqual(md.split("\n").filter((line) => unmarkedLegacyMentions(line).length), [], `${id} ${lang}`);
+    }
+  }
 });
