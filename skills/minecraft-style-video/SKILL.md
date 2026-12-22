@@ -52,7 +52,7 @@ Select the mode that matches the user's current stage, or chain them end-to-end 
 3. **Prompt-Compile · 提示词编译**: compile each shot into first-frame image prompts, I2V/T2V motion prompts, and negative anti-drift tokens for Kling, Seedance/Jimeng, Hailuo, Wan, or Runway (`scripts/shot_compiler.mjs`; the legacy `sora` profile only recompiles old packs).
 4. **Rescue · 翻车救场**: lint a failing prompt or diagnose rendered video defects such as human fingers, blurry textures, Roblox cylinder heads, Lego studs/C-claws, smooth round tools, or rubbery limbs (`scripts/drift_check.mjs` and `references/rescue-and-anti-drift.md`).
 5. **Remix · 爆款拆解与二创**: adapt one of six viral Minecraft short-video templates covering mining ambushes, cozy isometric builds, redstone ASMR, and duo pranks (`references/viral-archetypes-catalog.md`).
-6. **Render & Package · 3D预览渲染与归档**: render 3D Minecraft character turnarounds, voxel block/item/mob showcases, 4-way anti-drift comparisons, 9:16 storyboard contact sheets, and animated `.gif` / `.mp4` previews (`scripts/render_preview.mjs`), and write a reproducible episode folder (`examples/`).
+6. **Render & Package · 3D预览渲染与归档**: render an episode's character turnaround, cast acting and storyboard sheets plus animated `.gif` / `.mp4` previews on any OS (`scripts/render_preview.mjs --spec`), rebuild the built-in block, mob and anti-drift showcase boards on Windows, and write a reproducible episode folder (`examples/`).
 7. **Direct · 导演成片 (1.4.0)**: write a plain-text screenplay and let `scripts/director.mjs` cover, block and pace it into an `episode.json`, a shot list and a story-arc chart. The renderer then shoots it with film-grammar cameras, an acting layer and a shader-pack cinematic finish (`references/director-episode-engine.md`).
 
 ## Intake Checklist / 需求确认清单
@@ -183,13 +183,15 @@ Read `references/rescue-and-anti-drift.md` when troubleshooting specific defects
 - `outfit-drift`: switch from T2V to First-Frame I2V anchored by the 3-view turnaround and voxel object sheet.
 - `overload`: split any clip containing more than two sequential verbs into separate shots.
 
-### Step 5: Render 3D Turnaround Sheets, Voxel Object Sheets, Contact Sheets, and Animated Previews
+### Step 5: Render the Sheets and Animated Previews
 
-Run `scripts/render_preview.mjs` to render authentic 3D Minecraft character turnaround sheets, voxel block/item/mob showcase boards, 4-way anti-drift comparison boards, 9:16 storyboard contact sheets, and animated `.gif` / `.mp4` short video previews:
+For the user's own episode, pass its spec. This needs Node.js and `ffmpeg` and works on Linux, macOS and Windows. It writes shot keyframes, a storyboard contact sheet, a character turnaround, a cast acting sheet and the `.mp4` / `.gif` preview:
 
 ```bash
-node scripts/render_preview.mjs
+node scripts/render_preview.mjs --spec ./my-episode/episode.json --out-dir ./my-episode/out --quality draft
 ```
+
+Without `--spec`, the same script rebuilds this repository's built-in showcase: voxel block/item/mob boards, the 4-way anti-drift comparison and the demo reel. Run that only on Windows, because PowerShell composes the boards and videos. On Linux or macOS it renders the raw panels and then stops with an error.
 
 ## Quality and Honesty Boundaries / 质量与边界说明
 
