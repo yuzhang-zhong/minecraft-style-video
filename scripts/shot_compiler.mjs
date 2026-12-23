@@ -6,7 +6,7 @@
  */
 
 import { fileURLToPath } from "node:url";
-import { DEFAULT_ENGINE, engineHelpList, engineTag, resolveEngine } from "./engines.mjs";
+import { DEFAULT_ENGINE, engineHelpList, engineTag, onePassMarkdown, onePassPrompt, resolveEngine } from "./engines.mjs";
 
 const TEMPLATES = {
   "diamond-creeper-ambush": {
@@ -585,6 +585,20 @@ export function compileStoryboard(rawOpts = {}) {
     };
   });
 
+  const onePass = onePassPrompt(
+    engine,
+    shots.map((s) => ({
+      seconds: stepSec,
+      en: `${s.cameraEn}. Action: ${s.actionEn}. Face: ${s.faceEn}.`,
+      zh: `${s.cameraZh}。动作：${s.actionZh}。表情：${s.faceZh}。`,
+      sfx: s.sfx
+    })),
+    {
+      en: `9:16 vertical video. ${tpl.subjectEn}. ${SHADER_TAIL_EN[shader] || SHADER_TAIL_EN["bsl-sunlight"]}. Rigid blocky limbs, flat square hands without fingers.`,
+      zh: `9:16竖屏视频。${tpl.subjectZh}。${SHADER_TAIL_ZH[shader] || SHADER_TAIL_ZH["bsl-sunlight"]}。刚性方柱四肢，平头正方形像素手。`
+    }
+  );
+
   return {
     template: tplKey,
     titleZh: tpl.titleZh,
@@ -596,7 +610,8 @@ export function compileStoryboard(rawOpts = {}) {
     shader,
     featuredObject: tpl.featuredObject,
     shotCount: shots.length,
-    shots
+    shots,
+    ...(onePass && { onePass })
   };
 }
 
@@ -640,6 +655,7 @@ function formatStoryboardMarkdown(plan, rawLang) {
     lines.push("");
   }
 
+  lines.push(...onePassMarkdown(plan.onePass, { en: useEn, zh: useZh }));
   return lines.join("\n");
 }
 
