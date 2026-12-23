@@ -7,9 +7,15 @@
  * `npm run validate` to see every doc line that still needs updating.
  */
 
+/**
+ * Seedance 2.6 (Dec 2026) takes any length from 4 to 30 seconds, cuts between shots inside
+ * one generation and makes the sound with the picture.
+ */
+const SEEDANCE_ONE_PASS = { model: "Seedance 2.6", minSeconds: 4, maxSeconds: 30 };
+
 export const ENGINES = [
   { id: "kling", name: "Kling", nameZh: "可灵", status: "active", compiler: true },
-  { id: "seedance", name: "Seedance/Jimeng", nameZh: "即梦", status: "active", compiler: true, aliases: ["jimeng"] },
+  { id: "seedance", name: "Seedance/Jimeng", nameZh: "即梦", status: "active", compiler: true, aliases: ["jimeng"], onePass: SEEDANCE_ONE_PASS },
   { id: "hailuo", name: "Hailuo", nameZh: "海螺", status: "active", compiler: true },
   { id: "wan", name: "Wan", nameZh: "通义万相", status: "active", compiler: true },
   { id: "runway", name: "Runway", nameZh: "Runway", status: "active", compiler: true },
@@ -140,4 +146,66 @@ export function engineTag(id, { upper = false } = {}) {
   const { id: canonical, engine } = lookupEngine(id);
   const tag = upper ? canonical.toUpperCase() : canonical;
   return engine && engine.status === "legacy" ? `${tag} (legacy)` : tag;
+}
+
+/** Seconds as m:ss, with a tenth only when the beat does not start on a whole second. */
+function timecode(sec) {
+  const tenths = Math.round(sec * 10);
+  const rest = (tenths % 600) / 10;
+  const [whole, part] = String(rest).split(".");
+  return `${Math.floor(tenths / 600)}:${whole.padStart(2, "0")}${part ? `.${part}` : ""}`;
+}
+
+/** Sound notes come as a sentence (specs) or as the director's list of timed cues. */
+const soundNote = (sfx) => (Array.isArray(sfx) ? sfx.map((c) => c.cue).filter(Boolean).join(", ") : sfx || "");
+
+/**
+ * One prompt for a whole story, for engines whose entry has a `onePass` range:
+ * the look once, then one timed line per shot. Null for every other engine and
+ * for stories outside the range, so callers print it only when it exists.
+ *
+ * `shots`: [{ seconds, en, zh, sfx, dialogue: [{ speaker, en, zh }] }], `look`: { en, zh }.
+ */
+export function onePassPrompt(id, shots, look) {
+  const { onePass } = resolveEngine(id).engine;
+  const total = shots.reduce((sum, s) => sum + s.seconds, 0);
+  if (!onePass || total > onePass.maxSeconds) return null;
+  const generateSec = Math.max(onePass.minSeconds, Math.ceil(total - 0.05));
+  const line = (lang) => {
+    const zh = lang === "zh";
+    let start = 0;
+    return shots.map((s, i) => {
+      const window = `[${timecode(start)}–${timecode((start += s.seconds))}]`;
+      const speech = (s.dialogue || [])
+        .filter((d) => d[lang])
+        .map((d) => (zh ? `${d.speaker}说：“${d[lang]}”` : `${d.speaker} says: "${d[lang]}"`));
+      // Sound notes are written in one language; the English prompt only takes the English ones.
+      const note = soundNote(s.sfx);
+      const sound = note && (zh || !/\p{Script=Han}/u.test(note)) ? [zh ? `音效：${note}。` : `Sound: ${note}.`] : [];
+      return `${zh ? "镜头" : "Shot"} ${i + 1} ${window}: ${[s[lang], ...speech, ...sound].join(zh ? "" : " ")}`;
+    });
+  };
+  return {
+    model: onePass.model,
+    generateSec,
+    promptEn: [`${look.en} ${shots.length} shots with hard cuts between them. No captions or on-screen text.`, ...line("en")].join("\n"),
+    promptZh: [`${look.zh}共${shots.length}个镜头，镜头之间硬切。画面不出现字幕和文字。`, ...line("zh")].join("\n")
+  };
+}
+
+/** The storyboard section for a one-pass prompt; empty when there is none. */
+export function onePassMarkdown(onePass, { en = true, zh = false } = {}) {
+  if (!onePass) return [];
+  const { model, generateSec, promptEn, promptZh } = onePass;
+  const block = (text) => ["```text", text, "```", ""];
+  return [
+    en ? `## The whole story in one generation (${model})` : `## 一次生成整条（${model}）`,
+    "",
+    en
+      ? `Set the length to ${generateSec}s and keep sound on. Attach the turnaround sheet as a reference image and say in the prompt what it is for. If a shot drifts, or your account has an older version, use the prompts for single shots.`
+      : `时长设为 ${generateSec} 秒，保持声音开启。把三视图作为参考图传上去，并在提示词里写明它的用途。某个镜头跑偏，或者账号里还是旧版本，就用单镜头提示词。`,
+    "",
+    ...(en ? block(promptEn) : []),
+    ...(zh ? block(promptZh) : [])
+  ];
 }
