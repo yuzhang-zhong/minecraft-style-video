@@ -9,7 +9,7 @@ Make a 9:16 Minecraft-style voxel video from a story or a build idea. This Agent
 [![Agent Skill](https://img.shields.io/badge/Skill-SKILL.md-10b981?style=flat-square)](skills/minecraft-style-video/SKILL.md)
 [![Node.js 18+ for the CLI](https://img.shields.io/badge/Node.js-18%2B-268354?style=flat-square)](#under-the-hood)
 [![MIT license](https://img.shields.io/badge/License-MIT-2563eb?style=flat-square)](LICENSE)
-[![Open Source in this Town: Resident](https://opensource-inthistown.com/badge/resident.svg)](https://opensource-inthistown.com/#minecraft-style-video)
+[![Open Source in this Town](https://opensource-inthistown.com/badge/in-this-town.svg)](https://opensource-inthistown.com/#minecraft-style-video)
 
 **[Animated examples](#animated-examples)** · [Block & item loops](#voxel-block-and-item-loops) · [Install & quick start](#quick-start) · [Skill guide](skills/minecraft-style-video/SKILL.md)
 
