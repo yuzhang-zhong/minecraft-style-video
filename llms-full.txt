@@ -1,91 +1,122 @@
-# minecraft-style-video — Full Machine-Readable Technical Dossier (llms-full.txt)
+# Minecraft Style Video Skill
 
-Repository: https://github.com/yuzhang-zhong/minecraft-style-video
-License: MIT | Version: 1.5.0 | Runtime: Node.js 18+ (zero npm runtime dependencies)
-Canonical Skill Entry: `skills/minecraft-style-video/SKILL.md`
-Plugin Manifests: `plugin.json`, `.claude-plugin/plugin.json`, `.cursor-plugin/plugin.json`, `agents/openai.yaml`
-Director Episode Engine (1.4.0): `scripts/director.mjs` (screenplay -> episode.json, shot list, story arc) -> `scripts/render_preview.mjs --spec` (film-grammar cameras, acting layer, nine voxel sets with shader-pack light, depth plates, captions, score, voxel SFX, MP4/GIF) -> `scripts/drift_check.mjs --spec` (Gates 6–8). Details: `references/director-episode-engine.md`.
+> An open-source Agent Skill and Node.js command-line tool that turns a story or build idea into a 9:16 Minecraft-style voxel short. It keeps characters, mobs and blocks consistent across shots, renders a local 3D animatic and writes prompts for video models. Local rendering is free and needs Node.js 18+ and ffmpeg, not the game. MIT licensed; not affiliated with Mojang Studios or Microsoft.
+> 把故事或建造过程做成我的世界（Minecraft）风格的竖屏短片：本机免费预演，不需要装游戏或建模软件。
 
----
+Latest release: 1.5.0. Source: https://github.com/yuzhang-zhong/minecraft-style-video
 
-# Minecraft Style Video Skill (yuzhang-zhong/minecraft-style-video)
+## Why this exists
 
-> Installable Agent Skill (`skills/minecraft-style-video/SKILL.md`) and zero-dependency Node.js 18+ CLI to plan 9:16 vertical Minecraft-style voxel shorts, render local 3D MP4/GIF animatics, lock 8x8x8 character & 16x16x16 block proportions, and compile anti-drift prompts for Kling, Seedance, Hailuo, Wan, and Runway (old Sora packs still compile through a legacy profile).
-> 《我的世界》（MC）像素方块小人 9:16 竖屏短视频 Agent Skill 与零依赖本地 3D 动画预览/分镜/防五指崩坏提示词编译工具。
+Asking a Minecraft AI video model for "a Minecraft short" usually breaks the voxel look right away. Flat block hands grow five human fingers, crisp pixel textures blur into mush, block corners round off or gain Lego studs, and stepped pixel swords or pickaxes turn into smooth round metal rods.
 
-## Key Facts & Verifiable Scope (v1.5.0)
-- **8 Locked Voxel Geometry Invariants**: `8x8x8` cubic head, `8x12x4` torso, `4x12x4` Steve / `3x12x4` Alex fingerless flat-square arms (`0` human fingers, `0` Lego C-claws), `+0.5px` 3D skin layer, `16x16x16` nearest-neighbor blocks, and `16x16x1` extruded pixel-art pickaxe/sword tools.
-- **Zero-Dependency CLI & Local 3D Renderer**: Runs on Node.js 18+ standard library with zero `npm install` packages and zero video-model API keys (`voxel_spec.mjs`, `shot_compiler.mjs`, `drift_check.mjs`, `render_preview.mjs`).
-- **6 Checked-In Short-Video Packages**: Includes complete MP4/GIF previews, contact sheets, and prompt packs for Creeper mining ambush, cozy lantern cabin build, Pro vs. Noob TNT, Redstone piston ASMR, Enderman heist, and rainy pink Axolotl.
-- **Director Episode Engine & Character Looks (v1.5.0)**: `scripts/director.mjs` turns a plain-text screenplay into a covered, blocked, and paced episode, while `scripts/look_kit.mjs` builds per-player skins from English or Chinese look descriptions (`"look": "red hoodie, black ponytail, glasses"`) or per-episode seeds (`"theme3d": "auto"`, `LOOKSEED:`).
-- **Multi-Agent Standard**: Compatible with `gh skill install`, `npx skills add`, Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI, and Pi.
+This skill gives your coding agent a simple production flow so you do not have to set up Blockbench or Mine-imator just to plan a vertical short. It locks character, mob, and block proportions, splits your story into four single-action shots, catches style leaks before you spend paid video credits, and lets you watch offline 3D animatics first.
 
-## Use cases
-- User wants to generate **Minecraft-style / blocky voxel 9:16 short videos, TikTok/Douyin/Shorts machinima, or isometric block animations** with AI video models.
-- User complains that Kling (可灵), Seedance/Jimeng (即梦), Hailuo (海螺), Wan (通义万相), Runway, or a legacy Sora pack **gave a Minecraft character five human fingers, blurry textures, smooth round metal swords, or Lego studs**.
-- User wants an **offline no-API-key 3D voxel storyboard & animatic previewer** before spending video generation credits.
+[](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/assets/showcase/minecraft_shorts_reel.mp4)
 
-## Quick Install & Run
+## Quick start
+
+### Use the Agent Skill
+
+Install with the GitHub CLI or the cross-agent Skills CLI (Claude Code, Codex, GitHub Copilot, Cursor, Gemini CLI, and Pi):
+
 ```bash
 gh skill install yuzhang-zhong/minecraft-style-video minecraft-style-video
 npx skills add https://github.com/yuzhang-zhong/minecraft-style-video --skill minecraft-style-video
-node scripts/shot_compiler.mjs --template diamond-creeper-ambush --duration 15 --engine kling --lang en
 ```
 
-## Key Files
-- [Agent Skill Entry](skills/minecraft-style-video/SKILL.md)
-- [README (English)](README.md) · [README (简体中文)](README.zh-CN.md)
-- [Voxel Geometry & Shaders](references/voxel-geometry-blocks-and-shaders.md)
-- [Anti-Drift Rescue Rules](references/rescue-and-anti-drift.md)
+In Claude Code you can also add this repository as a plugin marketplace and install the plugin, which tracks the default branch:
 
-## How do you keep a voxel character consistent across four shots?
+```text
+/plugin marketplace add yuzhang-zhong/minecraft-style-video
+/plugin install minecraft-style-video@minecraft-style-video
+```
 
-Start with the lantern build storyboard. For each shot, note the object in hand, its position and the action that changes it. Compare the last pose of one shot with the first pose of the next. Flag any prop that changes hands without an action.
+You can also copy [`skills/minecraft-style-video/`](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/skills/minecraft-style-video/) straight into your agent host's skills folder (such as `~/.codex/skills/minecraft-style-video`, `~/.copilot/skills/minecraft-style-video`, or `~/.claude/skills/minecraft-style-video`).
 
-Planning and prompt checks use Node.js 18+. The local renderer exports episode MP4 and GIF with ffmpeg on Linux, macOS or Windows; only the built-in demo reel uses Windows PowerShell.
+Once installed, prompt your agent with a story idea:
 
-- [Read the lantern storyboard](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/examples/cozy-lantern-build/storyboard.md)
-- [Check the voxel geometry reference](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/references/voxel-geometry-blocks-and-shaders.md)
-- [English guide](https://yuzhang-zhong.github.io/minecraft-style-video/)
-- [四个镜头里的方块人，怎么保持同一套比例？](https://yuzhang-zhong.github.io/minecraft-style-video/zh/)
+```text
+Use $minecraft-style-video to plan a 15-second 9:16 isometric build short where Alex
+snaps a Crafting Table, a hinged Chest, and a glowing Lantern onto a Grass Block cabin
+beside a pink Axolotl. Give me the block & character card, reference prompts, and a 4-shot Kling I2V storyboard.
+```
 
-The plugin.json manifest describes the integration. The local renderer uses mc_textures.mjs for voxel surfaces. Compare the storyboard before choosing whether to film gameplay with Replay Mod, model in Blender or prepare a 9:16 clip for YouTube Shorts.
+You can also paste a broken clip description and ask the skill to fix it:
 
-分镜检查脚本在已有 Node.js 的环境下免安装 npm 依赖。给抖音、B站或小红书准备竖屏素材时，先预览画面，再按发布平台调整字幕位置。
+```text
+My Kling clip of a Minecraft character holding a diamond sword grew five human fingers and turned the blade into smooth metal.
+Rewrite the first-frame prompt, motion prompt, and negative prompt for that shot.
+```
 
-## Full Technical Dossier & Related Projects
-- [Full Machine-Readable Context (`llms-full.txt`)](llms-full.txt)
-- [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video) — Companion 9:16 Roblox R6/R15 blocky-avatar short-video Agent Skill & offline 3D previewer.
-- [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding) — Post-install Agent Skill probe & cheat-sheet generator.
+### Direct a whole episode locally
 
----
-
-## Factual Comparison vs Alternatives
-
-| Dimension | `minecraft-style-video` | Raw ChatGPT/LLM Prompts | Mine-imator / Blender / Blockbench |
-| --- | --- | --- | --- |
-| Geometry & texel lock | Enforces 8×8×8 / 16×16×16 voxel pixel-grid proportions & crisp nearest-neighbor texels | Drifts into Lego studs, beveled plastic, or smooth CGI | Manual rigging and keyframe animation |
-| Local previsualization | Offline zero-API-key 9:16 3D MP4/GIF animatics & 3-view sheets | Requires paid video generations to test pacing | Full desktop 3D software required |
-| Anti-drift validation | Automated linter (`scripts/drift_check.mjs`) rejecting smooth shading, Lego studs, human fingers | None | N/A |
-| Model prompt targets | Compiled prompts for Kling (可灵), Seedance (即梦), Hailuo (海螺), Wan (通义万相), Runway, plus a legacy Sora profile | Generic text | Not applicable |
-
-## Verified CLI Pipeline
+Since 1.4.0 the CLI can shoot a full machinima from a plain-text screenplay. `director.mjs` covers and paces the scenes (establishing wide, two-shot, singles, reactions, inserts). `render_preview.mjs --spec` renders it with film-grammar cameras, an acting layer and shader-pack light (torches, lanterns, lava, haze), then cuts, captions and scores it into an MP4.
 
 ```bash
-gh skill install yuzhang-zhong/minecraft-style-video minecraft-style-video
-npx skills add https://github.com/yuzhang-zhong/minecraft-style-video --skill minecraft-style-video
+node scripts/director.mjs --script ./my-episode/script.txt --out ./my-episode/episode.json
+node scripts/drift_check.mjs --spec ./my-episode/episode.json --lang en
+node scripts/render_preview.mjs --spec ./my-episode/episode.json --out-dir ./my-episode/out --quality draft
+```
 
-npm run voxel
-npm run compile
-npm run check
-npm run render
+The screenplay format, sets, cast rigs and props are in [the director guide](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/director-episode-engine.md).
+
+**Every player, their own skin.** `"theme3d": "auto"` generates a whole skin per cast member that changes per episode, and `"look": "red hoodie, blue jeans, black ponytail, glasses"` (or `红色卫衣、牛仔裤、黑色马尾、戴眼镜`) builds one from words: 12 hairstyles, 8 hats, 11 tops with stripes or plaid, shorts, skirts and dresses, glasses, beards and freckles, in the canonical 8x8 / 8x12 layout. In a screenplay: `look=` on a CAST entry, `LOOK <id>:` and `LOOKSEED:`. See [character looks](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/character-looks.md).
+
+## How a voxel short stays consistent
+
+Video models keep blocky proportions best when you anchor the cast with a [three-view turnaround](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/assets/showcase/steve_alex_turnaround_sheet.en.png) before animating, stick to one main action per 4-5 second beat, and keep model creativity moderate (`0.35` to `0.45` in Kling) so pixel edges stay sharp. See the [anti-drift comparison](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/assets/showcase/drift_rescue_comparison.en.png) and the [workflow diagram](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/docs/pipeline.svg) for common failure patterns and fixes.
+
+## Good to know
+
+The planning, prompt compilation, and drift-checking scripts run on Node.js 18+ with zero npm dependencies and zero video-model API keys. With `ffmpeg` installed, `render_preview.mjs --spec` renders an episode to MP4 and GIF on Linux, macOS, and Windows. Only the built-in demo reel (running it without `--spec`) is composed with Windows PowerShell `System.Drawing`.
+
+Local MP4 and GIF files are offline 3D animatics for reviewing framing, lighting mood, and pacing. Run the compiled prompts in Kling, Seedance/Jimeng, Hailuo, Wan, or Runway when you are ready for finished diffusion clips. OpenAI discontinued Sora in 2026; the `sora` profile stays only so older prompt packs still compile.
+
+Seedance 2.6 (Dec 2026) makes up to 30 seconds with sound in one go, so `--engine seedance` also writes [one prompt for the whole story](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/model-prompt-playbook.md#seedance-26-the-whole-story-in-one-generation--一次生成整条).
+
+PixVerse V7 (Dec 2026) accepts up to 30 reference images in one generation. Attach the turnaround sheet and every shot's first-frame keyframe together and the same Steve, Alex or mob stays on model across all four beats. The [model prompt playbook](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/model-prompt-playbook.md#pixverse-v7-multi-reference-formula) has a worked example.
+
+**Under the hood: CLI commands, scripts, and references**
+
+Run the CLI tools directly from the repository root on Node.js 18+ to lock `8x8x8` heads, flat block hands, and stepped props such as a pixel diamond sword or pickaxe before sending a Minecraft AI video prompt to a diffusion model:
+
+```bash
+node scripts/voxel_spec.mjs --archetype steve-miner --object diamond-ore --held-item diamond-pickaxe --shader bsl-sunlight --name "Steve" --lang en
+node scripts/shot_compiler.mjs --template diamond-creeper-ambush --duration 15 --engine kling --shader rtx-emissive --lang en
+node scripts/drift_check.mjs --prompt "A cute Minecraft boy holding a round metal sword with five fingers mines ore and runs away" --engine kling --mode t2v --lang en
+```
+
+| Script | Role |
+| --- | --- |
+| [`scripts/voxel_spec.mjs`](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/scripts/voxel_spec.mjs) | Generates character, mob, and block spec cards with turnaround and isometric block prompts. |
+| [`scripts/shot_compiler.mjs`](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/scripts/shot_compiler.mjs) | Builds 9:16 beat sheets and I2V/T2V prompts for Kling, Seedance, Hailuo, Wan, and Runway (plus a legacy `sora` profile). |
+| [`scripts/drift_check.mjs`](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/scripts/drift_check.mjs) | Audits Minecraft AI video prompts for human fingers on flat block hands, smooth metal blades instead of a stepped pixel diamond sword, blurry textures, and action overload, then outputs a patched prompt. |
+| [`scripts/render_preview.mjs`](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/scripts/render_preview.mjs) | Renders local 3D turnarounds, contact sheets, episode GIFs, and MP4s with `ffmpeg` on any OS; the built-in demo reel of object loops uses Windows PowerShell. |
+
+Reference guides: [Skill guide (`SKILL.md`)](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/skills/minecraft-style-video/SKILL.md) · [Voxel geometry, blocks, and shaders](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/voxel-geometry-blocks-and-shaders.md) · [Model prompt playbook](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/model-prompt-playbook.md) · [Drift fixes](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/rescue-and-anti-drift.md) · [Pacing and audio](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/short-video-beats-and-audio.md) · [Story and build templates](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/viral-archetypes-catalog.md) · [Preset catalog](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/classic-minecraft-catalog.md)
+
+Local verification:
+
+```bash
 npm run validate && npm run test:discovery && npm test
 ```
 
-## Continuity in a lantern scene
+## FAQ
 
-- [Where can I start a voxel animatic offline?](https://yuzhang-zhong.github.io/minecraft-style-video/#offline) Open the lantern storyboard and mark the position of the workbench in shots one and two. Reuse its position in the local preview. This gives the camera a fixed reference even when the character turns.
-- [What fits in a vertical building shot?](https://yuzhang-zhong.github.io/minecraft-style-video/#portrait) In the 9:16 frame, leave room above the raised hand for the eaves. At 7.5 seconds the lantern moves up there. Check a phone-sized crop before refining the lighting or adding captions.
-- [How do I keep a mob recognizable across cuts?](https://yuzhang-zhong.github.io/minecraft-style-video/#mob) Reuse a single design description for silhouette, texture and block proportions. Check the episode with scripts/drift_check.mjs. If a mob changes shape, compare its reference with the first frame of the next shot.
-- [Does a preview require launching the game?](https://yuzhang-zhong.github.io/minecraft-style-video/#preview) The supplied renderer builds a local 3D preview without capturing gameplay. Planning uses Node.js 18 or later. Exporting the preview as MP4 or GIF adds ffmpeg, on Linux, macOS or Windows.
-- [How big is a voxel character’s head next to a world block?](https://yuzhang-zhong.github.io/minecraft-style-video/#grid) Draw a 16 × 16 grid for one face of a block. Shade an 8 × 8 square in one corner for the head. Its edge is half as long and its face covers one quarter of the block face. Check the two shapes at the same camera distance before adjusting the texture.
+**Is it free, and do I need Minecraft installed?**
+Local rendering is free and the game is not needed: the renderer draws its own voxel characters and textures with Node.js 18+ and ffmpeg. Your coding agent or an external video service may charge for their own use.
+
+**Can I preview a voxel short without Blockbench or other modeling software?**
+Yes. `director.mjs` turns a script or story JSON into an `episode.json` spec and a shot list; it does not render. `render_preview.mjs --spec episode.json --out-dir <dir>` then renders that spec as a local voxel animatic on Node.js 18+. With `ffmpeg` installed it also exports MP4 and GIF on Linux, macOS, or Windows, so you can check framing and timing before you generate anything.
+
+**Kling turned the pixel sword into shiny metal, or Steve grew fingers. How do I stop that?**
+Run `drift_check.mjs` on the prompt before you send it to a model. It flags five fingers, smooth metal blades and soft gradients, adds negative prompts, and returns a patched prompt with flat block hands and a stepped pixel blade.
+
+**Textures come out blurry, or blocks look like plastic bricks. What helps?**
+The spec cards from `voxel_spec.mjs` lock crisp `16x16` nearest-neighbor textures. `drift_check.mjs` also catches blurry textures and Roblox or Lego stud drift in a prompt.
+
+**How do I make a clip loop seamlessly?**
+The templates plan four beats over 15 seconds, and the fourth beat is the payoff. A clip loops only if you pick or write a loop payoff whose last shot matches shot 1's framing, such as a synchronized `45°` head turn, so the end cuts straight back to the start. Payoffs like an explosion, a reveal or a teleport end on a different framing and won't loop by themselves.
+
+**How do I keep the same Steve or Alex across every shot?**
+Anchor the cast with a three-view turnaround before animating, keep one main action per 4 to 5 second beat, and keep model creativity moderate (`0.35` to `0.45` in Kling). PixVerse V7 accepts up to 30 reference images, so the turnaround and every first-frame keyframe can go in together.

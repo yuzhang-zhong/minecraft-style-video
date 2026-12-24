@@ -141,6 +141,9 @@ npm run validate && npm run test:discovery && npm test
 
 ## 常见问题
 
+**要花钱吗？需要装《我的世界》吗？**
+本地渲染免费，也不需要装游戏：渲染器用 Node.js 18+ 和 ffmpeg 自己画体素角色和贴图。你用的编程助手或外部视频服务可能按它们自己的规则收费。
+
 **没装 Blockbench 或其他建模软件，能先看预演吗？**
 能。`director.mjs` 把剧本或故事 JSON 转成 `episode.json` 分镜规格和镜头表，它本身不渲染；再用 `render_preview.mjs --spec episode.json --out-dir <目录>` 在本机把这份规格渲染成体素预演，需要 Node.js 18+。装了 `ffmpeg` 还能在 Linux、macOS 或 Windows 上导出 MP4 或 GIF，生成前就能先看构图和节奏。
 

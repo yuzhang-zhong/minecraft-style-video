@@ -143,6 +143,9 @@ npm run validate && npm run test:discovery && npm test
 
 ## FAQ
 
+**Is it free, and do I need Minecraft installed?**
+Local rendering is free and the game is not needed: the renderer draws its own voxel characters and textures with Node.js 18+ and ffmpeg. Your coding agent or an external video service may charge for their own use.
+
 **Can I preview a voxel short without Blockbench or other modeling software?**
 Yes. `director.mjs` turns a script or story JSON into an `episode.json` spec and a shot list; it does not render. `render_preview.mjs --spec episode.json --out-dir <dir>` then renders that spec as a local voxel animatic on Node.js 18+. With `ffmpeg` installed it also exports MP4 and GIF on Linux, macOS, or Windows, so you can check framing and timing before you generate anything.
 
