@@ -1,40 +1,35 @@
-# Minecraft Style Video
+# Minecraft Style Video Skill
 
-> Make a Minecraft-style voxel short from a build idea. Keep mobs and blocks consistent in four shots and render an animatic locally for free or export prompts.
-> 把建造过程或故事做成 Minecraft 风格体素短片。设定角色、生物和方块，生成分镜、本地动画或外部视频模型提示词。
+> An open-source Agent Skill and Node.js command-line tool that turns a story or build idea into a 9:16 Minecraft-style voxel short. It keeps characters, mobs and blocks consistent across shots, renders a local 3D animatic and writes prompts for video models. Local rendering is free and needs Node.js 18+ and ffmpeg, not the game. MIT licensed; not affiliated with Mojang Studios or Microsoft.
+> 把故事或建造过程做成我的世界（Minecraft）风格的竖屏短片：本机免费预演，不需要装游戏或建模软件。
 
-## Getting started
+Latest release: 1.5.0. Source: https://github.com/yuzhang-zhong/minecraft-style-video
 
-- [Make a voxel short from a build idea](https://yuzhang-zhong.github.io/minecraft-style-video/#start)
-- [Installation and examples](https://github.com/yuzhang-zhong/minecraft-style-video#quick-start)
+## Install
 
-Install the skill and give your agent a small story. Ask for a character sheet before it starts the shot list.
+- Any supported agent: `npx skills add https://github.com/yuzhang-zhong/minecraft-style-video --skill minecraft-style-video`
+- GitHub CLI: `gh skill install yuzhang-zhong/minecraft-style-video minecraft-style-video`
+- Claude Code plugin: `/plugin marketplace add yuzhang-zhong/minecraft-style-video`, then `/plugin install minecraft-style-video@minecraft-style-video`
 
-The local renderer uses Windows PowerShell and ffmpeg. External video services and coding assistants may have separate fees.
+## Docs
 
-## Guides
+- [README](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/README.md): install, examples, FAQ
+- [Skill instructions](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/skills/minecraft-style-video/SKILL.md): what the agent follows
+- [Director guide](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/director-episode-engine.md): screenplay format, sets, cast and props
+- [Model prompt playbook](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/model-prompt-playbook.md): prompts for Kling, Seedance, Hailuo, Wan and Runway
+- [Drift fixes](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/rescue-and-anti-drift.md): extra fingers, smooth metal swords, blurry textures
+- [Voxel geometry, blocks and shaders](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/references/voxel-geometry-blocks-and-shaders.md)
+- [Changelog](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/CHANGELOG.md)
 
-- [How do I make a Minecraft-style video from a story?](https://yuzhang-zhong.github.io/minecraft-style-video/)
-- [Installation and first video](https://github.com/yuzhang-zhong/minecraft-style-video#quick-start)
-- [四个镜头里的方块人，怎么保持同一套比例？](https://yuzhang-zhong.github.io/minecraft-style-video/zh/)
-- [GitHub README](https://github.com/yuzhang-zhong/minecraft-style-video#readme)
+## Examples
 
-## Sources
+- [Diamond Creeper ambush](https://github.com/yuzhang-zhong/minecraft-style-video/tree/main/examples/diamond-creeper-ambush)
+- [Cozy lantern cabin](https://github.com/yuzhang-zhong/minecraft-style-video/tree/main/examples/cozy-lantern-build)
+- [Redstone piston chain](https://github.com/yuzhang-zhong/minecraft-style-video/tree/main/examples/redstone-chain-asmr)
 
-- [Read the lantern storyboard](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/examples/cozy-lantern-build/storyboard.md)
-- [Check the voxel geometry reference](https://github.com/yuzhang-zhong/minecraft-style-video/blob/8deb2f3e0b5d30b8ce4646e2bbfa5f65aa5ebe0d/references/voxel-geometry-blocks-and-shaders.md)
+## Optional
 
-Planning and prompt checks use Node.js 18+. The supplied local preview renderer uses Windows PowerShell, System.Drawing and ffmpeg.
-
-## Continuity in a lantern scene
-
-- [How can I keep a lantern in place between cuts?](https://yuzhang-zhong.github.io/minecraft-style-video/#offline)
-- [How do I keep pixel textures sharp in a close-up?](https://yuzhang-zhong.github.io/minecraft-style-video/#portrait)
-- [Can a CLI check a voxel character before generation?](https://yuzhang-zhong.github.io/minecraft-style-video/#mob)
-- [Can I preview a voxel short without recording gameplay?](https://yuzhang-zhong.github.io/minecraft-style-video/#preview)
-- [How big is a voxel head next to a world block?](https://yuzhang-zhong.github.io/minecraft-style-video/#grid)
-
-## Interactive example
-
-- [Four worlds in four seconds.](https://yuzhang-zhong.github.io/minecraft-style-video/#exhibit) Start with the synchronized reel. Open a single shot to study where a prop lands, then use the object sheet to check its scale.
-- [Source for the example](https://github.com/yuzhang-zhong/minecraft-style-video/blob/ba6b1e90057411a43cd42e0b4fff4ae87f735de5/assets/showcase/minecraft_shorts_reel.mp4)
+- [Project page](https://yuzhang-zhong.github.io/minecraft-style-video/): watch the examples
+- [中文说明](https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/README.zh-CN.md)
+- [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video): the same workflow for Roblox-style shorts
+- [lego-style-video](https://github.com/yuzhang-zhong/lego-style-video): the same workflow for brickfilms
