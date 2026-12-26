@@ -97,6 +97,13 @@ The screenplay format, sets, cast rigs and props are in [the director guide](ref
 
 **Every player, their own skin.** `"theme3d": "auto"` generates a whole skin per cast member that changes per episode, and `"look": "red hoodie, blue jeans, black ponytail, glasses"` (or `红色卫衣、牛仔裤、黑色马尾、戴眼镜`) builds one from words: 12 hairstyles, 8 hats, 11 tops with stripes or plaid, shorts, skirts and dresses, glasses, beards and freckles, in the canonical 8x8 / 8x12 layout. In a screenplay: `look=` on a CAST entry, `LOOK <id>:` and `LOOKSEED:`. See [character looks](references/character-looks.md).
 
+## The same workflow in two other styles
+
+Two sister skills make 9:16 shorts the same way, and local rendering is free there too:
+
+- [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video): blocky Roblox-style characters. A built-in director turns a script into a 1 to 2 minute short with sound and captions.
+- [lego-style-video](https://github.com/yuzhang-zhong/lego-style-video): brickfilms with minifigures that move like stop motion.
+
 ## How a voxel short stays consistent
 
 Video models keep blocky proportions best when you anchor the cast with a [three-view turnaround](assets/showcase/steve_alex_turnaround_sheet.en.png) before animating, stick to one main action per 4-5 second beat, and keep model creativity moderate (`0.35` to `0.45` in Kling) so pixel edges stay sharp. See the [anti-drift comparison](assets/showcase/drift_rescue_comparison.en.png) and the [workflow diagram](docs/pipeline.svg) for common failure patterns and fixes.
@@ -173,7 +180,5 @@ Agent replies and CLI `--lang` output support `en`, `zh`, `zh-tw`, `ja`, `ko`, `
 
 More AI video and Agent Skill projects by [Yuzhang Zhong](https://github.com/yuzhang-zhong):
 
-- [roblox-style-video](https://github.com/yuzhang-zhong/roblox-style-video): 9:16 Roblox R6/R15 blocky-avatar short-video Agent Skill, Cast Acting Sheets, and local 3D renderer.
-- [lego-style-video](https://github.com/yuzhang-zhong/lego-style-video): 9:16 LEGO-style brickfilm stop-motion short-video Agent Skill and local 3D previewer.
 - [skill-onboarding](https://github.com/yuzhang-zhong/skill-onboarding): Post-install read-only Agent Skill probe that builds a one-page cheat sheet of hidden commands and prompts.
 - [API-Guard](https://github.com/yuzhang-zhong/API-Guard): Zero-dependency OS keychain API key vault CLI and Skill to keep `.env` secrets away from coding agents.
