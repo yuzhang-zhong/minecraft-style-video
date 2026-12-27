@@ -1,0 +1,45 @@
+{
+  "name": "minecraft-style-video",
+  "version": "1.5.0",
+  "description": "Generate Minecraft-style voxel character, mob, and block short videos with locked 8x8x8/16x16x16 pixel-grid geometry, 9:16 storyboards, and model-specific prompts.",
+  "author": {
+    "name": "Yuzhang Zhong",
+    "url": "https://github.com/yuzhang-zhong"
+  },
+  "homepage": "https://github.com/yuzhang-zhong/minecraft-style-video",
+  "repository": "https://github.com/yuzhang-zhong/minecraft-style-video",
+  "license": "MIT",
+  "keywords": [
+    "codex-plugin",
+    "minecraft",
+    "voxel",
+    "video-generation",
+    "storyboard",
+    "short-video"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Minecraft Style Video",
+    "shortDescription": "Voxel character and block shorts with locked pixel-grid geometry",
+    "longDescription": "Plan and render 9:16 Minecraft-style voxel shorts: characters, mobs and blocks locked to an 8x8x8 or 16x16x16 pixel grid, a 4-shot storyboard, an offline MP4/GIF preview rendered locally with Node.js and ffmpeg, and model-specific prompts for external video generators.",
+    "developerName": "Yuzhang Zhong",
+    "category": "Creative",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Use $minecraft-style-video to generate an offline 9:16 Minecraft voxel MP4/GIF preview, character & block lock, 4-shot storyboard, and anti-finger I2V/T2V prompts."
+    ],
+    "brandColor": "#10B981",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon.svg",
+    "screenshots": [
+      "./assets/showcase/minecraft_shorts_reel.gif"
+    ],
+    "websiteURL": "https://github.com/yuzhang-zhong/minecraft-style-video",
+    "privacyPolicyURL": "https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/SECURITY.md",
+    "termsOfServiceURL": "https://github.com/yuzhang-zhong/minecraft-style-video/blob/main/LICENSE"
+  }
+}
